@@ -1,86 +1,68 @@
-# ♻️ Jemputin - Platform Penjemputan Sampah Digital
+# ♻️ Jemputin - Bebas Sampah, Mulai dari Rumah ✨
 
-**Jemputin** adalah sebuah prototipe aplikasi berbasis web yang bertujuan untuk memudahkan masyarakat dalam mengelola, memilah, dan menyetorkan sampah (plastik, kardus, dan e-waste) ke Bank Sampah terdekat. Aplikasi ini menerapkan sistem *gamifikasi* di mana setiap sampah yang disetorkan akan menghasilkan poin yang dapat dicairkan menjadi saldo E-Wallet atau Bank.
+**Jemputin** adalah platform ekonomi sirkular dan pengelolaan sampah berbasis web. Aplikasi ini memudahkan masyarakat untuk mendaur ulang sampah (plastik, kardus, dan elektronik) dengan cara menjadwalkan penjemputan langsung dari rumah. Setiap sampah yang disetorkan akan dikonversi menjadi **Poin** yang dapat dicairkan, sekaligus membantu melacak kontribusi pengguna dalam mengurangi emisi karbon (CO₂).
 
-Aplikasi ini dibangun murni menggunakan **HTML, CSS, dan Vanilla JavaScript**, dengan memanfaatkan **LocalStorage** sebagai simulasi *database* di sisi klien (browser).
+## 🌟 Fitur Utama
 
----
-
-## ✨ Fitur Utama
-
-- 🔐 **Autentikasi Pengguna:** Sistem Login dan Register sederhana (tersimpan di *LocalStorage*).
-- 📊 **Dashboard Interaktif:** Menampilkan ringkasan total poin, berat sampah (Kg), emisi CO2 yang berhasil dicegah, serta grafik tren setoran menggunakan *Chart.js*.
-- 📍 **Peta Lokasi Bank Sampah:** Direktori dan peta interaktif (menggunakan *Leaflet.js*) untuk mencari mitra Bank Sampah terdekat yang sedang beroperasi.
-- 🚚 **Jadwal Penjemputan:** Formulir *request* penjemputan sampah lengkap dengan pemilihan jenis sampah, estimasi berat, alamat, dan unggah foto bukti.
-- 💸 **Pencairan Saldo (Withdrawal):** Simulasi penarikan poin menjadi Rupiah melalui berbagai metode:
-  - Transfer Bank (BCA, BNI, Mandiri, dll).
-  - E-Wallet (GoPay, OVO, DANA, ShopeePay).
-  - QRIS (menampilkan *mockup* QR Code dinamis).
-- 📚 **Modul Edukasi:** Kumpulan artikel bergaya *Bento Grid* dan tampilan blog modern untuk mengedukasi pengguna tentang lingkungan, E-Waste, dan Ekonomi Sirkular.
-
----
+- 🔐 **Autentikasi Pengguna:** Sistem Login dan Registrasi sederhana untuk mengelola akun.
+- 📊 **Dashboard Interaktif:** Memantau saldo poin, total sampah yang disetor (Kg), total emisi CO₂ yang berhasil dicegah, dan grafik tren performa setoran.
+- 💸 **Pencairan Poin (Tarik Saldo):** Saldo poin dapat dicairkan melalui berbagai metode:
+  - E-Wallet (GoPay, OVO, DANA, ShopeePay)
+  - Transfer Bank (BCA, BNI, Mandiri, BRI, dll)
+  - **Scan QRIS** (Mockup integrasi QR Code dinamis)
+- 🚚 **Jadwal Penjemputan:** Form pemesanan kurir jemput sampah lengkap dengan fitur unggah foto bukti timbangan.
+- 🗺️ **Direktori & Peta Lokasi:** Pencarian lokasi mitra Bank Sampah terdekat yang terintegrasi dengan peta interaktif (Leaflet.js) beserta status operasional (Buka/Tutup).
+- 📚 **Edukasi Lingkungan:** Kumpulan artikel, tips, dan wawasan seputar pengelolaan sampah dan ekonomi sirkular.
 
 ## 🛠️ Teknologi yang Digunakan
 
-**Frontend Core:**
-- HTML5
-- CSS3 (Custom Properties, Flexbox, CSS Grid)
-- Vanilla JavaScript (ES6+)
+Aplikasi ini dibangun menggunakan teknologi *Frontend* modern murni tanpa memerlukan *backend* server tambahan untuk tahap purwarupa *(prototype)*:
+- **HTML5 & CSS3** (Vanilla CSS dengan implementasi desain UI/UX bergaya *glassmorphism* & *modern bento grid*)
+- **JavaScript (Vanilla)**
+- **Bootstrap 5.3.0** (Framework CSS)
+- **Bootstrap Icons** (Ikonografi)
+- **Chart.js** (Visualisasi grafik performa di Dashboard)
+- **Leaflet.js & OpenStreetMap** (Peta interaktif direktori Bank Sampah)
+- **QR Server API** (Generator QRIS dinamis untuk pencairan saldo)
+- **Web LocalStorage API** (Penyimpanan database *client-side* untuk menampung data user, riwayat, dan saldo poin sementara)
 
-**Framework & Library:**
-- [Bootstrap v5.3.0](https://getbootstrap.com/) - Framework CSS
-- [Bootstrap Icons](https://icons.getbootstrap.com/) - Ikon antarmuka
-- [Chart.js](https://www.chartjs.org/) - Visualisasi data/grafik di Dashboard
-- [Leaflet.js](https://leafletjs.com/) - Peta interaktif untuk lokasi Bank Sampah
+## 📁 Struktur Direktori File
 
-**Font & Assets:**
-- Font: [Inter](https://fonts.google.com/specimen/Inter) by Google Fonts
+```text
+📁 jemputin/
+├── index.html       # Halaman Beranda (Landing Page)
+├── login.html       # Halaman Login Pengguna
+├── register.html    # Halaman Pendaftaran Akun
+├── dashboard.html   # Halaman Utama Panel Pengguna (Statistik & Pencairan)
+├── pickup.html      # Halaman Form Jadwal Penjemputan Sampah
+├── locations.html   # Halaman Peta & Daftar Mitra Bank Sampah
+└── edukasi.html     # Halaman Artikel & Modul Edukasi Lingkungan
+```
 
----
+## 🚀 Cara Instalasi & Menjalankan Aplikasi
 
-## 📂 Struktur File (Navigasi Halaman)
+Karena aplikasi ini berjalan sepenuhnya di sisi *Client (Frontend)*, instalasinya sangat mudah:
 
-- `register.html` - Halaman pendaftaran akun baru.
-- `login.html` - Halaman masuk (*login*).
-- `dashboard.html` - Dasbor utama pengguna (Statistik, riwayat penjemputan, penarikan saldo).
-- `pickup.html` - Halaman form jadwal penjemputan sampah.
-- `locations.html` - Halaman direktori dan peta lokasi mitra Bank Sampah.
-- `edukasi.html` - Halaman artikel dan video edukasi lingkungan.
-- *(Opsional: `index.html` - Landing page utama yang mengarahkan ke halaman-halaman di atas).*
+1. **Clone atau Unduh Repositori**
+   ```bash
+   git clone https://github.com/username-kamu/jemputin.git
+   ```
+2. **Buka folder project**
+   Navigasikan ke dalam folder project yang sudah diunduh.
+3. **Jalankan di Browser**
+   - Kamu bisa langsung mengklik ganda file `index.html` untuk membukanya di browser (Chrome/Edge/Firefox/Safari).
+   - **(Rekomendasi)** Gunakan ekstensi seperti **Live Server** di Visual Studio Code agar tampilan dapat ter-*refresh* secara otomatis saat melakukan perubahan kode.
 
----
+## 💡 Cara Penggunaan (Alur Aplikasi)
 
-## 🚀 Cara Menjalankan Project (Local Development)
+1. Buka aplikasi, lalu masuk ke menu **Dashboard** atau klik tombol **Jadwalkan Penjemputan**. Kamu akan diarahkan ke halaman **Login**.
+2. Jika belum memiliki akun, klik **Daftar di sini** pada halaman Login.
+3. Setelah login berhasil, masuk ke menu **Lokasi** untuk mencari dan memilih Bank Sampah tujuan yang berstatus "Buka".
+4. Klik **Pilih & Jemput**, kamu akan diarahkan ke halaman **Jemput**.
+5. Isi form penjemputan (Jenis sampah, estimasi berat, tanggal, dan unggah foto). Klik **Kirim Permintaan Jemput**.
+6. Masuk ke **Dashboard** untuk melihat riwayat sampah yang baru disetor, jumlah poin yang bertambah, dan simulasi pengurangan karbon (CO₂).
+7. Klik **Tarik Saldo Poin** di Dashboard untuk mencoba fitur simulasi *withdrawal* ke E-Wallet atau QRIS.
 
-Karena project ini dibangun murni di sisi *frontend* (Client-side), Anda tidak perlu menginstal Node.js atau database eksternal.
-
-1. **Clone atau Download** repository / folder project ini ke komputer Anda.
-2. Buka folder project tersebut di Code Editor favorit Anda (seperti **VS Code**).
-3. **Sangat Disarankan:** Gunakan ekstensi **Live Server** di VS Code agar *LocalStorage* dan perpindahan halaman berfungsi dengan optimal.
-   - Klik kanan pada `login.html` atau `register.html`, lalu pilih *"Open with Live Server"*.
-4. **Alur Uji Coba:**
-   - Mulai dari `register.html` untuk membuat akun percobaan.
-   - Lakukan login di `login.html` menggunakan akun yang baru dibuat.
-   - Anda akan diarahkan ke `dashboard.html`. Jelajahi fitur peta, edukasi, dan cobalah menjadwalkan penjemputan sampah untuk melihat saldo poin Anda bertambah!
-
----
-
-## ⚠️ Catatan Pengembang (Disclaimer)
-
-- **Penyimpanan Data:** Seluruh data pengguna, riwayat sampah, dan poin disimpan di dalam **Browser LocalStorage**. Jika Anda menghapus *cache/history* browser, maka data di dalam aplikasi ini akan hilang.
-- **Simulasi (Mockup):** Fitur pencairan dana (termasuk *generate* QRIS dan integrasi bank) hanyalah sebatas simulasi UI/UX dan tidak terhubung dengan *Payment Gateway* asli (seperti Midtrans atau Xendit). Foto timbangan sampah dikonversi menjadi format `Base64` untuk ditampilkan secara lokal.
-- **Responsivitas:** UI telah dioptimalkan untuk perangkat Desktop, Tablet, dan Mobile.
-
----
-
-## 🎨 Tampilan UI (Screenshots)
-*(Tambahkan gambar screenshot dari aplikasi Anda di dalam folder `assets` dan tautkan di sini untuk mempercantik README)*
-
-<!-- Contoh penulisan gambar: 
-![Dashboard Screenshot](assets/screenshot-dashboard.png)
-![Pickup Screenshot](assets/screenshot-pickup.png) 
--->
-
----
-
-Dibuat dengan ❤️ untuk lingkungan yang lebih bersih.
+## ⚠️ Catatan Penting
+- **Penyimpanan Data:** Karena aplikasi ini adalah *prototype/mockup*, semua data (Akun, Saldo, Riwayat) disimpan di dalam **`localStorage`** browser Anda. Jika Anda membersihkan *cache/history* browser atau menggunakan mode *Incognito/Private*, data akan hilang.
+- **Simulasi API:** QRIS dihasilkan menggunakan API eksternal gratis, pastikan Anda terhubung ke internet agar gambar QR dan Peta Lokasi (Leaflet) dapat dirender dengan sempurna.
