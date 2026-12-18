@@ -1,4 +1,4 @@
-const CACHE_NAME = "jemputin-shell-v2";
+const CACHE_NAME = "jemputin-shell-v6";
 const SHELL_ASSETS = [
   "/",
   "/index.html",

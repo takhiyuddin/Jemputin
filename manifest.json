@@ -4,8 +4,8 @@
   "description": "Platform pengelolaan sampah daur ulang, penjemputan kurir, kalkulator emisi CO2, dan pencairan poin.",
   "start_url": "/index.html",
   "display": "standalone",
-  "background_color": "#fcfcfc",
-  "theme_color": "#10b981",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
   "lang": "id",
   "icons": [
     {

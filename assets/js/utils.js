@@ -1,6 +1,6 @@
 /**
  * Jemputin Shared Utilities
- * Keamanan XSS, format tanggal lokal, kompresi gambar, jarak GPS, Toast & Confirm Modal.
+ * Keamanan XSS, format tanggal lokal, kompresi gambar, jarak GPS, Toast & Confirm Modal Light Mode.
  */
 (function (global) {
   "use strict";
@@ -98,7 +98,7 @@
       return { isOpen: false, label: "Nonaktif", detail: "Sedang tidak beroperasi" };
     }
     const now = nowDate instanceof Date ? nowDate : new Date();
-    const day = now.getDay(); // 0 = Minggu, 1 = Senin ... 6 = Sabtu
+    const day = now.getDay();
     const hour = now.getHours() + now.getMinutes() / 60;
     const openDays = Array.isArray(partner.open_days)
       ? partner.open_days
@@ -162,7 +162,7 @@
     });
   }
 
-  // SHA-256 fallback untuk mode offline/static (mode server memakai scrypt + salt)
+  // SHA-256 fallback untuk mode offline/static
   async function sha256Hex(text) {
     if (global.crypto && global.crypto.subtle) {
       const buf = new TextEncoder().encode(text);
@@ -171,7 +171,6 @@
         .map((b) => b.toString(16).padStart(2, "0"))
         .join("");
     }
-    // Fallback deterministik jika non-secure context (file:// pada beberapa browser)
     let h1 = 0xdeadbeef,
       h2 = 0x41c6ce57;
     for (let i = 0; i < text.length; i++) {
@@ -184,7 +183,7 @@
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(16, "0");
   }
 
-  // Toast Notification (menggantikan alert() bawaan browser)
+  // Toast Notification Light Mode
   function ensureToastContainer() {
     let el = document.getElementById("jemputinToastContainer");
     if (!el) {
@@ -203,14 +202,14 @@
       success: "bi-check-circle-fill text-success",
       error: "bi-exclamation-octagon-fill text-danger",
       warning: "bi-exclamation-triangle-fill text-warning",
-      info: "bi-info-circle-fill text-info",
+      info: "bi-info-circle-fill text-primary",
     };
     const toast = document.createElement("div");
     toast.className = `jemputin-toast toast-${type}`;
     toast.innerHTML = `
       <i class="bi ${icons[type] || icons.info} fs-5 flex-shrink-0"></i>
       <div class="flex-grow-1">${escapeHTML(message)}</div>
-      <button type="button" class="btn-close btn-close-white btn-sm" aria-label="Tutup notifikasi"></button>
+      <button type="button" class="btn-close" aria-label="Tutup notifikasi"></button>
     `;
     toast.querySelector(".btn-close").addEventListener("click", () => toast.remove());
     container.appendChild(toast);
@@ -219,7 +218,7 @@
     }, durationMs);
   }
 
-  // Confirm Modal Kustom (menggantikan confirm() bawaan browser)
+  // Confirm Modal Kustom Light Mode
   function showConfirmModal(title, message, options = {}) {
     return new Promise((resolve) => {
       let modalEl = document.getElementById("jemputinConfirmModal");
@@ -236,7 +235,7 @@
               <p class="text-muted small mb-4" id="jConfirmMsg"></p>
               <div class="d-flex gap-2 justify-content-center">
                 <button type="button" class="btn-outline-modern flex-fill" id="jConfirmCancel">Batal</button>
-                <button type="button" class="btn-black flex-fill" id="jConfirmOk">Ya, Lanjutkan</button>
+                <button type="button" class="btn-emerald flex-fill" id="jConfirmOk">Ya, Lanjutkan</button>
               </div>
             </div>
           </div>
@@ -253,7 +252,7 @@
       const cancelBtn = modalEl.querySelector("#jConfirmCancel");
       okBtn.textContent = options.confirmText || "Ya, Lanjutkan";
       cancelBtn.textContent = options.cancelText || "Batal";
-      okBtn.style.backgroundColor = isDanger ? "#dc2626" : "";
+      okBtn.className = isDanger ? "btn-danger-modern flex-fill" : "btn-emerald flex-fill";
 
       const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
       let settled = false;
@@ -303,7 +302,7 @@
     if (kg >= 15) {
       return { name: "Green Hero", icon: "bi-shield-check", color: "#0284c7", nextKg: 40, progress: Math.min(100, Math.round(((kg - 15) / 25) * 100)) };
     }
-    return { name: "Eco Starter", icon: "bi-seedling", color: "#d97706", nextKg: 15, progress: Math.min(100, Math.round((kg / 15) * 100)) };
+    return { name: "Eco Starter", icon: "bi-flower1", color: "#d97706", nextKg: 15, progress: Math.min(100, Math.round((kg / 15) * 100)) };
   }
 
   global.JemputinUtils = {

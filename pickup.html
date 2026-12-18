@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10b981" />
+    <meta name="theme-color" content="#059669" />
     <title>Jemputin | Jadwalkan Penjemputan</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
@@ -19,7 +19,7 @@
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <link
       rel="stylesheet"
@@ -28,26 +28,26 @@
     <link rel="stylesheet" href="assets/css/main.css" />
     <style>
       #pickupPinMap {
-        height: 230px;
+        height: 240px;
         border-radius: 16px;
-        border: 1px solid var(--border-light);
+        border: 1px solid var(--border-color);
         z-index: 1;
       }
       .waste-item-row {
-        background: #fafafa;
-        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: var(--bg-soft);
+        border: 1px solid var(--border-color);
         border-radius: 16px;
-        padding: 14px;
+        padding: 14px 16px;
       }
       .estimate-banner {
         background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
-        border: 1px solid rgba(5, 150, 105, 0.2);
+        border: 1px solid rgba(5, 150, 105, 0.22);
         border-radius: 18px;
         padding: 18px 20px;
       }
       .img-preview {
         border-radius: 16px;
-        border: 1px solid var(--border-light);
+        border: 1px solid var(--border-color);
         max-height: 220px;
         object-fit: cover;
       }
@@ -58,14 +58,14 @@
 
     <main class="main-container-narrow">
       <div class="card-modern">
-        <div class="mb-4 pb-3 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <div class="mb-4 pb-3 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
           <div>
             <h2 class="fw-bold mb-1">Jadwal Penjemputan Multi-Item</h2>
             <p class="text-muted small mb-0">
               Pilih mitra langsung di sini, tentukan beberapa kategori sampah sekaligus, dan pantau estimasi poin secara real-time.
             </p>
           </div>
-          <a href="locations.html" class="btn-outline-modern">
+          <a href="locations.html" class="btn-outline-modern flex-shrink-0">
             <i class="bi bi-map"></i> Lihat Peta Mitra
           </a>
         </div>
@@ -73,24 +73,24 @@
         <form id="pickupForm" novalidate>
           <!-- 1. Mitra Bank Sampah -->
           <div class="mb-4">
-            <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
               <label for="partnerSelect" class="form-label-modern mb-0">Mitra Bank Sampah Tujuan</label>
-              <button type="button" class="btn btn-sm btn-link text-success text-decoration-none fw-semibold p-0" id="btnPickNearest">
+              <button type="button" class="btn-link-emerald" id="btnPickNearest">
                 <i class="bi bi-crosshair me-1"></i>Pilih Mitra Terdekat
               </button>
             </div>
             <select id="partnerSelect" class="form-select-modern" required>
               <option value="">Memuat daftar mitra...</option>
             </select>
-            <div class="small text-muted mt-1" id="partnerMetaInfo"></div>
+            <div class="small text-muted mt-2" id="partnerMetaInfo"></div>
           </div>
 
           <!-- 2. Alamat + Pin Peta GPS -->
           <div class="mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
               <label for="alamatRumah" class="form-label-modern mb-0">Alamat Penjemputan (Rumah / Kantor)</label>
-              <div class="d-flex flex-wrap gap-2">
-                <select id="savedAddressSelect" class="form-select form-select-sm rounded-pill d-none" style="width: auto"></select>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <select id="savedAddressSelect" class="form-select-modern py-1 px-3 small d-none" style="width: auto; min-width: 185px;"></select>
                 <button type="button" class="btn-outline-modern py-1 px-3 small" id="btnGpsAddress">
                   <i class="bi bi-geo-alt-fill text-success"></i> Gunakan GPS Saya
                 </button>
@@ -106,7 +106,7 @@
               style="resize: none"
             ></textarea>
             <div id="pickupPinMap" aria-label="Peta titik penjemputan"></div>
-            <div class="small text-muted mt-1" id="pinCoordText">
+            <div class="small text-muted mt-2" id="pinCoordText">
               Klik peta atau geser pin untuk menandai lokasi rumah agar kurir mudah bernavigasi.
             </div>
           </div>
@@ -129,7 +129,7 @@
 
           <!-- 4. Daftar Multi-Item Sampah -->
           <div class="mb-4">
-            <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
               <label class="form-label-modern mb-0">Rincian Jenis & Perkiraan Berat Sampah (Total Min. 2 Kg)</label>
               <button type="button" class="btn-outline-modern py-1 px-3 small" id="btnAddItem">
                 <i class="bi bi-plus-lg"></i> Tambah Jenis Sampah
@@ -143,15 +143,15 @@
             <div class="row g-3 text-center text-md-start align-items-center">
               <div class="col-md-4">
                 <div class="small text-muted">Total Perkiraan Berat</div>
-                <div class="fw-bold fs-5 text-dark" id="estTotalKg">0 Kg</div>
+                <div class="fw-bold fs-5 tabular-nums" id="estTotalKg">0 Kg</div>
               </div>
               <div class="col-md-4">
                 <div class="small text-muted">Estimasi Poin (Rp)</div>
-                <div class="fw-bold fs-5 text-success" id="estTotalPoints">Rp 0</div>
+                <div class="fw-bold fs-5 text-success tabular-nums" id="estTotalPoints">Rp 0</div>
               </div>
               <div class="col-md-4">
                 <div class="small text-muted">Estimasi CO₂ Dicegah</div>
-                <div class="fw-bold fs-5 text-primary" id="estTotalCo2">0 Kg CO₂</div>
+                <div class="fw-bold fs-5 text-primary tabular-nums" id="estTotalCo2">0 Kg CO₂</div>
               </div>
             </div>
             <div class="small text-muted mt-2 pt-2 border-top">
@@ -167,7 +167,7 @@
             </label>
             <input
               type="file"
-              class="form-control-modern bg-white"
+              class="form-control-modern"
               id="buktiFoto"
               accept="image/jpeg,image/png,image/webp"
               required
@@ -191,7 +191,7 @@
             />
           </div>
 
-          <button type="submit" id="submitBtn" class="btn-black w-100 py-3">
+          <button type="submit" id="submitBtn" class="btn-emerald w-100 py-3">
             <i class="bi bi-send"></i> Kirim Permintaan Penjemputan
           </button>
         </form>
@@ -207,10 +207,10 @@
           </div>
           <h4 class="fw-bold mb-2">Penjemputan Dijadwalkan!</h4>
           <p class="text-muted small mb-3" id="successModalMsg"></p>
-          <div class="p-3 rounded-4 bg-light small mb-4 text-start" id="successModalDetail"></div>
+          <div class="p-3 rounded-4 border small mb-4 text-start" style="background: var(--bg-soft);" id="successModalDetail"></div>
           <div class="d-flex gap-2 justify-content-center">
             <button type="button" class="btn-outline-modern" data-bs-dismiss="modal">Buat Lagi</button>
-            <a href="dashboard.html" class="btn-black">Lacak di Dashboard</a>
+            <a href="dashboard.html" class="btn-emerald">Lacak di Dashboard</a>
           </div>
         </div>
       </div>
@@ -240,13 +240,11 @@
         let pinLat = -7.7565;
         let pinLng = 110.3982;
 
-        // Batas tanggal minimal hari ini (mencegah tanggal masa lalu)
         const dateInput = document.getElementById("tanggal");
         const todayStr = U.toLocalISODate(new Date());
         dateInput.min = todayStr;
         dateInput.value = todayStr;
 
-        // Pre-fill alamat utama & daftar alamat tersimpan
         const addrInput = document.getElementById("alamatRumah");
         if (user.default_address) addrInput.value = user.default_address;
         if (user.saved_addresses && user.saved_addresses.length > 0) {
@@ -267,12 +265,12 @@
           });
         }
 
-        // Peta Pin Lokasi Rumah
         const map = L.map("pickupPinMap").setView([pinLat, pinLng], 14);
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution: "&copy; OpenStreetMap",
         }).addTo(map);
         const marker = L.marker([pinLat, pinLng], { draggable: true }).addTo(map);
+        setTimeout(() => map.invalidateSize(), 200);
 
         function movePin(lat, lng) {
           pinLat = Number(lat);
@@ -289,7 +287,6 @@
         });
         map.on("click", (e) => movePin(e.latlng.lat, e.latlng.lng));
 
-        // Deteksi GPS + Reverse Geocoding (Nominatim)
         document.getElementById("btnGpsAddress").addEventListener("click", () => {
           if (!navigator.geolocation) {
             return U.showToast("Browser tidak mendukung GPS.", "warning");
@@ -322,7 +319,6 @@
           );
         });
 
-        // Muat Mitra & Tarif Sampah
         const [ptRes, rateRes] = await Promise.all([
           window.JemputinAPI.getPartners(),
           window.JemputinAPI.getRates(),
@@ -350,11 +346,10 @@
           }
           const st = U.getPartnerOpenState(p);
           const dist = U.haversineKm(pinLat, pinLng, p.lat, p.lng).toFixed(1);
-          info.innerHTML = `<i class="bi bi-geo-alt me-1"></i>${U.escapeHTML(p.address)} • <strong>${st.label}</strong> (${U.escapeHTML(st.detail)}) • ~${dist} km • Menerima: ${U.escapeHTML((p.accepted_types || []).join(", "))}`;
+          info.innerHTML = `<i class="bi bi-geo-alt me-1 text-success"></i>${U.escapeHTML(p.address)} • <strong>${st.label}</strong> (${U.escapeHTML(st.detail)}) • ~${dist} km • Menerima: ${U.escapeHTML((p.accepted_types || []).join(", "))}`;
         }
         partnerSel.addEventListener("change", updatePartnerInfo);
 
-        // Preselect dari URL ?partner_id=
         const urlPid = new URLSearchParams(window.location.search).get("partner_id");
         if (urlPid && partners.some((p) => p.id === Number(urlPid))) {
           partnerSel.value = urlPid;
@@ -377,7 +372,6 @@
           U.showToast(`Mitra terdekat dipilih: ${best.name} (~${minD.toFixed(1)} km).`, "success");
         });
 
-        // Multi-Item Sampah Builder
         const itemsContainer = document.getElementById("wasteItemsContainer");
 
         function recalcEstimates() {
@@ -414,19 +408,21 @@
             )
             .join("");
           row.innerHTML = `
-            <div class="row g-2 align-items-center">
+            <div class="row g-2 align-items-end">
               <div class="col-md-6">
+                <label class="small text-muted fw-semibold d-block mb-1">Kategori Sampah</label>
                 <select class="form-select-modern py-2 item-cat" required aria-label="Kategori Sampah">
                   <option value="">Pilih kategori sampah...</option>
                   ${optionsHtml}
                 </select>
               </div>
               <div class="col-6 col-md-3">
-                <input type="number" class="form-control-modern py-2 item-kg" step="0.1" min="0.5" max="500" required placeholder="Berat (Kg)" aria-label="Perkiraan berat" />
+                <label class="small text-muted fw-semibold d-block mb-1">Berat (Kg / L)</label>
+                <input type="number" class="form-control-modern py-2 item-kg" step="0.1" min="0.5" max="500" required placeholder="Contoh: 2.5" aria-label="Perkiraan berat" />
               </div>
-              <div class="col-4 col-md-2 text-md-end small fw-semibold text-success item-subtotal">Rp 0</div>
-              <div class="col-2 col-md-1 text-end">
-                <button type="button" class="btn btn-sm btn-outline-danger rounded-circle btn-remove-item" aria-label="Hapus item">
+              <div class="col-4 col-md-2 text-md-end pb-2 small fw-semibold text-success tabular-nums item-subtotal">Rp 0</div>
+              <div class="col-2 col-md-1 text-end pb-1">
+                <button type="button" class="btn-icon-danger btn-remove-item" aria-label="Hapus item" title="Hapus baris">
                   <i class="bi bi-trash"></i>
                 </button>
               </div>
@@ -448,7 +444,6 @@
         addWasteRow("Plastik");
         document.getElementById("btnAddItem").addEventListener("click", () => addWasteRow());
 
-        // Kompresi Foto Otomatis
         document.getElementById("buktiFoto").addEventListener("change", async function (e) {
           const file = e.target.files[0];
           const statusEl = document.getElementById("photoStatusText");
@@ -473,7 +468,6 @@
           }
         });
 
-        // Submit Form Penjemputan
         document.getElementById("pickupForm").addEventListener("submit", async function (e) {
           e.preventDefault();
           const partner_id = Number(partnerSel.value);
@@ -540,7 +534,6 @@
             bootstrap.Modal.getOrCreateInstance(document.getElementById("successModal")).show();
             window.JemputinLayout.refreshNotifications();
 
-            // Reset items & foto
             itemsContainer.innerHTML = "";
             addWasteRow("Plastik");
             document.getElementById("buktiFoto").value = "";

@@ -1,6 +1,6 @@
 /**
  * Jemputin Shared Layout (Navbar, Global Search, Notification Center, Footer, PWA SW)
- * Menghilangkan duplikasi kode navbar di seluruh halaman.
+ * 100% Pure Light Mode — konsisten di seluruh halaman.
  */
 (function (global) {
   "use strict";
@@ -59,7 +59,7 @@
 
       const rightControls = user
         ? `
-          <button type="button" class="icon-btn" id="btnOpenGlobalSearch" aria-label="Pencarian Global" title="Cari mitra, artikel, atau order">
+          <button type="button" class="icon-btn" id="btnOpenGlobalSearch" aria-label="Pencarian Global" title="Cari mitra, artikel, atau order (Ctrl+K)">
             <i class="bi bi-search"></i>
           </button>
           <button type="button" class="icon-btn" id="btnOpenNotifications" aria-label="Notifikasi" title="Pusat Notifikasi">
@@ -70,35 +70,38 @@
             <button type="button" class="avatar-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu Akun">
               ${U.escapeHTML(initials || "U")}
             </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-4 p-2" style="min-width: 220px;">
+            <ul class="dropdown-menu dropdown-menu-end mt-2">
               <li class="px-3 py-2">
-                <div class="fw-bold text-dark">${U.escapeHTML(user.nama)}</div>
-                <div class="small text-muted">@${U.escapeHTML(user.username)} ${roleBadge}</div>
+                <div class="fw-bold" style="color: var(--text-primary);">${U.escapeHTML(user.nama)}</div>
+                <div class="small text-muted d-flex align-items-center flex-wrap gap-1 mt-1">
+                  <span>@${U.escapeHTML(user.username)}</span>
+                  ${roleBadge}
+                </div>
               </li>
               <li><hr class="dropdown-divider my-1" /></li>
               <li>
-                <a class="dropdown-item rounded-3 py-2" href="profile.html">
-                  <i class="bi bi-person-gear me-2"></i>Profil & Pengaturan
+                <a class="dropdown-item" href="profile.html">
+                  <i class="bi bi-person-gear me-2 text-success"></i>Profil & Pengaturan
                 </a>
               </li>
               <li>
-                <a class="dropdown-item rounded-3 py-2" href="dashboard.html">
-                  <i class="bi bi-speedometer2 me-2"></i>Dashboard Saya
+                <a class="dropdown-item" href="dashboard.html">
+                  <i class="bi bi-speedometer2 me-2 text-success"></i>Dashboard Saya
                 </a>
               </li>
               ${
                 user.role === "kurir" || user.role === "admin"
-                  ? `<li><a class="dropdown-item rounded-3 py-2" href="courier.html"><i class="bi bi-truck me-2"></i>Panel Kurir</a></li>`
+                  ? `<li><a class="dropdown-item" href="courier.html"><i class="bi bi-truck me-2 text-success"></i>Panel Kurir</a></li>`
                   : ""
               }
               ${
                 user.role === "admin"
-                  ? `<li><a class="dropdown-item rounded-3 py-2" href="admin.html"><i class="bi bi-shield-lock me-2"></i>Panel Admin Mitra</a></li>`
+                  ? `<li><a class="dropdown-item" href="admin.html"><i class="bi bi-shield-lock me-2 text-success"></i>Panel Admin Mitra</a></li>`
                   : ""
               }
               <li><hr class="dropdown-divider my-1" /></li>
               <li>
-                <button type="button" class="dropdown-item text-danger fw-semibold rounded-3 py-2" id="btnNavLogout">
+                <button type="button" class="dropdown-item text-danger fw-semibold" id="btnNavLogout">
                   <i class="bi bi-box-arrow-right me-2"></i>Keluar
                 </button>
               </li>
@@ -106,11 +109,11 @@
           </div>
         `
         : `
-          <button type="button" class="icon-btn" id="btnOpenGlobalSearch" aria-label="Pencarian Global" title="Cari mitra atau artikel">
+          <button type="button" class="icon-btn" id="btnOpenGlobalSearch" aria-label="Pencarian Global" title="Cari mitra atau artikel (Ctrl+K)">
             <i class="bi bi-search"></i>
           </button>
           <a href="login.html" class="btn-outline-modern py-2 px-3">Masuk</a>
-          <a href="register.html" class="btn-black py-2 px-3 d-none d-sm-inline-flex">Daftar</a>
+          <a href="register.html" class="btn-emerald py-2 px-3 d-none d-sm-inline-flex">Daftar</a>
         `;
 
       navRoot.innerHTML = `
@@ -132,8 +135,8 @@
 
             <div class="nav-right">
               ${rightControls}
-              <button type="button" class="icon-btn menu-toggle-btn" id="btnToggleMobileMenu" aria-label="Buka menu navigasi">
-                <i class="bi bi-list fs-3"></i>
+              <button type="button" class="icon-btn menu-toggle-btn" id="btnToggleMobileMenu" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileMenu">
+                <i class="bi bi-list fs-4"></i>
               </button>
             </div>
           </div>
@@ -141,9 +144,23 @@
       `;
 
       const toggleBtn = document.getElementById("btnToggleMobileMenu");
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", () => {
-          document.getElementById("mobileMenu").classList.toggle("show-mobile");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (toggleBtn && mobileMenu) {
+        toggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = mobileMenu.classList.toggle("show-mobile");
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.addEventListener("click", (e) => {
+          if (
+            mobileMenu.classList.contains("show-mobile") &&
+            !mobileMenu.contains(e.target) &&
+            !toggleBtn.contains(e.target)
+          ) {
+            mobileMenu.classList.remove("show-mobile");
+            toggleBtn.setAttribute("aria-expanded", "false");
+          }
         });
       }
 
@@ -177,17 +194,18 @@
           ? "Mode Full-Stack (SQLite API)"
           : "Mode Offline (Penyimpanan Terisolasi per Akun)";
       footerRoot.innerHTML = `
-        <footer class="border-top mt-5 py-4 text-muted" style="font-size: 0.85rem; background: #fff;">
-          <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2" style="max-width: 1140px; padding: 0 20px;">
+        <footer class="border-top mt-5 py-4 text-muted" style="font-size: 0.85rem; background: #ffffff; border-color: var(--border-color) !important;">
+          <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3" style="max-width: 1140px; padding: 0 20px;">
             <div class="d-flex align-items-center gap-2">
               <i class="bi bi-recycle text-success"></i>
-              <strong>Jemputin</strong> &copy; 2026 — Ekonomi Sirkular & Pengelolaan Sampah.
+              <strong style="color: var(--text-primary);">Jemputin</strong>
+              <span>&copy; 2026 — Ekonomi Sirkular & Pengelolaan Sampah.</span>
             </div>
-            <div class="d-flex align-items-center gap-3 small">
+            <div class="d-flex align-items-center flex-wrap justify-content-center gap-3 small">
               <span class="badge-pill-soft badge-soft-neutral">${U.escapeHTML(modeLabel)}</span>
-              <a href="locations.html" class="text-muted text-decoration-none">Lokasi</a>
-              <a href="edukasi.html" class="text-muted text-decoration-none">Edukasi</a>
-              <a href="dashboard.html#kalkulator-emisi" class="text-muted text-decoration-none">Kalkulator</a>
+              <a href="locations.html" class="footer-link">Lokasi</a>
+              <a href="edukasi.html" class="footer-link">Edukasi</a>
+              <a href="dashboard.html#kalkulator-emisi" class="footer-link">Kalkulator</a>
             </div>
           </div>
         </footer>
@@ -226,6 +244,14 @@
         timer = setTimeout(() => runGlobalSearch(input.value), 200);
       });
       searchModal.addEventListener("shown.bs.modal", () => input.focus());
+
+      // Shortcut keyboard Cmd+K / Ctrl+K untuk pencarian global
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          bootstrap.Modal.getOrCreateInstance(searchModal).show();
+        }
+      });
     }
 
     const btnSearch = document.getElementById("btnOpenGlobalSearch");
@@ -244,7 +270,7 @@
         <div class="offcanvas-header border-bottom">
           <h5 class="offcanvas-title fw-bold"><i class="bi bi-bell me-2 text-success"></i>Notifikasi</h5>
           <div class="d-flex align-items-center gap-2">
-            <button type="button" class="btn btn-sm btn-link text-decoration-none text-success fw-semibold" id="btnMarkAllRead">Tandai dibaca</button>
+            <button type="button" class="btn-link-emerald" id="btnMarkAllRead">Tandai dibaca</button>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
           </div>
         </div>
@@ -255,9 +281,13 @@
       document.body.appendChild(notifCanvas);
 
       notifCanvas.querySelector("#btnMarkAllRead").addEventListener("click", async () => {
-        await global.JemputinAPI.markNotificationsRead();
-        refreshNotifications();
-        U.showToast("Semua notifikasi ditandai sudah dibaca.", "success");
+        try {
+          await global.JemputinAPI.markNotificationsRead();
+          refreshNotifications();
+          U.showToast("Semua notifikasi ditandai sudah dibaca.", "success");
+        } catch (err) {
+          U.showToast(err.message, "error");
+        }
       });
     }
 
@@ -286,12 +316,12 @@
         html += res.partners
           .map(
             (p) => `
-          <a href="locations.html?q=${encodeURIComponent(p.name)}" class="d-flex justify-content-between align-items-center p-2 rounded-3 text-decoration-none text-dark border mb-2">
+          <a href="locations.html?q=${encodeURIComponent(p.name)}" class="search-result-item">
             <div>
               <div class="fw-semibold">${U.escapeHTML(p.name)}</div>
               <div class="small text-muted">${U.escapeHTML(p.address)}</div>
             </div>
-            <i class="bi bi-geo-alt text-success"></i>
+            <i class="bi bi-geo-alt text-success fs-5"></i>
           </a>`
           )
           .join("");
@@ -301,12 +331,12 @@
         html += res.articles
           .map(
             (a) => `
-          <a href="edukasi.html#artikel/${encodeURIComponent(a.slug)}" class="d-flex justify-content-between align-items-center p-2 rounded-3 text-decoration-none text-dark border mb-2">
+          <a href="edukasi.html#artikel/${encodeURIComponent(a.slug)}" class="search-result-item">
             <div>
               <div class="fw-semibold">${U.escapeHTML(a.title)}</div>
               <div class="small text-muted">${U.escapeHTML(a.category)}</div>
             </div>
-            <i class="bi bi-book text-primary"></i>
+            <i class="bi bi-book text-success fs-5"></i>
           </a>`
           )
           .join("");
@@ -316,7 +346,7 @@
         html += res.pickups
           .map(
             (p) => `
-          <a href="dashboard.html" class="d-flex justify-content-between align-items-center p-2 rounded-3 text-decoration-none text-dark border mb-2">
+          <a href="dashboard.html" class="search-result-item">
             <div>
               <div class="fw-semibold">${U.escapeHTML(p.order_code)}</div>
               <div class="small text-muted">${U.formatDateID(p.pickup_date)}</div>
@@ -356,10 +386,10 @@
           box.innerHTML = data.notifications
             .map(
               (n) => `
-            <a href="${U.escapeHTML(n.link || "dashboard.html")}" class="d-block p-3 rounded-4 border mb-2 text-decoration-none text-dark ${n.is_read ? "bg-white" : "bg-success-subtle border-success-subtle"}">
+            <a href="${U.escapeHTML(n.link || "dashboard.html")}" class="notif-item ${n.is_read ? "" : "unread"}">
               <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                 <strong class="small">${U.escapeHTML(n.title)}</strong>
-                ${n.is_read ? "" : '<span class="badge bg-success rounded-pill" style="font-size:0.65rem;">Baru</span>'}
+                ${n.is_read ? "" : '<span class="badge-pill-soft badge-soft-success" style="font-size:0.68rem;">Baru</span>'}
               </div>
               <div class="small text-muted mb-1">${U.escapeHTML(n.message)}</div>
               <div class="text-muted" style="font-size:0.72rem;">${U.formatDateTimeID(n.created_at)}</div>

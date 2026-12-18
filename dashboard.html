@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10b981" />
+    <meta name="theme-color" content="#059669" />
     <title>Jemputin | Dashboard Nasabah</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
@@ -19,7 +19,7 @@
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="assets/css/main.css" />
@@ -30,15 +30,19 @@
         gap: 16px;
       }
       .stat-box {
-        background: #fdfdfd;
+        background: #f8fafc;
         border: 1px solid var(--border-light);
-        border-radius: 20px;
+        border-radius: 18px;
         padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
       }
       .stat-val {
-        font-size: 1.6rem;
+        font-size: 1.55rem;
         font-weight: 800;
         letter-spacing: -0.03em;
+        line-height: 1.2;
       }
       .chart-box {
         position: relative;
@@ -50,22 +54,126 @@
         border-radius: 20px;
         padding: 20px;
         margin-bottom: 14px;
-        background: #fff;
+        background: #ffffff;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .order-card:hover {
+        border-color: var(--accent-green-border);
+        box-shadow: var(--shadow-card);
+      }
+      .order-card:last-child {
+        margin-bottom: 0;
+      }
+      .star-picker {
+        display: inline-flex;
+        gap: 6px;
       }
       .star-picker i {
-        font-size: 1.7rem;
+        font-size: 1.8rem;
         cursor: pointer;
-        color: #d1d5db;
-        transition: color 0.15s;
+        color: #d4d4d8;
+        transition: color 0.15s ease, transform 0.15s ease;
+      }
+      .star-picker i:hover {
+        transform: scale(1.1);
       }
       .star-picker i.active {
         color: #f59e0b;
       }
       .tier-card {
-        background: linear-gradient(135deg, #1a1a1c 0%, #27272a 100%);
-        color: #fff;
-        border-radius: 24px;
-        padding: 24px;
+        background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 55%, #ffffff 100%);
+        color: var(--text-primary);
+        border: 1px solid #bbf7d0;
+        border-radius: 22px;
+        padding: 26px;
+        box-shadow: var(--shadow-card);
+      }
+      .tier-progress-track {
+        height: 10px;
+        border-radius: 99px;
+        background: #d1fae5;
+        overflow: hidden;
+      }
+      .tier-progress-bar {
+        background: linear-gradient(90deg, #10b981, #059669);
+        border-radius: 99px;
+        transition: width 0.35s ease;
+      }
+      .referral-box {
+        background: #ffffff;
+        border: 1px solid #d1fae5;
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+      .leaderboard-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--border-light);
+        background: #ffffff;
+        margin-bottom: 8px;
+      }
+      .leaderboard-row:last-child {
+        margin-bottom: 0;
+      }
+      .leaderboard-row.is-me {
+        background: var(--accent-green-soft);
+        border-color: var(--accent-green-border);
+      }
+      .rank-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #f1f5f9;
+        color: var(--text-secondary);
+        font-weight: 700;
+        font-size: 0.78rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .rank-badge.top-1 {
+        background: #fef3c7;
+        color: #b45309;
+      }
+      .rank-badge.top-2 {
+        background: #e2e8f0;
+        color: #334155;
+      }
+      .rank-badge.top-3 {
+        background: #ffedd5;
+        color: #c2410c;
+      }
+      .pw-wrap {
+        position: relative;
+      }
+      .pw-wrap .form-control-modern {
+        padding-right: 46px;
+      }
+      .pw-toggle {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+      .pw-toggle:hover {
+        background: var(--accent-green-soft);
+        color: var(--accent-green-dark);
       }
       @media (max-width: 991px) {
         .stats-grid {
@@ -86,16 +194,19 @@
       <!-- Hero Sambutan -->
       <section class="mesh-hero d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
         <div>
+          <span class="badge-pill-soft badge-soft-success mb-2">
+            <i class="bi bi-speedometer2"></i> Dashboard Nasabah
+          </span>
           <h1 id="greetingName">Halo, Nasabah!</h1>
           <p class="mb-0">
-            Pantau saldo poin terverifikasi, pelacakan kurir, dampak karbon, dan pencairan dana Anda.
+            Pantau saldo poin terverifikasi, pelacakan kurir, dampak karbon, dan pencairan dana Anda secara transparan.
           </p>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-          <a href="pickup.html" class="btn-outline-modern bg-white">
+        <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+          <a href="pickup.html" class="btn-outline-modern">
             <i class="bi bi-truck"></i> Jadwalkan Jemput
           </a>
-          <button type="button" class="btn-black" id="btnOpenWithdraw">
+          <button type="button" class="btn-emerald" id="btnOpenWithdraw">
             <i class="bi bi-wallet2"></i> Tarik / Tukar Poin
           </button>
         </div>
@@ -111,37 +222,37 @@
         </div>
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="d-flex justify-content-between text-muted small mb-2">
+            <div class="d-flex justify-content-between align-items-center text-muted small mb-2">
               <span>Saldo Poin Aktif</span>
               <i class="bi bi-coin text-warning fs-5"></i>
             </div>
-            <div class="stat-val text-dark" id="totalPoinUI">Rp 0</div>
-            <div class="small text-muted mt-1" id="bonusPoinInfo">Termasuk bonus kuis/referral</div>
+            <div class="stat-val text-dark tabular-nums" id="totalPoinUI">Rp 0</div>
+            <div class="small text-muted mt-1" id="bonusPoinInfo">Termasuk bonus kuis & referral</div>
           </div>
           <div class="stat-box">
-            <div class="d-flex justify-content-between text-muted small mb-2">
+            <div class="d-flex justify-content-between align-items-center text-muted small mb-2">
               <span>Poin Menunggu Verifikasi</span>
               <i class="bi bi-hourglass-split text-info fs-5"></i>
             </div>
-            <div class="stat-val text-secondary" id="pendingPoinUI">Rp 0</div>
+            <div class="stat-val text-secondary tabular-nums" id="pendingPoinUI">Rp 0</div>
             <div class="small text-muted mt-1" id="pendingOrderInfo">0 order aktif</div>
           </div>
           <div class="stat-box">
-            <div class="d-flex justify-content-between text-muted small mb-2">
+            <div class="d-flex justify-content-between align-items-center text-muted small mb-2">
               <span>Total Sampah Disetor</span>
               <i class="bi bi-box-seam text-primary fs-5"></i>
             </div>
-            <div class="stat-val">
+            <div class="stat-val tabular-nums">
               <span id="totalBeratUI">0</span> <span class="fs-6 fw-medium text-muted">Kg</span>
             </div>
             <div class="small text-muted mt-1" id="completedOrderInfo">0 penjemputan selesai</div>
           </div>
           <div class="stat-box">
-            <div class="d-flex justify-content-between text-muted small mb-2">
+            <div class="d-flex justify-content-between align-items-center text-muted small mb-2">
               <span>Emisi CO₂ Dicegah</span>
               <i class="bi bi-cloud-check text-success fs-5"></i>
             </div>
-            <div class="stat-val text-success">
+            <div class="stat-val text-success tabular-nums">
               <span id="co2Result">0</span> <span class="fs-6 fw-medium text-muted">Kg</span>
             </div>
             <div class="small text-muted mt-1" id="treeEquivInfo">≈ 0 pohon dewasa/tahun</div>
@@ -156,32 +267,32 @@
             <div>
               <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
                 <div>
-                  <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 small fw-semibold mb-2">
-                    Level Kontributor
+                  <span class="badge-pill-soft badge-soft-success mb-2">
+                    <i class="bi bi-award"></i> Level Kontributor
                   </span>
                   <h4 class="fw-bold mb-1" id="tierNameUI">Eco Starter</h4>
-                  <div class="small text-white-50" id="tierNextUI">Kumpulkan 15 Kg untuk naik level</div>
+                  <div class="small text-muted" id="tierNextUI">Kumpulkan 15 Kg untuk naik level</div>
                 </div>
-                <div class="text-end">
-                  <div class="small text-white-50">Streak Rutin</div>
-                  <div class="fw-bold fs-5 text-warning">
+                <div class="text-end flex-shrink-0">
+                  <div class="small text-muted">Streak Rutin</div>
+                  <div class="fw-bold fs-5 text-warning tabular-nums">
                     <i class="bi bi-fire"></i> <span id="streakUI">1</span> Minggu
                   </div>
                 </div>
               </div>
-              <div class="progress bg-secondary bg-opacity-25 mb-3" style="height: 10px; border-radius: 99px">
-                <div class="progress-bar bg-success" id="tierProgressBar" style="width: 10%"></div>
+              <div class="progress tier-progress-track mb-3">
+                <div class="progress-bar tier-progress-bar" id="tierProgressBar" style="width: 10%"></div>
               </div>
               <div class="d-flex flex-wrap gap-2 mb-3" id="badgesContainer"></div>
             </div>
 
-            <div class="p-3 rounded-4 bg-white bg-opacity-10 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="referral-box d-flex flex-wrap justify-content-between align-items-center gap-2">
               <div class="small">
-                <div class="text-white-50">Kode Referral Anda (+2.000 poin/teman)</div>
-                <strong class="fs-6" id="referralCodeUI">-</strong>
+                <div class="text-muted">Kode Referral Anda (+2.000 poin/teman)</div>
+                <strong class="fs-6 text-success" id="referralCodeUI">-</strong>
               </div>
-              <button type="button" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold" id="btnCopyRef">
-                <i class="bi bi-clipboard me-1"></i>Salin Kode
+              <button type="button" class="btn-outline-modern py-1 px-3 small" id="btnCopyRef">
+                <i class="bi bi-clipboard"></i> Salin Kode
               </button>
             </div>
           </div>
@@ -232,7 +343,7 @@
         <div class="card-header-modern">
           <div>
             <h5><i class="bi bi-calculator text-success me-2"></i>Kalkulator Emisi & Simulasi Poin</h5>
-            <p class="text-muted small mb-0">
+            <p class="text-muted small mb-0 mt-1">
               Geser atau masukkan perkiraan berat sampah untuk melihat simulasi penghasilan poin (Rp) dan pengurangan karbon.
             </p>
           </div>
@@ -243,24 +354,24 @@
             <div class="row g-3" id="calcInputsGrid"></div>
           </div>
           <div class="col-lg-5">
-            <div class="p-4 rounded-4 border" style="background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 100%)">
+            <div class="p-4 rounded-4 border" style="background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 100%); border-color: #bbf7d0 !important;">
               <div class="small text-muted mb-1">Estimasi Total Nilai Poin</div>
-              <div class="fw-bold fs-2 text-success mb-3" id="calcOutPoints">Rp 0</div>
+              <div class="fw-bold fs-2 text-success mb-3 tabular-nums" id="calcOutPoints">Rp 0</div>
               <div class="d-flex justify-content-between small py-2 border-top">
                 <span class="text-muted">Total Berat Sampah</span>
-                <strong id="calcOutKg">0 Kg</strong>
+                <strong class="tabular-nums" id="calcOutKg">0 Kg</strong>
               </div>
               <div class="d-flex justify-content-between small py-2 border-top">
                 <span class="text-muted">Emisi CO₂ Dicegah</span>
-                <strong class="text-primary" id="calcOutCo2">0 Kg CO₂</strong>
+                <strong class="text-primary tabular-nums" id="calcOutCo2">0 Kg CO₂</strong>
               </div>
               <div class="d-flex justify-content-between small py-2 border-top">
                 <span class="text-muted">Setara Penanaman Pohon</span>
-                <strong id="calcOutTrees">0 pohon/tahun</strong>
+                <strong class="tabular-nums" id="calcOutTrees">0 pohon/tahun</strong>
               </div>
               <div class="d-flex justify-content-between small py-2 border-top">
                 <span class="text-muted">Setara Penghematan Mobil</span>
-                <strong id="calcOutKm">0 km</strong>
+                <strong class="tabular-nums" id="calcOutKm">0 km</strong>
               </div>
             </div>
           </div>
@@ -272,11 +383,11 @@
         <div class="card-header-modern">
           <div>
             <h5>Pelacakan & Riwayat Penjemputan</h5>
-            <p class="text-muted small mb-0">
+            <p class="text-muted small mb-0 mt-1">
               Riwayat tercatat permanen di sistem demi transparansi saldo. Anda dapat menjadwal ulang atau membatalkan sebelum kurir berangkat.
             </p>
           </div>
-          <a href="pickup.html" class="btn-outline-modern">+ Buat Penjemputan</a>
+          <a href="pickup.html" class="btn-outline-modern"><i class="bi bi-plus-lg"></i> Buat Penjemputan</a>
         </div>
         <div id="historyList"></div>
       </section>
@@ -286,7 +397,7 @@
         <div class="card-header-modern">
           <div>
             <h5>Riwayat Pencairan & Penukaran Poin</h5>
-            <p class="text-muted small mb-0">
+            <p class="text-muted small mb-0 mt-1">
               Klik <strong>Struk</strong> untuk melihat detail referensi disbursement atau mencetak bukti transaksi.
             </p>
           </div>
@@ -330,7 +441,7 @@
                 <option value="Sore (16:00 - 18:00)">Sore (16:00 - 18:00 WIB)</option>
               </select>
             </div>
-            <button type="submit" class="btn-black w-100">Simpan Jadwal Baru</button>
+            <button type="submit" class="btn-emerald w-100">Simpan Jadwal Baru</button>
           </form>
         </div>
       </div>
@@ -376,9 +487,9 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
           </div>
 
-          <div class="alert alert-light border rounded-4 py-3 px-4 mb-4 d-flex justify-content-between align-items-center">
-            <span class="small text-muted">Saldo Aktif Tersedia</span>
-            <strong class="fs-4 text-success" id="infoSaldoTarik">Rp 0</strong>
+          <div class="p-3 px-4 rounded-4 mb-4 d-flex justify-content-between align-items-center" style="background: var(--accent-green-soft); border: 1px solid var(--accent-green-border);">
+            <span class="small fw-medium text-secondary">Saldo Aktif Tersedia</span>
+            <strong class="fs-4 text-success tabular-nums" id="infoSaldoTarik">Rp 0</strong>
           </div>
 
           <form id="formTarik" novalidate>
@@ -470,18 +581,23 @@
 
             <div class="mb-4">
               <label for="tarikPin" class="form-label-modern">Verifikasi PIN Pencairan (6 Digit)</label>
-              <input
-                type="password"
-                class="form-control-modern py-2"
-                id="tarikPin"
-                inputmode="numeric"
-                maxlength="6"
-                required
-                placeholder="Masukkan 6 digit PIN Anda (PIN akun demo: 123456)"
-              />
+              <div class="pw-wrap">
+                <input
+                  type="password"
+                  class="form-control-modern py-2"
+                  id="tarikPin"
+                  inputmode="numeric"
+                  maxlength="6"
+                  required
+                  placeholder="Masukkan 6 digit PIN Anda (PIN akun demo: 123456)"
+                />
+                <button type="button" class="pw-toggle" id="toggleTarikPin" aria-label="Tampilkan atau sembunyikan PIN">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
             </div>
 
-            <button type="submit" id="btnSubmitTarik" class="btn-black w-100 py-3">
+            <button type="submit" id="btnSubmitTarik" class="btn-emerald w-100 py-3">
               <i class="bi bi-shield-check"></i> Konfirmasi & Kirim Permintaan
             </button>
           </form>
@@ -489,18 +605,18 @@
       </div>
     </div>
 
-    <!-- Modal Struk Pencairan (Siap Cetak / Simpan PDF) -->
+    <!-- Modal Struk Pencairan (Siap Cetak / Simpan PDF - 1 Halaman) -->
     <div class="modal fade" id="modalReceipt" tabindex="-1">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content custom-modal-content p-4">
-          <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-3 no-print d-print-none">
             <h5 class="fw-bold mb-0">Bukti Transaksi Pencairan</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
           </div>
           <div id="printableReceipt" class="receipt-box mb-3"></div>
-          <div class="d-flex gap-2">
+          <div class="d-flex gap-2 no-print d-print-none">
             <button type="button" class="btn-outline-modern flex-fill" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn-black flex-fill" onclick="window.print()">
+            <button type="button" class="btn-emerald flex-fill" id="btnPrintReceipt">
               <i class="bi bi-printer"></i> Cetak / Simpan PDF
             </button>
           </div>
@@ -529,6 +645,13 @@
         let perfChart = null;
         let compChart = null;
 
+        document.getElementById("toggleTarikPin").addEventListener("click", function () {
+          const inp = document.getElementById("tarikPin");
+          const isPw = inp.type === "password";
+          inp.type = isPw ? "text" : "password";
+          this.innerHTML = isPw ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+        });
+
         function setGreeting(nama) {
           const first = (nama || "Nasabah").split(" ")[0];
           const h = new Date().getHours();
@@ -546,7 +669,6 @@
           const now = new Date();
 
           if (days === 365) {
-            // Agregasi 12 bulan kalender terakhir
             const bucket = {};
             for (let i = 11; i >= 0; i--) {
               const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
@@ -563,7 +685,6 @@
               values.push(Number(b.kg.toFixed(2)));
             });
           } else {
-            // Agregasi tepat 7 atau 30 hari kalender terakhir (termasuk hari dengan 0 Kg)
             const bucket = {};
             for (let i = days - 1; i >= 0; i--) {
               const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
@@ -582,8 +703,8 @@
           }
 
           const grad = ctx.createLinearGradient(0, 0, 0, 260);
-          grad.addColorStop(0, "rgba(16, 185, 129, 0.22)");
-          grad.addColorStop(1, "rgba(16, 185, 129, 0)");
+          grad.addColorStop(0, "rgba(5, 150, 105, 0.2)");
+          grad.addColorStop(1, "rgba(5, 150, 105, 0)");
 
           perfChart = new Chart(ctx, {
             type: "bar",
@@ -615,7 +736,7 @@
               maintainAspectRatio: false,
               plugins: { legend: { position: "top" } },
               scales: {
-                y: { beginAtZero: true, grid: { color: "rgba(0,0,0,0.04)" } },
+                y: { beginAtZero: true, grid: { color: "rgba(15,23,42,0.05)" } },
                 x: { grid: { display: false } },
               },
             },
@@ -638,7 +759,7 @@
           const colorMap = Object.fromEntries((rates || []).map((r) => [r.category, r.color]));
           const labels = entries.length ? entries.map((e) => e[0]) : ["Belum ada data"];
           const data = entries.length ? entries.map((e) => Number(e[1].toFixed(2))) : [1];
-          const colors = entries.length ? entries.map((e) => colorMap[e[0]] || "#10b981") : ["#e5e7eb"];
+          const colors = entries.length ? entries.map((e) => colorMap[e[0]] || "#059669") : ["#e4e4e7"];
 
           compChart = new Chart(ctx, {
             type: "doughnut",
@@ -658,14 +779,14 @@
             .map(
               (r, i) => `
             <div class="col-sm-6">
-              <div class="p-3 rounded-4 border bg-light-subtle">
-                <div class="d-flex justify-content-between align-items-center mb-1">
+              <div class="p-3 rounded-4 border bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
                   <strong class="small">${U.escapeHTML(r.category)}</strong>
-                  <span class="small text-success fw-semibold">${U.formatRupiah(r.points_per_kg)}/${U.escapeHTML(r.unit)}</span>
+                  <span class="small text-success fw-semibold tabular-nums">${U.formatRupiah(r.points_per_kg)}/${U.escapeHTML(r.unit)}</span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                   <input type="range" class="form-range calc-range" min="0" max="30" step="0.5" value="${i === 0 ? 5 : i === 1 ? 3 : 0}" data-idx="${i}" aria-label="Slider ${U.escapeHTML(r.category)}" />
-                  <input type="number" class="form-control form-control-sm rounded-3 calc-num" style="width:72px;" min="0" max="500" step="0.5" value="${i === 0 ? 5 : i === 1 ? 3 : 0}" data-idx="${i}" aria-label="Berat ${U.escapeHTML(r.category)}" />
+                  <input type="number" class="form-control form-control-sm rounded-3 calc-num tabular-nums" style="width:74px;" min="0" max="500" step="0.5" value="${i === 0 ? 5 : i === 1 ? 3 : 0}" data-idx="${i}" aria-label="Berat ${U.escapeHTML(r.category)}" />
                 </div>
               </div>
             </div>`
@@ -708,7 +829,7 @@
           const steps = ["Menunggu", "Ditugaskan", "Menuju Lokasi", "Timbang", "Selesai"];
           const meta = U.getStatusMeta(status);
           if (meta.step < 0) {
-            return `<div class="small text-danger mt-2"><i class="bi bi-x-circle me-1"></i>Status: <strong>${U.escapeHTML(status)}</strong></div>`;
+            return `<div class="small text-danger mt-2 pt-2 border-top"><i class="bi bi-x-circle me-1"></i>Status: <strong>${U.escapeHTML(status)}</strong></div>`;
           }
           return `
             <div class="order-stepper">
@@ -745,12 +866,12 @@
                   : `${U.formatNumber(p.estimated_weight_kg, 1)} Kg (Estimasi)`;
               const ptsLabel =
                 p.status === "Selesai"
-                  ? `<span class="text-success fw-bold">+${U.formatRupiah(p.actual_points)}</span>`
-                  : `<span class="text-muted">Est. ${U.formatRupiah(p.estimated_points)}</span>`;
+                  ? `<span class="text-success fw-bold tabular-nums">+${U.formatRupiah(p.actual_points)}</span>`
+                  : `<span class="text-muted tabular-nums">Est. ${U.formatRupiah(p.estimated_points)}</span>`;
 
               return `
                 <div class="order-card">
-                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
                     <div>
                       <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                         <strong>${U.escapeHTML(p.order_code)}</strong>
@@ -760,14 +881,14 @@
                         <i class="bi bi-building me-1"></i>${U.escapeHTML(p.partner_name)} •
                         <i class="bi bi-calendar3 mx-1"></i>${U.formatDateID(p.pickup_date)} (${U.escapeHTML(p.time_slot)})
                       </div>
-                      <div class="small mt-1">${itemSummary} — <strong>${weightLabel}</strong></div>
+                      <div class="small mt-1">${itemSummary} — <strong class="tabular-nums">${weightLabel}</strong></div>
                     </div>
                     <div class="text-md-end">
                       <div>${ptsLabel}</div>
-                      <div class="d-flex flex-wrap gap-1 mt-2 justify-content-md-end">
+                      <div class="d-flex flex-wrap gap-2 mt-2 justify-content-md-end">
                         <button type="button" class="btn-outline-modern py-1 px-3 small btn-detail-order" data-id="${p.id}">Detail & Foto</button>
                         ${canModify ? `<button type="button" class="btn-outline-modern py-1 px-3 small btn-resched-order" data-id="${p.id}">Ubah Jadwal</button>` : ""}
-                        ${canModify ? `<button type="button" class="btn-outline-modern py-1 px-3 small text-danger border-danger-subtle btn-cancel-order" data-id="${p.id}">Batalkan</button>` : ""}
+                        ${canModify ? `<button type="button" class="btn-outline-danger-modern py-1 px-3 small btn-cancel-order" data-id="${p.id}">Batalkan</button>` : ""}
                         ${canReview ? `<button type="button" class="btn-emerald py-1 px-3 small btn-review-order" data-id="${p.id}"><i class="bi bi-star"></i> Beri Rating</button>` : ""}
                         ${p.review ? `<span class="badge-pill-soft badge-soft-warning"><i class="bi bi-star-fill"></i> ${p.review.rating}/5</span>` : ""}
                       </div>
@@ -778,13 +899,13 @@
             })
             .join("");
 
-          // Event listener aman (tanpa inline onclick XSS / base64)
           el.querySelectorAll(".btn-detail-order").forEach((b) => {
             b.addEventListener("click", () => openOrderDetail(Number(b.dataset.id)));
           });
           el.querySelectorAll(".btn-resched-order").forEach((b) => {
             b.addEventListener("click", () => {
               const p = dashData.pickups.find((x) => x.id === Number(b.dataset.id));
+              if (!p) return;
               document.getElementById("reschedOrderId").value = p.id;
               const dt = document.getElementById("reschedDate");
               dt.min = U.toLocalISODate(new Date());
@@ -828,19 +949,19 @@
               (it) => `
             <tr>
               <td>${U.escapeHTML(it.category)}</td>
-              <td>${U.formatNumber(it.estimated_kg, 2)} Kg</td>
-              <td>${it.actual_kg !== null && it.actual_kg !== undefined ? U.formatNumber(it.actual_kg, 2) + " Kg" : "-"}</td>
-              <td class="text-end">${U.formatRupiah(it.points_rate)}/Kg</td>
+              <td class="tabular-nums">${U.formatNumber(it.estimated_kg, 2)} Kg</td>
+              <td class="tabular-nums">${it.actual_kg !== null && it.actual_kg !== undefined ? U.formatNumber(it.actual_kg, 2) + " Kg" : "-"}</td>
+              <td class="text-end tabular-nums">${U.formatRupiah(it.points_rate)}/Kg</td>
             </tr>`
             )
             .join("");
 
           const userImg = p.user_photo_url
-            ? `<img src="${U.escapeHTML(p.user_photo_url)}" alt="Foto nasabah" class="img-fluid rounded-4 border" style="max-height:220px;object-fit:cover;" />`
-            : `<div class="p-4 rounded-4 bg-light text-muted small text-center">Foto timbangan awal tidak tersedia (data demo)</div>`;
+            ? `<img src="${U.escapeHTML(p.user_photo_url)}" alt="Foto nasabah" class="img-fluid rounded-4 border w-100" style="max-height:220px;object-fit:cover;" />`
+            : `<div class="p-4 rounded-4 bg-light border text-muted small text-center">Foto timbangan awal tidak tersedia (data demo)</div>`;
           const courierImg = p.courier_photo_url
-            ? `<img src="${U.escapeHTML(p.courier_photo_url)}" alt="Foto kurir" class="img-fluid rounded-4 border" style="max-height:220px;object-fit:cover;" />`
-            : `<div class="p-4 rounded-4 bg-light text-muted small text-center">Belum ada foto verifikasi kurir</div>`;
+            ? `<img src="${U.escapeHTML(p.courier_photo_url)}" alt="Foto kurir" class="img-fluid rounded-4 border w-100" style="max-height:220px;object-fit:cover;" />`
+            : `<div class="p-4 rounded-4 bg-light border text-muted small text-center">Belum ada foto verifikasi kurir</div>`;
 
           document.getElementById("detailOrderBody").innerHTML = `
             <div class="row g-2 small mb-3">
@@ -851,14 +972,14 @@
               ${p.cancel_reason ? `<div class="col-12 text-danger"><strong>Alasan Batal/Tolak:</strong> ${U.escapeHTML(p.cancel_reason)}</div>` : ""}
             </div>
             <div class="table-responsive mb-3">
-              <table class="table table-sm align-middle small">
+              <table class="table table-sm align-middle small mb-0">
                 <thead><tr><th>Kategori</th><th>Estimasi</th><th>Aktual Kurir</th><th class="text-end">Tarif</th></tr></thead>
                 <tbody>${rows}</tbody>
               </table>
             </div>
             <div class="row g-3">
-              <div class="col-md-6"><div class="small fw-semibold mb-1">Foto Timbangan Nasabah</div>${userImg}</div>
-              <div class="col-md-6"><div class="small fw-semibold mb-1">Foto Verifikasi Kurir</div>${courierImg}</div>
+              <div class="col-md-6"><div class="small fw-semibold mb-2">Foto Timbangan Nasabah</div>${userImg}</div>
+              <div class="col-md-6"><div class="small fw-semibold mb-2">Foto Verifikasi Kurir</div>${courierImg}</div>
             </div>
           `;
           bootstrap.Modal.getOrCreateInstance(document.getElementById("modalOrderDetail")).show();
@@ -888,7 +1009,7 @@
                       const cls = w.status === "Berhasil" ? "badge-soft-success" : w.status === "Ditolak" ? "badge-soft-danger" : "badge-soft-warning";
                       return `
                       <tr>
-                        <td>
+                        <td class="text-nowrap">
                           <div class="fw-semibold">${U.formatDateTimeID(w.created_at)}</div>
                           <div class="text-muted" style="font-size:0.75rem;">${U.escapeHTML(w.ref_code)}</div>
                         </td>
@@ -896,9 +1017,9 @@
                           <div class="fw-semibold">${U.escapeHTML(w.method)} • ${U.escapeHTML(w.provider)}</div>
                           <div class="text-muted" style="font-size:0.78rem;">${U.escapeHTML(w.account_number_masked)} (${U.escapeHTML(w.account_holder)})</div>
                         </td>
-                        <td class="fw-bold text-danger">- ${U.formatRupiah(w.amount)}</td>
+                        <td class="fw-bold text-danger text-nowrap tabular-nums">- ${U.formatRupiah(w.amount)}</td>
                         <td><span class="badge-pill-soft ${cls}">${U.escapeHTML(w.status)}</span></td>
-                        <td class="text-end">
+                        <td class="text-end text-nowrap">
                           <button type="button" class="btn-outline-modern py-1 px-3 small btn-show-receipt" data-id="${w.id}">
                             <i class="bi bi-receipt"></i> Struk
                           </button>
@@ -914,20 +1035,27 @@
             b.addEventListener("click", () => {
               const w = dashData.withdrawals.find((x) => x.id === Number(b.dataset.id));
               if (!w) return;
+              const statusCls = w.status === "Berhasil" ? "badge-soft-success" : w.status === "Ditolak" ? "badge-soft-danger" : "badge-soft-warning";
               document.getElementById("printableReceipt").innerHTML = `
                 <div class="text-center border-bottom pb-3 mb-3">
-                  <div class="fw-bold fs-5"><i class="bi bi-recycle text-success me-1"></i>Jemputin</div>
+                  <div class="fw-bold fs-5 text-dark"><i class="bi bi-recycle text-success me-1"></i>Jemputin</div>
                   <div class="small text-muted">Struk Resmi Pencairan / Penukaran Poin</div>
                 </div>
-                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Kode Referensi</span><strong>${U.escapeHTML(w.ref_code)}</strong></div>
-                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Waktu Transaksi</span><span>${U.formatDateTimeID(w.created_at)}</span></div>
-                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Metode</span><span>${U.escapeHTML(w.method)} (${U.escapeHTML(w.provider)})</span></div>
-                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Tujuan</span><span>${U.escapeHTML(w.account_number_masked)}</span></div>
-                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Penerima</span><span>${U.escapeHTML(w.account_holder)}</span></div>
-                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Gateway</span><span>${U.escapeHTML(w.gateway)}</span></div>
-                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Status</span><strong>${U.escapeHTML(w.status)}</strong></div>
-                <div class="d-flex justify-content-between fs-5 fw-bold border-top mt-3 pt-3"><span>Total Nilai</span><span class="text-success">${U.formatRupiah(w.amount)}</span></div>
-                <div class="small text-muted mt-2 text-center">${U.escapeHTML(w.note || "")}</div>
+                <div class="receipt-row"><span>Kode Referensi</span><strong class="tabular-nums">${U.escapeHTML(w.ref_code)}</strong></div>
+                <div class="receipt-row"><span>Waktu Transaksi</span><span>${U.formatDateTimeID(w.created_at)}</span></div>
+                <div class="receipt-row"><span>Metode</span><span>${U.escapeHTML(w.method)} (${U.escapeHTML(w.provider)})</span></div>
+                <div class="receipt-row"><span>Tujuan</span><span class="tabular-nums">${U.escapeHTML(w.account_number_masked)}</span></div>
+                <div class="receipt-row"><span>Penerima</span><span>${U.escapeHTML(w.account_holder)}</span></div>
+                <div class="receipt-row"><span>Gateway</span><span>${U.escapeHTML(w.gateway)}</span></div>
+                <div class="receipt-row align-items-center"><span>Status</span><span class="badge-pill-soft ${statusCls}">${U.escapeHTML(w.status)}</span></div>
+                <div class="d-flex justify-content-between align-items-center fs-5 fw-bold border-top mt-3 pt-3">
+                  <span>Total Nilai</span>
+                  <span class="text-success tabular-nums">${U.formatRupiah(w.amount)}</span>
+                </div>
+                ${w.note ? `<div class="small text-muted mt-2 text-center">${U.escapeHTML(w.note)}</div>` : ""}
+                <div class="text-muted text-center border-top mt-3 pt-2" style="font-size:0.74rem;">
+                  Bukti transaksi elektronik resmi Jemputin • Sah tanpa tanda tangan basah
+                </div>
               `;
               bootstrap.Modal.getOrCreateInstance(document.getElementById("modalReceipt")).show();
             });
@@ -946,29 +1074,35 @@
           document.getElementById("referralCodeUI").textContent = s.referral_code || "-";
 
           const badges = [];
-          if (s.completed_orders >= 1) badges.push({ label: "Pilah Pemula", icon: "bi-check-circle" });
-          if (s.total_co2_kg >= 20) badges.push({ label: "Pahlawan Karbon 20Kg+", icon: "bi-cloud-check" });
+          if (s.completed_orders >= 1) badges.push({ label: "Pilah Pemula", icon: "bi-check-circle-fill" });
+          if (s.total_co2_kg >= 20) badges.push({ label: "Pahlawan Karbon 20Kg+", icon: "bi-cloud-check-fill" });
           if (s.streak_weeks >= 3) badges.push({ label: "Eco Streak 3+ Minggu", icon: "bi-fire" });
-          if (data.quiz_passed >= 1) badges.push({ label: "Juara Kuis Edukasi", icon: "bi-mortarboard" });
+          if (data.quiz_passed >= 1) badges.push({ label: "Juara Kuis Edukasi", icon: "bi-mortarboard-fill" });
           document.getElementById("badgesContainer").innerHTML = badges.length
-            ? badges.map((b) => `<span class="badge bg-white bg-opacity-10 text-white fw-normal px-3 py-2 rounded-pill"><i class="bi ${b.icon} text-success me-1"></i>${b.label}</span>`).join("")
-            : `<span class="small text-white-50">Selesaikan setoran atau kuis edukasi untuk membuka lencana.</span>`;
+            ? badges
+                .map(
+                  (b) =>
+                    `<span class="badge-pill-soft badge-soft-success"><i class="bi ${b.icon}"></i> ${b.label}</span>`
+                )
+                .join("")
+            : `<span class="small text-muted">Selesaikan setoran atau kuis edukasi untuk membuka lencana.</span>`;
 
           document.getElementById("leaderboardList").innerHTML = (data.leaderboard || [])
             .slice(0, 5)
-            .map(
-              (lb, idx) => `
-            <div class="d-flex justify-content-between align-items-center p-2 rounded-3 mb-2 ${lb.is_me ? "bg-success-subtle border border-success-subtle" : "bg-light"}">
-              <div class="d-flex align-items-center gap-2">
-                <span class="fw-bold text-muted" style="width:20px;">#${idx + 1}</span>
-                <div>
-                  <div class="fw-semibold small">${U.escapeHTML(lb.nama)} ${lb.is_me ? '<span class="badge bg-success ms-1">Anda</span>' : ""}</div>
-                  <div class="text-muted" style="font-size:0.72rem;">CO₂ ${U.formatNumber(lb.total_co2, 1)} Kg • Streak ${lb.streak_weeks}m</div>
-                </div>
-              </div>
-              <strong class="small text-success">${U.formatNumber(lb.total_kg, 1)} Kg</strong>
-            </div>`
-            )
+            .map((lb, idx) => {
+              const rankCls = idx === 0 ? "top-1" : idx === 1 ? "top-2" : idx === 2 ? "top-3" : "";
+              return `
+                <div class="leaderboard-row ${lb.is_me ? "is-me" : ""}">
+                  <div class="d-flex align-items-center gap-2 min-w-0">
+                    <span class="rank-badge ${rankCls}">#${idx + 1}</span>
+                    <div class="text-truncate">
+                      <div class="fw-semibold small text-truncate">${U.escapeHTML(lb.nama)} ${lb.is_me ? '<span class="badge-pill-soft badge-soft-success ms-1 py-0 px-2">Anda</span>' : ""}</div>
+                      <div class="text-muted" style="font-size:0.74rem;">CO₂ ${U.formatNumber(lb.total_co2, 1)} Kg • Streak ${lb.streak_weeks}m</div>
+                    </div>
+                  </div>
+                  <strong class="small text-success text-nowrap tabular-nums">${U.formatNumber(lb.total_kg, 1)} Kg</strong>
+                </div>`;
+            })
             .join("");
         }
 
@@ -997,7 +1131,6 @@
           }
         }
 
-        // Filter periode grafik nyata
         document.getElementById("chartPeriodGroup").querySelectorAll("button").forEach((btn) => {
           btn.addEventListener("click", () => {
             document.querySelectorAll("#chartPeriodGroup button").forEach((b) => b.classList.remove("active"));
@@ -1007,7 +1140,6 @@
           });
         });
 
-        // Copy referral
         document.getElementById("btnCopyRef").addEventListener("click", async () => {
           const code = document.getElementById("referralCodeUI").textContent;
           try {
@@ -1018,7 +1150,6 @@
           }
         });
 
-        // Reschedule submit
         document.getElementById("formReschedule").addEventListener("submit", async (e) => {
           e.preventDefault();
           try {
@@ -1035,7 +1166,6 @@
           }
         });
 
-        // Star picker & Review submit
         function setStars(val) {
           document.getElementById("reviewRatingVal").value = val;
           document.querySelectorAll("#starPicker i").forEach((ic) => {
@@ -1072,22 +1202,27 @@
           const bankWrap = document.getElementById("grupPilihBank");
           const accInput = document.getElementById("tarikRekening");
           const accLabel = document.getElementById("labelRekening");
+          const amtInput = document.getElementById("tarikJumlah");
           const minAmt = getCurrentMinWithdraw(method);
           const bal = dashData ? dashData.summary.active_balance : 0;
 
           document.getElementById("labelMinTarik").textContent = `Nominal Poin (Min. ${U.formatRupiah(minAmt)})`;
-          document.getElementById("tarikJumlah").min = minAmt;
+          amtInput.min = minAmt;
 
           const toggleAll = document.getElementById("toggleTarikSemua");
           const noteAll = document.getElementById("tarikSemuaNote");
           if (bal < minAmt) {
             toggleAll.checked = false;
             toggleAll.disabled = true;
-            document.getElementById("tarikJumlah").disabled = false;
+            amtInput.disabled = false;
             noteAll.innerHTML = `<span class="text-warning"><i class="bi bi-info-circle me-1"></i>Saldo aktif (${U.formatRupiah(bal)}) belum mencapai minimal ${U.formatRupiah(minAmt)} untuk metode ini.</span>`;
           } else {
             toggleAll.disabled = false;
             noteAll.textContent = "";
+            if (toggleAll.checked) {
+              amtInput.value = bal;
+              amtInput.disabled = true;
+            }
           }
 
           if (!method) {
@@ -1167,6 +1302,10 @@
         document.getElementById("btnOpenWithdraw").addEventListener("click", () => {
           if (!dashData) return;
           document.getElementById("formTarik").reset();
+          document.getElementById("toggleTarikSemua").checked = false;
+          document.getElementById("tarikJumlah").disabled = false;
+          document.getElementById("tarikPin").type = "password";
+          document.getElementById("toggleTarikPin").innerHTML = '<i class="bi bi-eye"></i>';
           document.getElementById("infoSaldoTarik").textContent = U.formatRupiah(dashData.summary.active_balance);
           document.getElementById("tarikHolder").value = dashData.user.nama || "";
           document.getElementById("tarikMethod").value = "";

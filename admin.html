@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10b981" />
+    <meta name="theme-color" content="#059669" />
     <title>Jemputin | Panel Admin & Mitra Bank Sampah</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -17,9 +19,38 @@
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <link rel="stylesheet" href="assets/css/main.css" />
+    <style>
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .stat-box {
+        background: #ffffff;
+        border: 1px solid var(--border-light);
+        border-radius: 18px;
+        padding: 18px 20px;
+        box-shadow: var(--shadow-card);
+      }
+      .stat-val {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      @media (max-width: 991px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 576px) {
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="appNavbar"></div>
@@ -33,9 +64,41 @@
             Verifikasi setoran & pencairan poin, kelola persetujuan disbursement, atur tarif sampah dinamis, mitra operasional, dan CMS edukasi.
           </p>
         </div>
-        <button type="button" class="btn-outline-modern bg-white" id="btnRefreshAdmin">
+        <button type="button" class="btn-outline-modern flex-shrink-0" id="btnRefreshAdmin">
           <i class="bi bi-arrow-clockwise"></i> Muat Ulang Data
         </button>
+      </section>
+
+      <!-- Ringkasan KPI Admin -->
+      <section class="stats-grid mb-4">
+        <div class="stat-box">
+          <div class="d-flex justify-content-between align-items-center small text-muted mb-1">
+            <span>Antrean Verifikasi</span>
+            <i class="bi bi-hourglass-split text-warning fs-5"></i>
+          </div>
+          <div class="stat-val tabular-nums" id="kpiAdminVerify">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="d-flex justify-content-between align-items-center small text-muted mb-1">
+            <span>Pencairan Diproses</span>
+            <i class="bi bi-cash-coin text-info fs-5"></i>
+          </div>
+          <div class="stat-val text-primary tabular-nums" id="kpiAdminWithdraw">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="d-flex justify-content-between align-items-center small text-muted mb-1">
+            <span>Mitra Aktif</span>
+            <i class="bi bi-building-check text-success fs-5"></i>
+          </div>
+          <div class="stat-val text-success tabular-nums" id="kpiAdminPartners">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="d-flex justify-content-between align-items-center small text-muted mb-1">
+            <span>Total Setoran Selesai</span>
+            <i class="bi bi-check2-all text-success fs-5"></i>
+          </div>
+          <div class="stat-val tabular-nums" id="kpiAdminDone">0</div>
+        </div>
       </section>
 
       <!-- Tab Navigasi Admin -->
@@ -67,7 +130,7 @@
         <!-- TAB 3: TARIF POIN & CO2 -->
         <div class="tab-pane fade" id="tabRates">
           <div class="card-modern">
-            <h5 class="fw-bold mb-3">Pengaturan Tarif Sampah Dinamis</h5>
+            <h5 class="fw-bold mb-2">Pengaturan Tarif Sampah Dinamis</h5>
             <p class="small text-muted mb-3">
               Perubahan tarif langsung berlaku untuk kalkulator emisi, halaman beranda, dan order penjemputan baru.
             </p>
@@ -82,20 +145,20 @@
               <div class="card-modern">
                 <h5 class="fw-bold mb-3">Tambah Mitra Bank Sampah Baru</h5>
                 <form id="formAddPartner">
-                  <div class="mb-2"><label class="form-label-modern">Nama Mitra</label><input type="text" id="ptName" class="form-control-modern py-2" required /></div>
-                  <div class="mb-2"><label class="form-label-modern">Alamat Lengkap</label><input type="text" id="ptAddr" class="form-control-modern py-2" required /></div>
+                  <div class="mb-2"><label for="ptName" class="form-label-modern">Nama Mitra</label><input type="text" id="ptName" class="form-control-modern py-2" required /></div>
+                  <div class="mb-2"><label for="ptAddr" class="form-label-modern">Alamat Lengkap</label><input type="text" id="ptAddr" class="form-control-modern py-2" required /></div>
                   <div class="row g-2 mb-2">
-                    <div class="col-6"><label class="form-label-modern">Kecamatan</label><input type="text" id="ptDist" class="form-control-modern py-2" value="Depok" required /></div>
-                    <div class="col-6"><label class="form-label-modern">Telepon</label><input type="text" id="ptPhone" class="form-control-modern py-2" value="0812-2701-9999" required /></div>
+                    <div class="col-6"><label for="ptDist" class="form-label-modern">Kecamatan</label><input type="text" id="ptDist" class="form-control-modern py-2" value="Depok" required /></div>
+                    <div class="col-6"><label for="ptPhone" class="form-label-modern">Telepon</label><input type="text" id="ptPhone" class="form-control-modern py-2" value="0812-2701-9999" required /></div>
                   </div>
                   <div class="row g-2 mb-2">
-                    <div class="col-6"><label class="form-label-modern">Latitude</label><input type="number" step="0.0001" id="ptLat" class="form-control-modern py-2" value="-7.7600" required /></div>
-                    <div class="col-6"><label class="form-label-modern">Longitude</label><input type="number" step="0.0001" id="ptLng" class="form-control-modern py-2" value="110.4050" required /></div>
+                    <div class="col-6"><label for="ptLat" class="form-label-modern">Latitude</label><input type="number" step="0.0001" id="ptLat" class="form-control-modern py-2" value="-7.7600" required /></div>
+                    <div class="col-6"><label for="ptLng" class="form-label-modern">Longitude</label><input type="number" step="0.0001" id="ptLng" class="form-control-modern py-2" value="110.4050" required /></div>
                   </div>
                   <div class="row g-2 mb-3">
-                    <div class="col-4"><label class="form-label-modern">Buka</label><input type="number" id="ptOpen" class="form-control-modern py-2" value="8" min="0" max="23" required /></div>
-                    <div class="col-4"><label class="form-label-modern">Tutup</label><input type="number" id="ptClose" class="form-control-modern py-2" value="17" min="1" max="24" required /></div>
-                    <div class="col-4"><label class="form-label-modern">Kapasitas</label><input type="number" id="ptCap" class="form-control-modern py-2" value="300" required /></div>
+                    <div class="col-4"><label for="ptOpen" class="form-label-modern">Buka</label><input type="number" id="ptOpen" class="form-control-modern py-2" value="8" min="0" max="23" required /></div>
+                    <div class="col-4"><label for="ptClose" class="form-label-modern">Tutup</label><input type="number" id="ptClose" class="form-control-modern py-2" value="17" min="1" max="24" required /></div>
+                    <div class="col-4"><label for="ptCap" class="form-label-modern">Kapasitas</label><input type="number" id="ptCap" class="form-control-modern py-2" value="300" min="1" required /></div>
                   </div>
                   <button type="submit" class="btn-emerald w-100">Simpan Mitra Baru</button>
                 </form>
@@ -117,9 +180,9 @@
               <div class="card-modern">
                 <h5 class="fw-bold mb-3">Terbitkan Artikel Edukasi Baru</h5>
                 <form id="formAddArticle">
-                  <div class="mb-2"><label class="form-label-modern">Judul Artikel</label><input type="text" id="cmsTitle" class="form-control-modern py-2" required /></div>
+                  <div class="mb-2"><label for="cmsTitle" class="form-label-modern">Judul Artikel</label><input type="text" id="cmsTitle" class="form-control-modern py-2" required /></div>
                   <div class="mb-2">
-                    <label class="form-label-modern">Kategori</label>
+                    <label for="cmsCat" class="form-label-modern">Kategori</label>
                     <select id="cmsCat" class="form-select-modern py-2">
                       <option value="Tips & Trik">Tips & Trik</option>
                       <option value="Wawasan">Wawasan</option>
@@ -128,10 +191,10 @@
                       <option value="Berita">Berita</option>
                     </select>
                   </div>
-                  <div class="mb-2"><label class="form-label-modern">Ringkasan Singkat</label><input type="text" id="cmsExcerpt" class="form-control-modern py-2" required /></div>
-                  <div class="mb-2"><label class="form-label-modern">URL Gambar Cover (Opsional)</label><input type="url" id="cmsImg" class="form-control-modern py-2" placeholder="https://images.unsplash.com/..." /></div>
-                  <div class="mb-3"><label class="form-label-modern">Isi Artikel</label><textarea id="cmsContent" class="form-control-modern" rows="5" required placeholder="Tulis paragraf artikel edukasi..."></textarea></div>
-                  <button type="submit" class="btn-black w-100">Terbitkan Artikel</button>
+                  <div class="mb-2"><label for="cmsExcerpt" class="form-label-modern">Ringkasan Singkat</label><input type="text" id="cmsExcerpt" class="form-control-modern py-2" required /></div>
+                  <div class="mb-2"><label for="cmsImg" class="form-label-modern">URL Gambar Cover (Opsional)</label><input type="url" id="cmsImg" class="form-control-modern py-2" placeholder="https://images.unsplash.com/..." /></div>
+                  <div class="mb-3"><label for="cmsContent" class="form-label-modern">Isi Artikel</label><textarea id="cmsContent" class="form-control-modern" rows="5" required placeholder="Tulis paragraf artikel edukasi..."></textarea></div>
+                  <button type="submit" class="btn-emerald w-100">Terbitkan Artikel</button>
                 </form>
               </div>
             </div>
@@ -145,6 +208,19 @@
         </div>
       </div>
     </main>
+
+    <!-- Modal Inspeksi Bukti Foto Setoran -->
+    <div class="modal fade" id="modalAdminPhoto" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content custom-modal-content p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0" id="adminPhotoTitle">Bukti Foto Penjemputan</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div id="adminPhotoBody"></div>
+        </div>
+      </div>
+    </div>
 
     <div id="appFooter"></div>
 
@@ -164,9 +240,20 @@
 
         let overview = null;
 
+        function updateKpis() {
+          const pickups = overview.pickups || [];
+          const withdrawals = overview.withdrawals || [];
+          const partners = overview.partners || [];
+          document.getElementById("kpiAdminVerify").textContent = pickups.filter((p) => !["Selesai", "Dibatalkan", "Ditolak"].includes(p.status)).length;
+          document.getElementById("kpiAdminWithdraw").textContent = withdrawals.filter((w) => w.status === "Diproses").length;
+          document.getElementById("kpiAdminPartners").textContent = partners.filter((p) => p.is_active).length;
+          document.getElementById("kpiAdminDone").textContent = pickups.filter((p) => p.status === "Selesai").length;
+        }
+
         async function loadOverview() {
           try {
             overview = await window.JemputinAPI.getAdminOverview();
+            updateKpis();
             renderPickups();
             renderWithdrawals();
             renderRates();
@@ -181,7 +268,7 @@
           const el = document.getElementById("adminPickupsList");
           const list = overview.pickups || [];
           if (!list.length) {
-            el.innerHTML = `<p class="text-muted small">Belum ada data setoran.</p>`;
+            el.innerHTML = `<p class="text-muted small mb-0">Belum ada data setoran.</p>`;
             return;
           }
           el.innerHTML = list
@@ -192,31 +279,54 @@
                 .map((i) => `${U.escapeHTML(i.category)}: est ${i.estimated_kg} Kg / aktual ${i.actual_kg ?? "-"} Kg`)
                 .join(" | ");
               return `
-                <div class="border rounded-4 p-3 mb-3">
-                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                <div class="border rounded-4 p-3 mb-3 bg-white">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
                     <div>
-                      <div class="d-flex align-items-center gap-2 mb-1">
+                      <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                         <strong>${U.escapeHTML(p.order_code)}</strong>
-                        <span class="badge-pill-soft ${st.badge}">${U.escapeHTML(p.status)}</span>
+                        <span class="badge-pill-soft ${st.badge}"><i class="bi ${st.icon}"></i> ${U.escapeHTML(p.status)}</span>
                       </div>
                       <div class="small"><strong>Nasabah:</strong> ${U.escapeHTML(p.user_name)} • <strong>Mitra:</strong> ${U.escapeHTML(p.partner_name)}</div>
                       <div class="small text-muted">${items}</div>
-                      <div class="small fw-semibold text-success mt-1">
+                      <div class="small fw-semibold text-success mt-1 tabular-nums">
                         ${p.status === "Selesai" ? "Poin Dikreditkan: " + U.formatRupiah(p.actual_points) : "Estimasi Poin: " + U.formatRupiah(p.estimated_points)}
                       </div>
                     </div>
-                    ${
-                      canApprove
-                        ? `<div class="d-flex gap-2">
-                            <button type="button" class="btn-emerald py-1 px-3 small btn-adm-p" data-id="${p.id}" data-dec="approve"><i class="bi bi-check-lg"></i> Setujui & Cairkan Poin</button>
-                            <button type="button" class="btn-outline-modern py-1 px-3 small text-danger border-danger-subtle btn-adm-p" data-id="${p.id}" data-dec="reject">Tolak</button>
-                          </div>`
-                        : ""
-                    }
+                    <div class="d-flex flex-wrap gap-2">
+                      <button type="button" class="btn-outline-modern py-1 px-3 small btn-adm-photo" data-id="${p.id}">
+                        <i class="bi bi-images"></i> Cek Foto
+                      </button>
+                      ${
+                        canApprove
+                          ? `<button type="button" class="btn-emerald py-1 px-3 small btn-adm-p" data-id="${p.id}" data-dec="approve"><i class="bi bi-check-lg"></i> Setujui & Cairkan Poin</button>
+                             <button type="button" class="btn-outline-danger-modern py-1 px-3 small btn-adm-p" data-id="${p.id}" data-dec="reject">Tolak</button>`
+                          : ""
+                      }
+                    </div>
                   </div>
                 </div>`;
             })
             .join("");
+
+          el.querySelectorAll(".btn-adm-photo").forEach((b) => {
+            b.addEventListener("click", () => {
+              const p = overview.pickups.find((x) => x.id === Number(b.dataset.id));
+              if (!p) return;
+              document.getElementById("adminPhotoTitle").textContent = `Bukti Foto — ${p.order_code}`;
+              const userImg = p.user_photo_url
+                ? `<img src="${U.escapeHTML(p.user_photo_url)}" alt="Foto nasabah" class="img-fluid rounded-4 border w-100" style="max-height:260px;object-fit:cover;" />`
+                : `<div class="p-4 rounded-4 bg-light border text-muted small text-center">Foto timbangan nasabah tidak tersedia</div>`;
+              const courierImg = p.courier_photo_url
+                ? `<img src="${U.escapeHTML(p.courier_photo_url)}" alt="Foto kurir" class="img-fluid rounded-4 border w-100" style="max-height:260px;object-fit:cover;" />`
+                : `<div class="p-4 rounded-4 bg-light border text-muted small text-center">Foto timbang ulang kurir belum diunggah</div>`;
+              document.getElementById("adminPhotoBody").innerHTML = `
+                <div class="row g-3">
+                  <div class="col-md-6"><div class="small fw-semibold mb-2">Foto Timbangan Nasabah</div>${userImg}</div>
+                  <div class="col-md-6"><div class="small fw-semibold mb-2">Foto Verifikasi Kurir</div>${courierImg}</div>
+                </div>`;
+              bootstrap.Modal.getOrCreateInstance(document.getElementById("modalAdminPhoto")).show();
+            });
+          });
 
           el.querySelectorAll(".btn-adm-p").forEach((b) => {
             b.addEventListener("click", async () => {
@@ -244,23 +354,27 @@
           const el = document.getElementById("adminWithdrawsList");
           const list = overview.withdrawals || [];
           if (!list.length) {
-            el.innerHTML = `<p class="text-muted small">Belum ada pengajuan pencairan.</p>`;
+            el.innerHTML = `<p class="text-muted small mb-0">Belum ada pengajuan pencairan.</p>`;
             return;
           }
           el.innerHTML = list
             .map((w) => {
               const cls = w.status === "Berhasil" ? "badge-soft-success" : w.status === "Ditolak" ? "badge-soft-danger" : "badge-soft-warning";
               return `
-                <div class="border rounded-4 p-3 mb-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="border rounded-4 p-3 mb-2 bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
                   <div class="small">
-                    <div><strong>${U.escapeHTML(w.ref_code)}</strong> — ${U.escapeHTML(w.user_name)} <span class="badge-pill-soft ${cls} ms-1">${U.escapeHTML(w.status)}</span></div>
-                    <div class="text-muted">${U.escapeHTML(w.method)} • ${U.escapeHTML(w.provider)} (${U.escapeHTML(w.account_number_masked)}) • <strong>${U.formatRupiah(w.amount)}</strong></div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                      <strong>${U.escapeHTML(w.ref_code)}</strong>
+                      <span>— ${U.escapeHTML(w.user_name)}</span>
+                      <span class="badge-pill-soft ${cls}">${U.escapeHTML(w.status)}</span>
+                    </div>
+                    <div class="text-muted mt-1">${U.escapeHTML(w.method)} • ${U.escapeHTML(w.provider)} (${U.escapeHTML(w.account_number_masked)}) • <strong class="text-dark tabular-nums">${U.formatRupiah(w.amount)}</strong></div>
                   </div>
                   ${
                     w.status === "Diproses"
-                      ? `<div class="d-flex gap-2">
+                      ? `<div class="d-flex flex-wrap gap-2">
                           <button type="button" class="btn-emerald py-1 px-3 small btn-adm-w" data-id="${w.id}" data-dec="approve">Setujui Transfer</button>
-                          <button type="button" class="btn-outline-modern py-1 px-3 small text-danger border-danger-subtle btn-adm-w" data-id="${w.id}" data-dec="reject">Tolak</button>
+                          <button type="button" class="btn-outline-danger-modern py-1 px-3 small btn-adm-w" data-id="${w.id}" data-dec="reject">Tolak</button>
                         </div>`
                       : ""
                   }
@@ -286,21 +400,21 @@
           el.innerHTML = (overview.rates || [])
             .map(
               (r) => `
-            <div class="row g-2 align-items-center border rounded-4 p-3 mb-2">
+            <div class="row g-3 align-items-end border rounded-4 p-3 mb-2 bg-white">
               <div class="col-md-4">
                 <strong>${U.escapeHTML(r.category)}</strong>
                 <div class="small text-muted">${U.escapeHTML(r.label)} (per ${U.escapeHTML(r.unit)})</div>
               </div>
               <div class="col-6 col-md-3">
-                <label class="small text-muted">Poin (Rp)</label>
-                <input type="number" class="form-control form-control-sm rate-pts" data-cat="${U.escapeHTML(r.category)}" value="${r.points_per_kg}" min="100" step="100" />
+                <label class="form-label-modern mb-1">Poin (Rp)</label>
+                <input type="number" class="form-control-modern py-2 tabular-nums rate-pts" data-cat="${U.escapeHTML(r.category)}" value="${r.points_per_kg}" min="100" step="100" />
               </div>
               <div class="col-6 col-md-3">
-                <label class="small text-muted">CO₂ Dicegah (Kg)</label>
-                <input type="number" class="form-control form-control-sm rate-co2" data-cat="${U.escapeHTML(r.category)}" value="${r.co2_per_kg}" min="0.1" step="0.1" />
+                <label class="form-label-modern mb-1">CO₂ Dicegah (Kg)</label>
+                <input type="number" class="form-control-modern py-2 tabular-nums rate-co2" data-cat="${U.escapeHTML(r.category)}" value="${r.co2_per_kg}" min="0.1" step="0.1" />
               </div>
-              <div class="col-md-2 text-md-end">
-                <button type="button" class="btn-black py-1 px-3 small w-100 btn-save-rate" data-cat="${U.escapeHTML(r.category)}">Simpan</button>
+              <div class="col-md-2">
+                <button type="button" class="btn-emerald py-2 px-3 small w-100 btn-save-rate" data-cat="${U.escapeHTML(r.category)}">Simpan</button>
               </div>
             </div>`
             )
@@ -326,11 +440,13 @@
           el.innerHTML = (overview.partners || [])
             .map(
               (p) => `
-            <div class="border rounded-4 p-3 mb-2 d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+            <div class="border rounded-4 p-3 mb-2 bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 small">
               <div>
-                <strong>${U.escapeHTML(p.name)}</strong>
-                <span class="badge-pill-soft ${p.is_active ? "badge-soft-success" : "badge-soft-danger"} ms-1">${p.is_active ? "Aktif" : "Nonaktif"}</span>
-                <div class="text-muted">${U.escapeHTML(p.address)} • ${p.open_hour}:00–${p.close_hour}:00 WIB • Kapasitas ${p.daily_capacity_kg} Kg</div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <strong>${U.escapeHTML(p.name)}</strong>
+                  <span class="badge-pill-soft ${p.is_active ? "badge-soft-success" : "badge-soft-danger"}">${p.is_active ? "Aktif" : "Nonaktif"}</span>
+                </div>
+                <div class="text-muted mt-1">${U.escapeHTML(p.address)} • ${p.open_hour}:00–${p.close_hour}:00 WIB • Kapasitas ${p.daily_capacity_kg} Kg</div>
               </div>
               <button type="button" class="btn-outline-modern py-1 px-3 small btn-toggle-pt" data-id="${p.id}" data-active="${p.is_active ? 1 : 0}">
                 ${p.is_active ? "Nonaktifkan" : "Aktifkan"}
@@ -342,6 +458,7 @@
           el.querySelectorAll(".btn-toggle-pt").forEach((b) => {
             b.addEventListener("click", async () => {
               const p = overview.partners.find((x) => x.id === Number(b.dataset.id));
+              if (!p) return;
               try {
                 await window.JemputinAPI.adminUpdatePartner(p.id, {
                   open_hour: p.open_hour,
@@ -363,12 +480,12 @@
           el.innerHTML = (overview.articles || [])
             .map(
               (a) => `
-            <div class="border rounded-4 p-3 mb-2 d-flex justify-content-between align-items-center gap-2 small">
-              <div>
-                <strong>${U.escapeHTML(a.title)}</strong>
+            <div class="border rounded-4 p-3 mb-2 bg-white d-flex justify-content-between align-items-center gap-2 small">
+              <div class="min-w-0">
+                <strong class="d-block text-truncate">${U.escapeHTML(a.title)}</strong>
                 <div class="text-muted">${U.escapeHTML(a.category)} • ${U.escapeHTML(a.read_time)}</div>
               </div>
-              <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 btn-del-art" data-id="${a.id}">Hapus</button>
+              <button type="button" class="btn-outline-danger-modern py-1 px-3 small flex-shrink-0 btn-del-art" data-id="${a.id}">Hapus</button>
             </div>`
             )
             .join("");
@@ -390,6 +507,15 @@
 
         document.getElementById("formAddPartner").addEventListener("submit", async (e) => {
           e.preventDefault();
+          const open_hour = parseInt(document.getElementById("ptOpen").value, 10);
+          const close_hour = parseInt(document.getElementById("ptClose").value, 10);
+          const daily_capacity_kg = parseFloat(document.getElementById("ptCap").value);
+          if (isNaN(open_hour) || isNaN(close_hour) || open_hour < 0 || close_hour > 24 || open_hour >= close_hour) {
+            return U.showToast("Jam buka harus lebih kecil dari jam tutup (0–24).", "warning");
+          }
+          if (isNaN(daily_capacity_kg) || daily_capacity_kg <= 0) {
+            return U.showToast("Kapasitas harian mitra harus lebih dari 0 Kg.", "warning");
+          }
           try {
             const res = await window.JemputinAPI.adminAddPartner({
               name: document.getElementById("ptName").value.trim(),
@@ -398,9 +524,9 @@
               phone: document.getElementById("ptPhone").value.trim(),
               lat: parseFloat(document.getElementById("ptLat").value),
               lng: parseFloat(document.getElementById("ptLng").value),
-              open_hour: parseInt(document.getElementById("ptOpen").value, 10),
-              close_hour: parseInt(document.getElementById("ptClose").value, 10),
-              daily_capacity_kg: parseFloat(document.getElementById("ptCap").value),
+              open_hour,
+              close_hour,
+              daily_capacity_kg,
               accepted_types: ["Plastik", "Kardus", "Kaca", "Logam", "Minyak Jelantah", "Elektronik"],
             });
             e.target.reset();
@@ -413,12 +539,16 @@
 
         document.getElementById("formAddArticle").addEventListener("submit", async (e) => {
           e.preventDefault();
+          const image_url = document.getElementById("cmsImg").value.trim();
+          if (image_url && !/^https?:\/\//i.test(image_url)) {
+            return U.showToast("URL gambar harus diawali http:// atau https://.", "warning");
+          }
           try {
             const res = await window.JemputinAPI.adminCreateArticle({
               title: document.getElementById("cmsTitle").value.trim(),
               category: document.getElementById("cmsCat").value,
               excerpt: document.getElementById("cmsExcerpt").value.trim(),
-              image_url: document.getElementById("cmsImg").value.trim(),
+              image_url,
               content: document.getElementById("cmsContent").value.trim(),
             });
             e.target.reset();

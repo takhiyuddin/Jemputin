@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10b981" />
+    <meta name="theme-color" content="#059669" />
     <title>Jemputin | Beranda — Bebas Sampah, Mulai dari Rumah</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
@@ -19,7 +19,7 @@
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <link rel="stylesheet" href="assets/css/main.css" />
   </head>
@@ -29,7 +29,7 @@
     <main class="main-container">
       <section class="mesh-hero text-center">
         <span class="badge-pill-soft badge-soft-success mb-3">
-          <i class="bi bi-leaf"></i> Platform Ekonomi Sirkular & Bank Sampah Digital
+          <i class="bi bi-flower1"></i> Platform Ekonomi Sirkular & Bank Sampah Digital
         </span>
         <h1>Bebas Sampah, Mulai dari Rumah</h1>
         <p class="mx-auto mb-4" style="max-width: 640px">
@@ -38,41 +38,43 @@
           verifikasi kurir secara transparan, tekan emisi karbon, dan tukarkan
           poin ke rekening, e-wallet, voucher, atau donasi pohon.
         </p>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-          <a href="pickup.html" class="btn-black">
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
+          <a href="pickup.html" class="btn-emerald px-4 py-3">
             Jadwalkan Penjemputan <i class="bi bi-arrow-right"></i>
           </a>
-          <a href="locations.html" class="btn-outline-modern px-4 py-2">
+          <a href="locations.html" class="btn-outline-modern px-4 py-3">
             <i class="bi bi-geo-alt"></i> Cari Mitra Terdekat
           </a>
         </div>
 
-        <div class="row g-3 mt-4 pt-3 border-top justify-content-center" id="publicStatsRow">
+        <div class="row g-3 mt-4 pt-4 border-top justify-content-center" id="publicStatsRow">
           <div class="col-6 col-md-3">
-            <div class="fw-bold fs-4 text-dark" id="statKg">-</div>
+            <div class="fw-bold fs-4 tabular-nums" id="statKg">-</div>
             <div class="small text-muted">Sampah Didaur Ulang (Kg)</div>
           </div>
           <div class="col-6 col-md-3">
-            <div class="fw-bold fs-4 text-success" id="statCo2">-</div>
+            <div class="fw-bold fs-4 text-success tabular-nums" id="statCo2">-</div>
             <div class="small text-muted">Emisi CO₂ Dicegah (Kg)</div>
           </div>
           <div class="col-6 col-md-3">
-            <div class="fw-bold fs-4 text-dark" id="statPartners">-</div>
+            <div class="fw-bold fs-4 tabular-nums" id="statPartners">-</div>
             <div class="small text-muted">Mitra Bank Sampah Aktif</div>
           </div>
           <div class="col-6 col-md-3">
-            <div class="fw-bold fs-4 text-dark" id="statUsers">-</div>
+            <div class="fw-bold fs-4 tabular-nums" id="statUsers">-</div>
             <div class="small text-muted">Nasabah Terdaftar</div>
           </div>
         </div>
       </section>
 
       <!-- Fitur Utama Bento -->
-      <section class="row g-4 mb-5">
+      <section class="row g-4 mb-5 align-items-stretch">
         <div class="col-lg-7">
           <div class="card-modern hover-lift h-100 d-flex flex-column justify-content-between">
             <div>
-              <span class="badge-pill-soft badge-soft-info mb-3">Multi-Item & Lacak Kurir</span>
+              <span class="badge-pill-soft badge-soft-info mb-3">
+                <i class="bi bi-truck"></i> Multi-Item & Lacak Kurir
+              </span>
               <h3 class="fw-bold mb-3">Jemput Sampah Daur Ulangmu</h3>
               <p class="text-muted mb-4">
                 Setorkan berbagai jenis sampah sekaligus dalam satu permintaan —
@@ -89,25 +91,33 @@
           </div>
         </div>
         <div class="col-lg-5 d-flex flex-column gap-4">
-          <div class="card-modern hover-lift">
-            <h4 class="fw-bold mb-2">Kalkulator Emisi & Poin</h4>
-            <p class="text-muted mb-3 small">
-              Simulasikan potensi poin Rupiah serta dampak pengurangan emisi CO₂
-              sebelum menjadwalkan penjemputan.
-            </p>
-            <a href="dashboard.html#kalkulator-emisi" class="text-link-modern">
-              Buka Kalkulator Interaktif <i class="bi bi-chevron-right"></i>
-            </a>
+          <div class="card-modern hover-lift flex-fill d-flex flex-column justify-content-between">
+            <div>
+              <h4 class="fw-bold mb-2">Kalkulator Emisi & Poin</h4>
+              <p class="text-muted mb-3 small">
+                Simulasikan potensi poin Rupiah serta dampak pengurangan emisi CO₂
+                sebelum menjadwalkan penjemputan.
+              </p>
+            </div>
+            <div>
+              <a href="dashboard.html#kalkulator-emisi" class="text-link-modern">
+                Buka Kalkulator Interaktif <i class="bi bi-chevron-right"></i>
+              </a>
+            </div>
           </div>
-          <div class="card-modern hover-lift">
-            <h4 class="fw-bold mb-2">Direktori & Peta Bank Sampah</h4>
-            <p class="text-muted mb-3 small">
-              Temukan mitra terdekat berdasarkan lokasi GPS Anda, lengkap dengan
-              jam operasional dinamis dan kategori yang diterima.
-            </p>
-            <a href="locations.html" class="text-link-modern">
-              Lihat Direktori Mitra <i class="bi bi-chevron-right"></i>
-            </a>
+          <div class="card-modern hover-lift flex-fill d-flex flex-column justify-content-between">
+            <div>
+              <h4 class="fw-bold mb-2">Direktori & Peta Bank Sampah</h4>
+              <p class="text-muted mb-3 small">
+                Temukan mitra terdekat berdasarkan lokasi GPS Anda, lengkap dengan
+                jam operasional dinamis dan kategori yang diterima.
+              </p>
+            </div>
+            <div>
+              <a href="locations.html" class="text-link-modern">
+                Lihat Direktori Mitra <i class="bi bi-chevron-right"></i>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -130,14 +140,14 @@
 
       <!-- Testimoni -->
       <section class="mb-4">
-        <h3 class="text-center mb-4 fw-bold" style="letter-spacing: -0.03em">
+        <h3 class="text-center mb-4 fw-bold" style="letter-spacing: -0.025em">
           Apa Kata Pengguna Jemputin?
         </h3>
         <div class="row g-4">
           <div class="col-md-4">
             <div class="card-modern hover-lift h-100">
               <div class="d-flex align-items-center mb-3">
-                <div class="avatar-sm me-3" style="background-color: #059669">AN</div>
+                <div class="avatar-static me-3" style="background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">AN</div>
                 <div>
                   <h6 class="mb-0 fw-bold">Andi N.</h6>
                   <small class="text-muted d-block">Wiraswasta</small>
@@ -154,7 +164,7 @@
           <div class="col-md-4">
             <div class="card-modern hover-lift h-100">
               <div class="d-flex align-items-center mb-3">
-                <div class="avatar-sm me-3" style="background-color: #2563eb">SR</div>
+                <div class="avatar-static me-3" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">SR</div>
                 <div>
                   <h6 class="mb-0 fw-bold">Siti R.</h6>
                   <small class="text-muted d-block">Ibu Rumah Tangga</small>
@@ -171,7 +181,7 @@
           <div class="col-md-4">
             <div class="card-modern hover-lift h-100">
               <div class="d-flex align-items-center mb-3">
-                <div class="avatar-sm me-3" style="background-color: #d97706">BP</div>
+                <div class="avatar-static me-3" style="background-color: #fffbeb; color: #b45309; border: 1px solid #fde68a;">BP</div>
                 <div>
                   <h6 class="mb-0 fw-bold">Budi P.</h6>
                   <small class="text-muted d-block">Mahasiswa</small>
@@ -216,16 +226,16 @@
             .map(
               (r) => `
             <div class="col-sm-6 col-lg-4">
-              <div class="p-3 rounded-4 border h-100 d-flex justify-content-between align-items-center bg-light-subtle">
-                <div>
+              <div class="p-3 rounded-4 border h-100 d-flex justify-content-between align-items-center gap-3 bg-white">
+                <div class="min-w-0">
                   <span class="badge-pill-soft mb-2" style="color:${U.escapeHTML(r.color)};background:${U.escapeHTML(r.bg_color)};">
                     ${U.escapeHTML(r.category)}
                   </span>
-                  <div class="fw-semibold small text-dark">${U.escapeHTML(r.label)}</div>
+                  <div class="fw-semibold small">${U.escapeHTML(r.label)}</div>
                   <div class="small text-muted">Cegah ~${U.formatNumber(r.co2_per_kg, 1)} Kg CO₂ / ${U.escapeHTML(r.unit)}</div>
                 </div>
-                <div class="text-end">
-                  <div class="fw-bold text-success">${U.formatRupiah(r.points_per_kg)}</div>
+                <div class="text-end flex-shrink-0">
+                  <div class="fw-bold text-success tabular-nums">${U.formatRupiah(r.points_per_kg)}</div>
                   <div class="small text-muted">per ${U.escapeHTML(r.unit)}</div>
                 </div>
               </div>

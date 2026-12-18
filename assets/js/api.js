@@ -7,8 +7,8 @@
   "use strict";
 
   const U = global.JemputinUtils;
-  const OFFLINE_DB_KEY = "jemputin_offline_db_v2";
-  const SESSION_KEY = "jemputin_active_session_v2";
+  const OFFLINE_DB_KEY = "jemputin_offline_db_v3";
+  const SESSION_KEY = "jemputin_active_session_v3";
   let detectedMode = null; // "server" | "offline"
   let modePromise = null;
 
@@ -61,7 +61,7 @@
     return data;
   }
 
-  // ==================== OFFLINE FALLBACK ENGINE (HARDENED) ====================
+  // ==================== OFFLINE FALLBACK ENGINE (PARITAS PENUH DENGAN SERVER.PY) ====================
   async function initOfflineDB() {
     const raw = localStorage.getItem(OFFLINE_DB_KEY);
     if (raw) {
@@ -380,8 +380,20 @@
     async register(payload) {
       if ((await detectMode()) === "server") return req("POST", "/api/auth/register", payload);
       const db = await initOfflineDB();
+      const nama = String(payload.nama || "").trim();
       const username = String(payload.username || "").trim().toLowerCase();
       const email = String(payload.email || "").trim().toLowerCase();
+      const phone = String(payload.phone || "").trim();
+      const password = String(payload.password || "");
+      const pin = String(payload.pin || "").trim();
+
+      if (nama.length < 2) throw new Error("Nama lengkap minimal 2 karakter.");
+      if (!/^[a-z0-9_.-]{3,30}$/.test(username)) throw new Error("Username 3–30 karakter (huruf kecil, angka, titik, atau garis bawah).");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Format alamat email tidak valid.");
+      if (!/^(08|628)[0-9]{8,12}$/.test(phone)) throw new Error("Nomor WhatsApp harus diawali 08/628 (10–14 digit).");
+      if (password.length < 8) throw new Error("Password minimal 8 karakter.");
+      if (pin && !/^[0-9]{6}$/.test(pin)) throw new Error("PIN pencairan harus 6 digit angka.");
+
       if (db.users.some((u) => u.username.toLowerCase() === username || u.email.toLowerCase() === email)) {
         throw new Error("Username atau email sudah terdaftar.");
       }
@@ -398,10 +410,9 @@
         }
       }
       db.users.push({
-        id: newId, nama: String(payload.nama || "").trim(), username, email,
-        phone: String(payload.phone || "").trim(), salt,
-        password_hash: await U.sha256Hex(salt + ":" + payload.password),
-        pin_salt: pinSalt, pin_hash: await U.sha256Hex(pinSalt + ":" + (payload.pin || "123456")),
+        id: newId, nama, username, email, phone, salt,
+        password_hash: await U.sha256Hex(salt + ":" + password),
+        pin_salt: pinSalt, pin_hash: await U.sha256Hex(pinSalt + ":" + (pin || "123456")),
         role: "nasabah", default_address: String(payload.default_address || "").trim(),
         saved_addresses: payload.default_address ? [{ label: "Alamat Utama", address: payload.default_address }] : [],
         saved_accounts: [], referral_code: "JEMPUT-" + username.slice(0, 5).toUpperCase() + Math.floor(100 + Math.random() * 900),
@@ -514,6 +525,7 @@
       if (!uid) throw new Error("Silakan masuk untuk mengerjakan kuis dan meraih poin.");
       const art = db.articles.find((a) => a.id === Number(articleId));
       if (!art) throw new Error("Artikel tidak ditemukan.");
+      if (!Array.isArray(answers) || answers.length !== art.quiz.length) throw new Error("Jawab seluruh pertanyaan kuis terlebih dahulu.");
       const score = art.quiz.reduce((s, q, i) => s + (Number(answers[i]) === Number(q.answer) ? 1 : 0), 0);
       const passed = score >= Math.max(1, art.quiz.length - 1);
       const already = db.quiz_attempts.some((x) => x.user_id === uid && x.article_id === art.id && x.passed);
@@ -564,23 +576,34 @@
       const db = await initOfflineDB();
       const uid = getOfflineSessionUserId();
       if (!uid) throw new Error("Silakan masuk terlebih dahulu.");
+      const partner = db.partners.find((p) => p.id === Number(payload.partner_id) && p.is_active);
+      if (!partner) throw new Error("Silakan pilih mitra Bank Sampah yang aktif.");
+      const addr = String(payload.pickup_address || "").trim();
+      if (addr.length < 8) throw new Error("Alamat penjemputan minimal 8 karakter.");
+      const today = U.toLocalISODate(new Date());
+      if (!payload.pickup_date || payload.pickup_date < today) throw new Error("Tanggal penjemputan tidak boleh di masa lalu.");
+      if (!Array.isArray(payload.items) || !payload.items.length) throw new Error("Tambahkan minimal satu jenis sampah.");
+      if (!payload.photo) throw new Error("Unggah foto bukti sampah di atas timbangan.");
+
       const ratesMap = Object.fromEntries(db.rates.map((r) => [r.category, r]));
       let totalKg = 0, estPts = 0, estCo2 = 0;
       const items = payload.items.map((it, i) => {
         const r = ratesMap[it.category];
+        if (!r) throw new Error(`Kategori sampah '${it.category}' tidak dikenal.`);
         const kg = Number(it.estimated_kg);
+        if (!Number.isFinite(kg) || kg <= 0 || kg > 500) throw new Error(`Berat untuk ${it.category} harus antara 0,1 sampai 500.`);
         totalKg += kg;
         estPts += Math.round(kg * r.points_per_kg);
         estCo2 += kg * r.co2_per_kg;
-        return { id: Date.now() + i, category: it.category, estimated_kg: kg, actual_kg: null, points_rate: r.points_per_kg, co2_rate: r.co2_per_kg };
+        return { id: Date.now() + i, category: it.category, estimated_kg: Number(kg.toFixed(2)), actual_kg: null, points_rate: r.points_per_kg, co2_rate: r.co2_per_kg };
       });
       if (totalKg < 2) throw new Error("Total berat minimal 2 Kg.");
       const now = new Date().toISOString();
       const newP = {
         id: db.pickups.reduce((m, p) => Math.max(m, p.id), 0) + 1,
         order_code: `JMP-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 89999)}`,
-        user_id: uid, courier_id: null, partner_id: Number(payload.partner_id),
-        pickup_address: payload.pickup_address, lat: payload.lat || null, lng: payload.lng || null,
+        user_id: uid, courier_id: null, partner_id: partner.id,
+        pickup_address: addr, lat: payload.lat || null, lng: payload.lng || null,
         pickup_date: payload.pickup_date, time_slot: payload.time_slot, status: "Menunggu Konfirmasi",
         estimated_weight_kg: Number(totalKg.toFixed(2)), actual_weight_kg: null,
         estimated_points: estPts, actual_points: 0, co2_saved_kg: Number(estCo2.toFixed(2)),
@@ -599,6 +622,9 @@
       const uid = getOfflineSessionUserId();
       const p = db.pickups.find((x) => x.id === Number(id) && x.user_id === uid);
       if (!p) throw new Error("Order tidak ditemukan.");
+      if (!["Menunggu Konfirmasi", "Kurir Ditugaskan"].includes(p.status)) {
+        throw new Error("Order yang sudah berjalan/selesai tidak dapat dibatalkan.");
+      }
       p.status = "Dibatalkan";
       p.cancel_reason = reason || "Dibatalkan oleh nasabah";
       saveOfflineDB(db);
@@ -611,6 +637,10 @@
       const uid = getOfflineSessionUserId();
       const p = db.pickups.find((x) => x.id === Number(id) && x.user_id === uid);
       if (!p) throw new Error("Order tidak ditemukan.");
+      if (!["Menunggu Konfirmasi", "Kurir Ditugaskan"].includes(p.status)) {
+        throw new Error("Jadwal tidak dapat diubah karena kurir sudah menuju lokasi.");
+      }
+      if (!pickup_date || pickup_date < U.toLocalISODate(new Date())) throw new Error("Tanggal baru tidak boleh di masa lalu.");
       p.pickup_date = pickup_date;
       p.time_slot = time_slot;
       saveOfflineDB(db);
@@ -622,8 +652,11 @@
       const db = await initOfflineDB();
       const uid = getOfflineSessionUserId();
       const p = db.pickups.find((x) => x.id === Number(id) && x.user_id === uid);
-      if (!p) throw new Error("Order tidak ditemukan.");
-      p.review = { rating, comment, created_at: new Date().toISOString() };
+      if (!p || p.status !== "Selesai") throw new Error("Ulasan hanya dapat diberikan untuk order yang sudah Selesai.");
+      if (p.review) throw new Error("Anda sudah memberikan ulasan untuk order ini.");
+      const r = Number(rating);
+      if (!Number.isInteger(r) || r < 1 || r > 5) throw new Error("Rating harus 1 sampai 5 bintang.");
+      p.review = { rating: r, comment: String(comment || "").trim(), created_at: new Date().toISOString() };
       saveOfflineDB(db);
       return { message: "Terima kasih atas ulasan Anda!" };
     },
@@ -633,18 +666,29 @@
       const db = await initOfflineDB();
       const uid = getOfflineSessionUserId();
       const u = db.users.find((x) => x.id === uid);
+      if (!u) throw new Error("Silakan masuk terlebih dahulu.");
       const pinH = await U.sha256Hex(u.pin_salt + ":" + String(payload.pin || "").trim());
       if (pinH !== u.pin_hash) throw new Error("PIN pencairan 6-digit salah. (PIN demo: 123456)");
-      const summary = computeOfflineSummary(db, uid);
+      const method = String(payload.method || "").trim();
+      const provider = String(payload.provider || "").trim();
+      const account = String(payload.account || "").trim();
+      if (!provider) throw new Error("Silakan pilih penyedia/tujuan pencairan terlebih dahulu.");
       const amount = Math.round(Number(payload.amount));
+      const minAmt = ["Voucher Belanja", "Pulsa / Token PLN", "Donasi Pohon"].includes(method) ? 10000 : 50000;
+      if (!Number.isFinite(amount) || amount < minAmt) throw new Error(`Minimal penarikan untuk ${method} adalah ${minAmt.toLocaleString("id-ID")} poin.`);
+      const summary = computeOfflineSummary(db, uid);
       if (amount > summary.active_balance) throw new Error("Saldo poin tidak mencukupi.");
+      if (method === "E-Wallet" && !/^(08|628)[0-9]{8,12}$/.test(account)) throw new Error("Nomor HP E-Wallet harus diawali 08/628 (10–14 digit).");
+      if (method === "Transfer Bank" && !/^[0-9]{8,16}$/.test(account)) throw new Error("Nomor rekening harus 8–16 digit angka.");
+      if (method === "Pulsa / Token PLN" && !/^[0-9]{10,14}$/.test(account)) throw new Error("Nomor HP / ID Pelanggan PLN harus 10–14 digit angka.");
+
       const now = new Date().toISOString();
-      const instant = ["Voucher Belanja", "Donasi Pohon"].includes(payload.method);
+      const instant = ["Voucher Belanja", "Donasi Pohon"].includes(method);
       const wd = {
         id: db.withdrawals.reduce((m, w) => Math.max(m, w.id), 0) + 1,
         ref_code: `XND-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 899999)}`,
-        user_id: uid, method: payload.method, provider: payload.provider,
-        account_number_masked: instant ? payload.account || u.email : U.maskAccountNumber(payload.account),
+        user_id: uid, method, provider,
+        account_number_masked: instant ? account || u.email : U.maskAccountNumber(account),
         account_holder: payload.holder || u.nama, amount,
         status: instant ? "Berhasil" : "Diproses",
         gateway: instant ? "Jemputin Eco-Reward" : "Xendit Payouts (Simulasi)",
@@ -661,6 +705,7 @@
       const db = await initOfflineDB();
       const uid = getOfflineSessionUserId();
       const u = db.users.find((x) => x.id === uid);
+      if (!u) throw new Error("Silakan masuk terlebih dahulu.");
       Object.assign(u, {
         nama: payload.nama ?? u.nama,
         email: payload.email ?? u.email,
@@ -677,7 +722,9 @@
       if ((await detectMode()) === "server") return req("POST", "/api/profile/password", { old_password, new_password });
       const db = await initOfflineDB();
       const u = db.users.find((x) => x.id === getOfflineSessionUserId());
+      if (!u) throw new Error("Silakan masuk terlebih dahulu.");
       if ((await U.sha256Hex(u.salt + ":" + old_password)) !== u.password_hash) throw new Error("Password lama salah.");
+      if (String(new_password || "").length < 8) throw new Error("Password baru minimal 8 karakter.");
       u.password_hash = await U.sha256Hex(u.salt + ":" + new_password);
       saveOfflineDB(db);
       return { message: "Password berhasil diubah." };
@@ -687,7 +734,9 @@
       if ((await detectMode()) === "server") return req("POST", "/api/profile/pin", { password, pin });
       const db = await initOfflineDB();
       const u = db.users.find((x) => x.id === getOfflineSessionUserId());
+      if (!u) throw new Error("Silakan masuk terlebih dahulu.");
       if ((await U.sha256Hex(u.salt + ":" + password)) !== u.password_hash) throw new Error("Password konfirmasi salah.");
+      if (!/^[0-9]{6}$/.test(String(pin || "").trim())) throw new Error("PIN pencairan harus tepat 6 digit angka.");
       u.pin_hash = await U.sha256Hex(u.pin_salt + ":" + pin);
       saveOfflineDB(db);
       return { message: "PIN 6-digit berhasil disimpan." };
@@ -717,7 +766,6 @@
         try {
           return await req("GET", `/api/search?q=${encodeURIComponent(q)}`);
         } catch (_) {
-          // Guest fallback via public endpoints
           const [pt, art] = await Promise.all([this.getPartners(), this.getArticles()]);
           const f = q.toLowerCase();
           return {
@@ -749,14 +797,20 @@
       const db = await initOfflineDB();
       const p = db.pickups.find((x) => x.id === Number(id));
       if (!p) throw new Error("Order tidak ditemukan.");
-      p.status = payload.status;
-      p.courier_id = getOfflineSessionUserId();
+      if (["Selesai", "Dibatalkan", "Ditolak"].includes(p.status)) {
+        throw new Error(`Order dengan status '${p.status}' sudah final.`);
+      }
       if (payload.status === "Timbang & Verifikasi") {
         let totKg = 0, estPts = 0, totCo2 = 0;
         const map = Object.fromEntries((payload.items || []).map((x) => [Number(x.id), Number(x.actual_kg)]));
+        for (const it of p.items) {
+          const val = map[it.id] ?? it.estimated_kg;
+          if (!Number.isFinite(val) || val < 0 || val > 500) throw new Error("Berat aktual tidak valid.");
+          totKg += val;
+        }
+        if (totKg <= 0) throw new Error("Total berat aktual hasil timbang harus lebih dari 0 Kg.");
         p.items.forEach((it) => {
-          it.actual_kg = map[it.id] ?? it.estimated_kg;
-          totKg += it.actual_kg;
+          it.actual_kg = Number((map[it.id] ?? it.estimated_kg).toFixed(2));
           estPts += Math.round(it.actual_kg * it.points_rate);
           totCo2 += it.actual_kg * it.co2_rate;
         });
@@ -765,6 +819,8 @@
         p.co2_saved_kg = Number(totCo2.toFixed(2));
         if (payload.courier_photo) p.courier_photo_url = payload.courier_photo;
       }
+      p.status = payload.status;
+      p.courier_id = getOfflineSessionUserId();
       saveOfflineDB(db);
       return { pickup: enrichOfflinePickup(db, p), message: `Status diperbarui ke ${payload.status}.` };
     },
@@ -789,6 +845,9 @@
       const db = await initOfflineDB();
       const p = db.pickups.find((x) => x.id === Number(id));
       if (!p) throw new Error("Order tidak ditemukan.");
+      if (["Selesai", "Dibatalkan", "Ditolak"].includes(p.status)) {
+        throw new Error(`Order dengan status '${p.status}' sudah diproses sebelumnya.`);
+      }
       if (decision === "approve") {
         let kg = 0, pts = 0, co2 = 0;
         p.items.forEach((it) => {
@@ -802,6 +861,8 @@
         p.actual_weight_kg = Number(kg.toFixed(2));
         p.actual_points = pts;
         p.co2_saved_kg = Number(co2.toFixed(2));
+        const owner = db.users.find((u) => u.id === p.user_id);
+        if (owner) owner.streak_weeks = (owner.streak_weeks || 1) + 1;
         saveOfflineDB(db);
         return { message: `Setoran disetujui (+${pts.toLocaleString("id-ID")} poin).` };
       }
@@ -815,7 +876,7 @@
       if ((await detectMode()) === "server") return req("POST", `/api/admin/withdrawals/${id}/decision`, { decision, reason });
       const db = await initOfflineDB();
       const w = db.withdrawals.find((x) => x.id === Number(id));
-      if (!w) throw new Error("Transaksi tidak ditemukan.");
+      if (!w || w.status !== "Diproses") throw new Error("Transaksi pencairan tidak dalam status Diproses.");
       w.status = decision === "approve" ? "Berhasil" : "Ditolak";
       w.note = decision === "approve" ? "Disetujui admin" : reason || "Ditolak admin";
       saveOfflineDB(db);
@@ -825,11 +886,15 @@
     async adminUpdateRate(category, points_per_kg, co2_per_kg) {
       if ((await detectMode()) === "server") return req("PUT", "/api/admin/rates", { category, points_per_kg, co2_per_kg });
       const db = await initOfflineDB();
-      const r = db.rates.find((x) => x.category === category);
-      if (r) {
-        r.points_per_kg = Number(points_per_kg);
-        r.co2_per_kg = Number(co2_per_kg);
+      const pts = Number(points_per_kg);
+      const co2 = Number(co2_per_kg);
+      if (!Number.isFinite(pts) || pts < 100 || !Number.isFinite(co2) || co2 <= 0) {
+        throw new Error("Tarif poin minimal 100 dan CO2 harus bernilai positif.");
       }
+      const r = db.rates.find((x) => x.category === category);
+      if (!r) throw new Error(`Kategori '${category}' tidak ditemukan.`);
+      r.points_per_kg = Math.round(pts);
+      r.co2_per_kg = co2;
       saveOfflineDB(db);
       return { message: `Tarif ${category} diperbarui.` };
     },
@@ -837,8 +902,13 @@
     async adminAddPartner(payload) {
       if ((await detectMode()) === "server") return req("POST", "/api/admin/partners", payload);
       const db = await initOfflineDB();
+      const openH = Number(payload.open_hour ?? 8);
+      const closeH = Number(payload.close_hour ?? 17);
+      const cap = Number(payload.daily_capacity_kg ?? 250);
+      if (!(openH >= 0 && openH < closeH && closeH <= 24)) throw new Error("Jam buka harus lebih awal dari jam tutup (0–24).");
+      if (!(cap > 0)) throw new Error("Kapasitas harian harus lebih dari 0 Kg.");
       const id = db.partners.reduce((m, p) => Math.max(m, p.id), 0) + 1;
-      db.partners.push({ id, ...payload, open_days: [1, 2, 3, 4, 5, 6], rating_avg: 5.0, rating_count: 1, is_active: true });
+      db.partners.push({ id, ...payload, open_hour: openH, close_hour: closeH, daily_capacity_kg: cap, open_days: [1, 2, 3, 4, 5, 6], rating_avg: 5.0, rating_count: 1, is_active: true });
       saveOfflineDB(db);
       return { message: "Mitra ditambahkan." };
     },
@@ -847,7 +917,13 @@
       if ((await detectMode()) === "server") return req("PUT", `/api/admin/partners/${id}`, payload);
       const db = await initOfflineDB();
       const p = db.partners.find((x) => x.id === Number(id));
-      if (p) Object.assign(p, payload);
+      if (!p) throw new Error("Mitra tidak ditemukan.");
+      const openH = Number(payload.open_hour ?? p.open_hour);
+      const closeH = Number(payload.close_hour ?? p.close_hour);
+      const cap = Number(payload.daily_capacity_kg ?? p.daily_capacity_kg);
+      if (!(openH >= 0 && openH < closeH && closeH <= 24)) throw new Error("Jam buka harus lebih awal dari jam tutup (0–24).");
+      if (!(cap > 0)) throw new Error("Kapasitas harian harus lebih dari 0 Kg.");
+      Object.assign(p, payload, { open_hour: openH, close_hour: closeH, daily_capacity_kg: cap });
       saveOfflineDB(db);
       return { message: "Mitra diperbarui." };
     },
@@ -855,13 +931,23 @@
     async adminCreateArticle(payload) {
       if ((await detectMode()) === "server") return req("POST", "/api/admin/articles", payload);
       const db = await initOfflineDB();
+      const rawImg = String(payload.image_url || "").trim();
+      if (rawImg && !/^https?:\/\//i.test(rawImg) && !rawImg.startsWith("/uploads/")) {
+        throw new Error("URL gambar harus menggunakan protokol http://, https://, atau /uploads/.");
+      }
       const id = db.articles.reduce((m, a) => Math.max(m, a.id), 0) + 1;
+      const safeParagraphs = String(payload.content || "")
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((s) => `<p>${U.escapeHTML(s)}</p>`)
+        .join("\n");
       db.articles.unshift({
         id, slug: payload.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + id,
         title: payload.title, category: payload.category, badge_class: "badge-wawasan",
-        read_time: "3 Menit Baca", image_url: payload.image_url || "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80",
+        read_time: "3 Menit Baca", image_url: rawImg || "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80",
         video_url: "", excerpt: payload.excerpt || payload.title,
-        content_html: `<p>${U.escapeHTML(payload.content)}</p>`, quiz: [], quiz_points: 0, created_at: new Date().toISOString(),
+        content_html: safeParagraphs, quiz: [], quiz_points: 0, created_at: new Date().toISOString(),
       });
       saveOfflineDB(db);
       return { message: "Artikel diterbitkan." };
@@ -870,7 +956,9 @@
     async adminDeleteArticle(id) {
       if ((await detectMode()) === "server") return req("DELETE", `/api/admin/articles/${id}`);
       const db = await initOfflineDB();
+      const before = db.articles.length;
       db.articles = db.articles.filter((a) => a.id !== Number(id));
+      if (db.articles.length === before) throw new Error("Artikel tidak ditemukan.");
       saveOfflineDB(db);
       return { message: "Artikel dihapus." };
     },

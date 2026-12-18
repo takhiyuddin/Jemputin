@@ -723,6 +723,15 @@ class JemputinHandler(SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         sys.stderr.write(f"[Jemputin] {self.address_string()} - {format % args}\n")
 
+    def end_headers(self):
+        parsed_path = urllib.parse.urlparse(getattr(self, "path", "") or "").path
+        if not parsed_path.startswith("/api/") and (
+            parsed_path in ("", "/")
+            or parsed_path.endswith((".html", ".css", ".js", ".json"))
+        ):
+            self.send_header("Cache-Control", "no-cache, must-revalidate")
+        super().end_headers()
+
     def send_json(self, status: int, payload: dict, extra_headers: list[tuple[str, str]] | None = None):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
@@ -750,10 +759,16 @@ class JemputinHandler(SimpleHTTPRequestHandler):
             return auth[7:].strip()
         cookie_hdr = self.headers.get("Cookie", "")
         if cookie_hdr:
-            c = http.cookies.SimpleCookie()
-            c.load(cookie_hdr)
-            if "jemputin_session" in c:
-                return c["jemputin_session"].value
+            try:
+                c = http.cookies.SimpleCookie()
+                c.load(cookie_hdr)
+                if "jemputin_session" in c:
+                    return c["jemputin_session"].value
+            except Exception:
+                pass
+            m = re.search(r"(?:^|;\s*)jemputin_session=([^;\s]+)", cookie_hdr)
+            if m:
+                return m.group(1)
         return None
 
     def get_current_user(self, conn: sqlite3.Connection):
@@ -1264,12 +1279,20 @@ class JemputinHandler(SimpleHTTPRequestHandler):
 
             # Create Pickup (Multi-item + compressed photo upload + Pending status)
             if method == "POST" and path == "/api/pickups":
-                partner_id = int(data.get("partner_id") or 0)
+                try:
+                    partner_id = int(data.get("partner_id") or 0)
+                except (TypeError, ValueError):
+                    return self.send_json(400, {"error": "ID mitra tidak valid."})
                 pickup_address = str(data.get("pickup_address", "")).strip()
                 pickup_date = str(data.get("pickup_date", "")).strip()
                 time_slot = str(data.get("time_slot", "Pagi (08:00 - 11:00)")).strip()
-                lat = data.get("lat")
-                lng = data.get("lng")
+                lat_raw = data.get("lat")
+                lng_raw = data.get("lng")
+                try:
+                    lat = float(lat_raw) if lat_raw not in (None, "") else None
+                    lng = float(lng_raw) if lng_raw not in (None, "") else None
+                except (TypeError, ValueError):
+                    return self.send_json(400, {"error": "Koordinat lokasi tidak valid."})
                 notes = str(data.get("notes", "")).strip()
                 items = data.get("items") or []
                 photo_b64 = str(data.get("photo", ""))
@@ -1293,8 +1316,13 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                 est_co2 = 0.0
                 clean_items = []
                 for it in items:
+                    if not isinstance(it, dict):
+                        return self.send_json(400, {"error": "Format item sampah tidak valid."})
                     cat = str(it.get("category", "")).strip()
-                    kg = float(it.get("estimated_kg") or 0)
+                    try:
+                        kg = float(it.get("estimated_kg") or 0)
+                    except (TypeError, ValueError):
+                        return self.send_json(400, {"error": f"Berat untuk {cat or 'sampah'} harus berupa angka."})
                     if cat not in rates_map:
                         return self.send_json(400, {"error": f"Kategori sampah '{cat}' tidak dikenal."})
                     if kg <= 0 or kg > 500:
@@ -1409,6 +1437,8 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                 p = conn.execute("SELECT * FROM pickups WHERE id=?", (pid,)).fetchone()
                 if not p:
                     return self.send_json(404, {"error": "Order tidak ditemukan."})
+                if p["status"] in ("Selesai", "Dibatalkan", "Ditolak"):
+                    return self.send_json(400, {"error": f"Order sudah berstatus '{p['status']}' dan tidak dapat diubah."})
                 new_status = str(data.get("status", "")).strip()
                 allowed = ("Kurir Ditugaskan", "Kurir Menuju Lokasi", "Timbang & Verifikasi")
                 if new_status not in allowed:
@@ -1417,23 +1447,40 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                 now = iso_now()
                 if new_status == "Timbang & Verifikasi":
                     actual_items = data.get("items") or []
-                    courier_photo = str(data.get("courier_photo", ""))
-                    photo_url = save_base64_image(courier_photo, prefix=f"courier_p{pid}") if courier_photo else p["courier_photo_url"]
+                    if not isinstance(actual_items, list):
+                        return self.send_json(400, {"error": "Format daftar item timbangan tidak valid."})
+                    actual_map = {}
+                    for x in actual_items:
+                        if not isinstance(x, dict) or "id" not in x:
+                            return self.send_json(400, {"error": "Setiap item timbangan harus memiliki ID dan berat aktual."})
+                        try:
+                            actual_map[int(x["id"])] = float(x.get("actual_kg", 0))
+                        except (TypeError, ValueError):
+                            return self.send_json(400, {"error": "Berat aktual harus berupa angka yang valid."})
 
+                    db_items = conn.execute("SELECT * FROM pickup_items WHERE pickup_id=?", (pid,)).fetchall()
+                    computed_updates = []
                     total_actual_kg = 0.0
                     total_co2 = 0.0
                     est_actual_pts = 0
-                    db_items = conn.execute("SELECT * FROM pickup_items WHERE pickup_id=?", (pid,)).fetchall()
-                    actual_map = {int(x["id"]): float(x["actual_kg"]) for x in actual_items if "id" in x}
 
                     for di in db_items:
-                        akg = actual_map.get(di["id"], di["estimated_kg"])
+                        akg = actual_map.get(di["id"], float(di["estimated_kg"]))
                         if akg < 0 or akg > 500:
-                            return self.send_json(400, {"error": "Berat aktual tidak valid."})
-                        conn.execute("UPDATE pickup_items SET actual_kg=? WHERE id=?", (round(akg, 2), di["id"]))
+                            return self.send_json(400, {"error": "Berat aktual tiap item harus antara 0 sampai 500 Kg."})
+                        computed_updates.append((round(akg, 2), di["id"]))
                         total_actual_kg += akg
                         est_actual_pts += round(akg * di["points_rate"])
                         total_co2 += akg * di["co2_rate"]
+
+                    if total_actual_kg <= 0:
+                        return self.send_json(400, {"error": "Total berat aktual hasil timbang harus lebih dari 0 Kg."})
+
+                    courier_photo = str(data.get("courier_photo", ""))
+                    photo_url = save_base64_image(courier_photo, prefix=f"courier_p{pid}") if courier_photo else p["courier_photo_url"]
+
+                    for rounded_kg, item_id in computed_updates:
+                        conn.execute("UPDATE pickup_items SET actual_kg=? WHERE id=?", (rounded_kg, item_id))
 
                     conn.execute(
                         """UPDATE pickups SET status=?, courier_id=?, actual_weight_kg=?, estimated_points=?,
@@ -1475,6 +1522,8 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                 p = conn.execute("SELECT * FROM pickups WHERE id=?", (pid,)).fetchone()
                 if not p:
                     return self.send_json(404, {"error": "Order tidak ditemukan."})
+                if p["status"] in ("Selesai", "Dibatalkan", "Ditolak"):
+                    return self.send_json(400, {"error": f"Order sudah berstatus '{p['status']}' dan tidak dapat diverifikasi ulang."})
                 decision = str(data.get("decision", "")).strip()
                 now = iso_now()
 
@@ -1530,21 +1579,20 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                 if not u["pin_hash"] or not verify_secret(pin, u["pin_hash"], u["pin_salt"]):
                     return self.send_json(403, {"error": "PIN pencairan 6-digit salah. (PIN demo: 123456)"})
 
+                if method_w not in ("E-Wallet", "Transfer Bank", "Pulsa / Token PLN", "Voucher Belanja", "Donasi Pohon"):
+                    return self.send_json(400, {"error": "Metode pencairan tidak didukung."})
+                if not provider:
+                    return self.send_json(400, {"error": "Silakan pilih penyedia / bank / tujuan pencairan."})
+
                 min_amount = 10000 if method_w in ("Voucher Belanja", "Pulsa / Token PLN", "Donasi Pohon") else 50000
                 if amount < min_amount:
                     return self.send_json(400, {"error": f"Minimal penarikan untuk {method_w} adalah {min_amount:,} poin."})
-
-                summary = compute_user_summary(conn, u["id"])
-                if amount > summary["active_balance"]:
-                    return self.send_json(400, {"error": "Saldo poin aktif tidak mencukupi."})
 
                 if method_w == "E-Wallet":
                     if not re.match(r"^(08|628)[0-9]{8,12}$", account):
                         return self.send_json(400, {"error": f"Nomor HP {provider} harus diawali 08/628 (10–14 digit)."})
                     gateway = "Xendit eWallet Disbursement (Simulasi)"
                 elif method_w == "Transfer Bank":
-                    if not provider:
-                        return self.send_json(400, {"error": "Silakan pilih nama bank tujuan."})
                     if not re.match(r"^[0-9]{8,16}$", account):
                         return self.send_json(400, {"error": "Nomor rekening harus 8–16 digit angka."})
                     gateway = "Midtrans Iris Bank Payout (Simulasi)"
@@ -1552,11 +1600,9 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                     if not re.match(r"^[0-9]{10,14}$", account):
                         return self.send_json(400, {"error": "Nomor HP / ID Pelanggan PLN harus 10–14 digit angka."})
                     gateway = "Billers Aggregator (Simulasi)"
-                elif method_w in ("Voucher Belanja", "Donasi Pohon"):
+                else:
                     account = account or u["email"]
                     gateway = "Jemputin Eco-Reward Partner"
-                else:
-                    return self.send_json(400, {"error": "Metode pencairan tidak didukung."})
 
                 ref_code = f"XND-{datetime.date.today().year}-{secrets.randbelow(900000)+100000}"
                 masked = mask_account(account) if method_w not in ("Voucher Belanja", "Donasi Pohon") else account
@@ -1567,6 +1613,13 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                     else f"Menunggu persetujuan transfer ke {provider} ({masked})"
                 )
                 now = iso_now()
+
+                conn.execute("BEGIN IMMEDIATE")
+                summary = compute_user_summary(conn, u["id"])
+                if amount > summary["active_balance"]:
+                    conn.rollback()
+                    return self.send_json(400, {"error": "Saldo poin aktif tidak mencukupi."})
+
                 cur = conn.execute(
                     """INSERT INTO withdrawals
                     (ref_code,user_id,method,provider,account_number_masked,account_holder,amount,status,gateway,note,created_at,updated_at)
@@ -1618,11 +1671,19 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                 if u["role"] != "admin":
                     return self.send_json(403, {"error": "Akses khusus admin."})
                 cat = str(data.get("category", "")).strip()
-                pts = int(data.get("points_per_kg") or 0)
-                co2 = float(data.get("co2_per_kg") or 0)
+                try:
+                    pts = int(data.get("points_per_kg") or 0)
+                    co2 = float(data.get("co2_per_kg") or 0)
+                except (TypeError, ValueError):
+                    return self.send_json(400, {"error": "Tarif poin dan CO2 harus berupa angka yang valid."})
                 if pts < 100 or co2 <= 0:
-                    return self.send_json(400, {"error": "Tarif poin dan CO2 harus bernilai positif."})
-                conn.execute("UPDATE waste_rates SET points_per_kg=?, co2_per_kg=?, updated_at=? WHERE category=?", (pts, co2, iso_now(), cat))
+                    return self.send_json(400, {"error": "Tarif poin minimal 100 dan CO2 harus bernilai positif."})
+                cur = conn.execute(
+                    "UPDATE waste_rates SET points_per_kg=?, co2_per_kg=?, updated_at=? WHERE category=?",
+                    (pts, co2, iso_now(), cat),
+                )
+                if cur.rowcount == 0:
+                    return self.send_json(404, {"error": f"Kategori sampah '{cat}' tidak ditemukan."})
                 conn.commit()
                 return self.send_json(200, {"message": f"Tarif kategori {cat} diperbarui."})
 
@@ -1633,15 +1694,22 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                 name = str(data.get("name", "")).strip()
                 address = str(data.get("address", "")).strip()
                 district = str(data.get("district", "Depok")).strip()
-                lat = float(data.get("lat") or -7.758)
-                lng = float(data.get("lng") or 110.402)
-                open_h = int(data.get("open_hour") or 8)
-                close_h = int(data.get("close_hour") or 17)
-                cap = float(data.get("daily_capacity_kg") or 250)
+                try:
+                    lat = float(data.get("lat") if data.get("lat") not in (None, "") else -7.758)
+                    lng = float(data.get("lng") if data.get("lng") not in (None, "") else 110.402)
+                    open_h = int(data.get("open_hour") if data.get("open_hour") not in (None, "") else 8)
+                    close_h = int(data.get("close_hour") if data.get("close_hour") not in (None, "") else 17)
+                    cap = float(data.get("daily_capacity_kg") if data.get("daily_capacity_kg") not in (None, "") else 250)
+                except (TypeError, ValueError):
+                    return self.send_json(400, {"error": "Koordinat, jam operasional, dan kapasitas mitra harus berupa angka."})
                 phone = str(data.get("phone", "0812-0000-0000")).strip()
-                accepted = data.get("accepted_types") or ["Plastik", "Kardus", "Kaca", "Logam"]
+                accepted = data.get("accepted_types") if isinstance(data.get("accepted_types"), list) and data.get("accepted_types") else ["Plastik", "Kardus", "Kaca", "Logam"]
                 if not name or not address:
                     return self.send_json(400, {"error": "Nama dan alamat mitra wajib diisi."})
+                if not (0 <= open_h < close_h <= 24):
+                    return self.send_json(400, {"error": "Jam operasional harus valid (0 <= jam buka < jam tutup <= 24)."})
+                if cap <= 0:
+                    return self.send_json(400, {"error": "Kapasitas harian mitra harus lebih dari 0 Kg."})
                 conn.execute(
                     """INSERT INTO partners (name,address,district,lat,lng,open_hour,close_hour,accepted_types_json,daily_capacity_kg,phone,is_active)
                        VALUES (?,?,?,?,?,?,?,?,?,?,1)""",
@@ -1655,13 +1723,33 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                 if u["role"] != "admin":
                     return self.send_json(403, {"error": "Akses khusus admin."})
                 pt_id = int(m_adm_pt.group(1))
-                open_h = int(data.get("open_hour") or 8)
-                close_h = int(data.get("close_hour") or 17)
-                cap = float(data.get("daily_capacity_kg") or 250)
-                is_active = 1 if data.get("is_active", True) else 0
+                existing = conn.execute("SELECT * FROM partners WHERE id=?", (pt_id,)).fetchone()
+                if not existing:
+                    return self.send_json(404, {"error": "Mitra tidak ditemukan."})
+                name = str(data.get("name", existing["name"])).strip() or existing["name"]
+                address = str(data.get("address", existing["address"])).strip() or existing["address"]
+                district = str(data.get("district", existing["district"])).strip() or existing["district"]
+                phone = str(data.get("phone", existing["phone"])).strip() or existing["phone"]
+                accepted_json = (
+                    json.dumps(data["accepted_types"])
+                    if isinstance(data.get("accepted_types"), list) and data["accepted_types"]
+                    else existing["accepted_types_json"]
+                )
+                try:
+                    open_h = int(data.get("open_hour") if data.get("open_hour") not in (None, "") else existing["open_hour"])
+                    close_h = int(data.get("close_hour") if data.get("close_hour") not in (None, "") else existing["close_hour"])
+                    cap = float(data.get("daily_capacity_kg") if data.get("daily_capacity_kg") not in (None, "") else existing["daily_capacity_kg"])
+                except (TypeError, ValueError):
+                    return self.send_json(400, {"error": "Jam operasional dan kapasitas harus berupa angka."})
+                if not (0 <= open_h < close_h <= 24):
+                    return self.send_json(400, {"error": "Jam operasional harus valid (0 <= jam buka < jam tutup <= 24)."})
+                if cap <= 0:
+                    return self.send_json(400, {"error": "Kapasitas harian mitra harus lebih dari 0 Kg."})
+                is_active = 1 if data.get("is_active", bool(existing["is_active"])) else 0
                 conn.execute(
-                    "UPDATE partners SET open_hour=?, close_hour=?, daily_capacity_kg=?, is_active=? WHERE id=?",
-                    (open_h, close_h, cap, is_active, pt_id),
+                    """UPDATE partners SET name=?, address=?, district=?, phone=?, accepted_types_json=?,
+                       open_hour=?, close_hour=?, daily_capacity_kg=?, is_active=? WHERE id=?""",
+                    (name, address, district, phone, accepted_json, open_h, close_h, cap, is_active, pt_id),
                 )
                 conn.commit()
                 return self.send_json(200, {"message": "Data mitra berhasil diperbarui."})
@@ -1675,6 +1763,8 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                 excerpt = str(data.get("excerpt", "")).strip()
                 body_text = str(data.get("content", "")).strip()
                 image_url = str(data.get("image_url", "")).strip() or "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80"
+                if not (image_url.startswith("http://") or image_url.startswith("https://") or image_url.startswith("/uploads/")):
+                    return self.send_json(400, {"error": "URL gambar harus diawali http://, https://, atau /uploads/."})
                 if len(title) < 5 or len(body_text) < 20:
                     return self.send_json(400, {"error": "Judul dan isi artikel wajib diisi lengkap."})
                 slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") + "-" + secrets.token_hex(2)
@@ -1686,8 +1776,12 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                     "Wawasan": "badge-wawasan",
                     "Berita": "badge-berita",
                 }
-                # Convert paragraphs safely
-                paragraphs = [f"<p>{p.strip().replace('<', '&lt;').replace('>', '&gt;')}</p>" for p in body_text.split("\n") if p.strip()]
+                # Convert paragraphs safely (escape &, <, >)
+                paragraphs = [
+                    f"<p>{p.strip().replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')}</p>"
+                    for p in body_text.split("\n")
+                    if p.strip()
+                ]
                 content_html = "\n".join(paragraphs)
                 conn.execute(
                     """INSERT INTO articles (slug,title,category,badge_class,read_time,image_url,excerpt,content_html,quiz_json,quiz_points,created_at)
@@ -1701,7 +1795,9 @@ class JemputinHandler(SimpleHTTPRequestHandler):
             if method == "DELETE" and m_adm_art:
                 if u["role"] != "admin":
                     return self.send_json(403, {"error": "Akses khusus admin."})
-                conn.execute("DELETE FROM articles WHERE id=?", (int(m_adm_art.group(1)),))
+                cur = conn.execute("DELETE FROM articles WHERE id=?", (int(m_adm_art.group(1)),))
+                if cur.rowcount == 0:
+                    return self.send_json(404, {"error": "Artikel tidak ditemukan."})
                 conn.commit()
                 return self.send_json(200, {"message": "Artikel dihapus."})
 
@@ -1715,11 +1811,14 @@ class JemputinHandler(SimpleHTTPRequestHandler):
                 quiz = json.loads(art["quiz_json"] or "[]")
                 if not quiz:
                     return self.send_json(400, {"error": "Artikel ini tidak memiliki kuis."})
-                answers = data.get("answers") or []
-                if len(answers) != len(quiz):
+                answers = data.get("answers")
+                if not isinstance(answers, list) or len(answers) != len(quiz):
                     return self.send_json(400, {"error": "Jawab seluruh pertanyaan kuis terlebih dahulu."})
 
-                score = sum(1 for idx, q in enumerate(quiz) if int(answers[idx]) == int(q["answer"]))
+                try:
+                    score = sum(1 for idx, q in enumerate(quiz) if int(answers[idx]) == int(q["answer"]))
+                except (TypeError, ValueError):
+                    return self.send_json(400, {"error": "Format jawaban kuis tidak valid."})
                 passed = 1 if score >= max(1, len(quiz) - 1) else 0
                 already = conn.execute("SELECT id, passed FROM quiz_attempts WHERE user_id=? AND article_id=?", (u["id"], aid)).fetchone()
                 points_awarded = 0
@@ -1749,8 +1848,12 @@ class JemputinHandler(SimpleHTTPRequestHandler):
 
             return self.send_json(404, {"error": "Endpoint tidak ditemukan."})
         except ValueError as ve:
+            if conn.in_transaction:
+                conn.rollback()
             self.send_json(400, {"error": str(ve)})
         except Exception as e:
+            if conn.in_transaction:
+                conn.rollback()
             self.send_json(500, {"error": f"Kesalahan server: {str(e)}"})
         finally:
             conn.close()
