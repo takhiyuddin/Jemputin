@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jemputin | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" /> 
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      :root {
+        --bg-main: #fcfcfc;
+        --text-primary: #1a1a1c;
+        --text-secondary: #6e6e73;
+        --card-bg: #ffffff;
+        --border-light: rgba(0, 0, 0, 0.04);
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        letter-spacing: -0.01em;
+      }
+
+      .navbar-custom {
+        background-color: rgba(252, 252, 252, 0.85);
+        backdrop-filter: blur(12px);
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-primary);
+        letter-spacing: -0.03em;
+      }
+      .nav-links-center {
+        display: flex;
+        gap: 12px;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .nav-link-custom {
+        color: var(--text-secondary);
+        font-weight: 500;
+        font-size: 0.9rem;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 99px;
+        transition: all 0.2s;
+      }
+      .nav-link-custom:hover,
+      .nav-link-custom.active {
+        color: var(--text-primary);
+        background-color: rgba(0, 0, 0, 0.04);
+        font-weight: 600;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .icon-btn {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        transition: 0.2s;
+      }
+      .icon-btn:hover {
+        color: var(--text-primary);
+      }
+      .menu-toggle-btn {
+        display: none;
+      }
+      .avatar-sm {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: var(--text-primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .main-container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .mesh-hero {
+        background:
+          radial-gradient(circle at 0% 0%, #fff0f5 0%, transparent 40%),
+          radial-gradient(circle at 100% 0%, #e6e6fa 0%, transparent 40%),
+          radial-gradient(circle at 100% 100%, #fff4e6 0%, transparent 40%),
+          radial-gradient(circle at 0% 100%, #f0f8ff 0%, transparent 40%);
+        background-color: #fdfdfd;
+        border-radius: 28px;
+        padding: 5rem 4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+      }
+      .mesh-hero h1 {
+        font-weight: 800;
+        font-size: 2.75rem;
+        letter-spacing: -0.04em;
+        margin-bottom: 8px;
+        color: var(--text-primary);
+      }
+      .mesh-hero p {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        margin: 0;
+      }
+      .floating-pill {
+        position: absolute;
+        right: 4rem;
+        background: var(--text-primary);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 99px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: transform 0.2s;
+        border: none;
+      }
+      .floating-pill:hover {
+        transform: scale(1.02);
+      }
+
+      .card-modern {
+        background: var(--card-bg);
+        border-radius: 24px;
+        border: 1px solid var(--border-light);
+        padding: 32px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      }
+      .card-header-modern {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+      }
+      .card-header-modern h5 {
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      .header-tools {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+      .tool-badge {
+        background: rgba(0, 0, 0, 0.03);
+        padding: 6px 14px;
+        border-radius: 99px;
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .stats-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .stat-item {
+        background: #fdfdfd;
+        border: 1px solid var(--border-light);
+        border-radius: 20px;
+        padding: 24px;
+        transition: transform 0.2s;
+      }
+      .stat-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+      }
+      .stat-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .stat-value {
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .trend-pill {
+        font-size: 0.75rem;
+        background: #dcfce7;
+        color: #166534;
+        padding: 4px 10px;
+        border-radius: 99px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .chart-box {
+        position: relative;
+        height: 280px;
+        width: 100%;
+      }
+
+      .list-header {
+        display: flex;
+        padding-bottom: 16px;
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .list-row {
+        display: flex;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border-light);
+        transition: 0.2s;
+      }
+      .list-row:last-child {
+        border-bottom: none;
+      }
+
+      .col-lokasi {
+        flex: 2;
+        display: flex;
+        flex-direction: column;
+      }
+      .col-lokasi strong {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--text-primary);
+      }
+      .col-lokasi small {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-top: 4px;
+      }
+
+      .col-jenis {
+        flex: 1.5;
+      }
+      .modern-status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 99px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .col-berat {
+        flex: 1;
+      }
+      .col-aksi {
+        flex: 1;
+        text-align: right;
+      }
+
+      .btn-outline-modern {
+        background: transparent;
+        color: var(--text-primary);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 99px;
+        padding: 6px 16px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.2s;
+      }
+      .btn-outline-modern:hover {
+        background: #f4f4f5;
+      }
+
+      .custom-modal-content {
+        border-radius: 24px;
+        border: none;
+      }
+
+      .bento-payment-grid,
+      .bento-bank-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .bento-tile,
+      .bento-bank-tile {
+        background: #fafafa;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-radius: 16px;
+        padding: 16px 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        user-select: none;
+        min-height: 90px;
+      }
+      .bento-tile:hover,
+      .bento-bank-tile:hover {
+        background: #f4f4f5;
+        transform: translateY(-2px);
+        border-color: rgba(0, 0, 0, 0.1);
+      }
+      .bento-tile.active,
+      .bento-bank-tile.active {
+        background: var(--text-primary);
+        color: white;
+        border-color: var(--text-primary);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      }
+      .bento-tile.active i,
+      .bento-bank-tile.active i {
+        color: white !important;
+      }
+
+      .payment-img-icon,
+      .bank-img-icon {
+        width: 44px;
+        height: 26px;
+        object-fit: contain;
+      }
+
+      .bento-tile.active .payment-img-icon,
+      .bento-bank-tile.active .bank-img-icon {
+        filter: brightness(0) invert(1);
+      }
+
+      .tile-title {
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: -0.01em;
+        margin-top: 6px;
+      }
+
+      .qris-modal-content {
+        background: transparent !important;
+        border: none !important;
+        width: 100%;
+        max-width: 380px;
+        margin: 0 auto;
+      }
+
+      .qris-official-card {
+        background-color: #ffffff;
+        border-radius: 12px;
+        padding: 0;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .qris-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px 20px 10px 20px;
+      }
+
+      .qris-logo-block {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .qris-logo-img {
+        height: 24px;
+        object-fit: contain;
+      }
+
+      .qris-logo-text-official {
+        font-size: 0.55rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #000;
+      }
+
+      .gpn-logo-img {
+        height: 28px;
+        object-fit: contain;
+      }
+
+      .qris-merchant-details {
+        text-align: center;
+        padding: 10px 20px 15px 20px;
+      }
+
+      .qris-merchant-details h4 {
+        font-weight: 800;
+        font-size: 1.2rem;
+        margin-top: 8px;
+        margin-bottom: 2px;
+        color: #000;
+        letter-spacing: -0.02em;
+      }
+
+      .qris-merchant-details p {
+        font-size: 0.75rem;
+        margin: 0;
+        color: #000;
+        font-weight: 500;
+      }
+
+      .qris-qr-container {
+        position: relative;
+        text-align: center;
+        padding: 30px 0;
+        background-color: #ffffff;
+        background-image:
+          linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+
+      .qris-decor-left {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-top: 55px solid transparent;
+        border-bottom: 55px solid transparent;
+        border-left: 65px solid #ed1c24;
+        z-index: 1;
+      }
+
+      .qris-qr-box {
+        background: #fff;
+        padding: 10px;
+        display: inline-block;
+        position: relative;
+        z-index: 2;
+        width: 230px;
+        height: 230px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+      }
+
+      .qris-qr-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .qris-footer-satu {
+        text-align: center;
+        padding: 15px 20px 5px 20px;
+      }
+
+      .qris-footer-satu h5 {
+        font-size: 0.95rem;
+        font-weight: 800;
+        margin-bottom: 2px;
+        color: #000;
+      }
+
+      .qris-footer-satu p {
+        font-size: 0.7rem;
+        color: #000;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      .qris-bottom-banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: stretch;
+        margin-top: 10px;
+      }
+
+      .qris-print-info {
+        padding: 15px 10px 15px 20px;
+        font-size: 0.55rem;
+        color: #666;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        line-height: 1.4;
+      }
+
+      .qris-decor-right {
+        background: #ed1c24;
+        padding: 15px 10px 15px 25px;
+        color: #fff;
+        clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+        width: 65%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .qris-decor-right p {
+        font-size: 0.6rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+
+      .qris-icons-row {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .qris-icon-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        flex: 1;
+        max-width: 55px;
+      }
+
+      .qris-icon-step i {
+        font-size: 13px;
+        background: #fff;
+        color: #ed1c24;
+        width: 26px;
+        height: 26px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        margin-bottom: 6px;
+      }
+
+      .qris-icon-step span {
+        font-size: 0.5rem;
+        font-weight: 600;
+        line-height: 1.2;
+        display: block;
+      }
+
+      .qris-action-box {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .btn-qris-action-new {
+        background-color: #ed1c24;
+        color: #ffffff;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        width: 100%;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+      }
+
+      .btn-qris-action-new:hover {
+        background-color: #c9161d;
+      }
+
+      @media (max-width: 991px) {
+        .container-nav-wrapper {
+          flex-wrap: wrap !important;
+        }
+        .nav-links-center {
+          position: static !important;
+          transform: none !important;
+          display: none !important;
+          width: 100%;
+          flex-direction: column;
+          gap: 6px;
+          padding: 16px 0 4px 0;
+          text-align: center;
+          order: 3;
+          border-top: 1px solid var(--border-light);
+          margin-top: 12px;
+        }
+        .nav-links-center.show-mobile {
+          display: flex !important;
+        }
+        .nav-link-custom {
+          display: block;
+          width: 100%;
+          border-radius: 12px;
+        }
+        .menu-toggle-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .floating-pill {
+          position: relative;
+          right: auto;
+          margin-top: 24px;
+        }
+        .mesh-hero {
+          padding: 3rem 2rem;
+          flex-direction: column;
+          align-items: flex-start;
+          text-align: left;
+        }
+        .stats-container {
+          grid-template-columns: 1fr;
+        }
+        .list-header {
+          display: none;
+        }
+        .list-row {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .col-aksi {
+          text-align: left;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .bento-payment-grid,
+        .bento-bank-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-custom sticky-top">
+      <div
+        class="container position-relative d-flex justify-content-between align-items-center container-nav-wrapper"
+        style="max-width: 1140px; padding: 0 20px"
+      >
+        <a class="navbar-brand" href="index.html">
+          <i class=" "></i> Jemputin
+        </a>
+
+        <div class="nav-links-center" id="mobileMenu">
+          <a href="index.html" class="nav-link-custom">Beranda</a>
+          <a href="pickup.html" class="nav-link-custom">Jemput</a>
+          <a href="locations.html" class="nav-link-custom">Lokasi</a>
+          <a href="dashboard.html" class="nav-link-custom active">Dashboard</a>
+          <a href="edukasi.html" class="nav-link-custom">Edukasi</a>
+        </div>
+
+        <div class="nav-right">
+          <button class="icon-btn"><i class="bi bi-search"></i></button>
+          <button class="icon-btn"><i class="bi bi-bell"></i></button>
+          <div class="dropdown">
+            <div
+              class="avatar-sm"
+              id="avatarInisial"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              US
+            </div>
+            <ul
+              class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-4 p-2"
+            >
+              <li>
+                <h6 class="dropdown-header fw-bold" id="namaUserUI">
+                  Pengguna
+                </h6>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a
+                  class="dropdown-item text-danger fw-medium rounded-3"
+                  href="#"
+                  onclick="logout()"
+                  ><i class="bi bi-box-arrow-right me-2"></i>Keluar</a
+                >
+              </li>
+            </ul>
+          </div>
+          <button class="icon-btn menu-toggle-btn" onclick="toggleMenu()">
+            <i class="bi bi-list fs-3"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-container">
+      <div class="mesh-hero">
+        <div>
+          <h1 id="greetingName">Mornin' Pengguna! ✨</h1>
+          <p>Take a look into your environmental impact</p>
+        </div>
+        <button class="floating-pill" onclick="bukaModalTarik()">
+          <i class="bi bi-wallet2"></i> Tarik Saldo Poin
+        </button>
+      </div>
+
+      <div class="card-modern">
+        <div class="card-header-modern">
+          <h5>Ringkasan Akun</h5>
+          <div class="header-tools">
+            Connected Tools: <span class="tool-badge">Dompet Poin</span>
+          </div>
+        </div>
+        <div class="stats-container">
+          <div class="stat-item">
+            <div class="stat-header">
+              <span>Total Saldo Poin</span>
+              <i class="bi bi-coin text-warning fs-5"></i>
+            </div>
+            <div class="stat-value">
+              <span id="totalPoinUI">0</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-header">
+              <span>Total Sampah</span>
+              <i class="bi bi-box-seam text-primary fs-5"></i>
+            </div>
+            <div class="stat-value">
+              <span id="totalBeratUI">0</span>
+              <span class="fs-6 text-muted fw-medium">Kg</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-header">
+              <span>Emisi CO₂ Dicegah</span>
+              <i class="bi bi-cloud-check text-success fs-5"></i>
+            </div>
+            <div class="stat-value">
+              <span id="co2Result">0</span>
+              <span class="fs-6 text-muted fw-medium">Kg</span>
+              <span class="trend-pill ms-auto"
+                ><i class="bi bi-arrow-up-right me-1"></i>Aman</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-modern">
+        <div class="card-header-modern">
+          <h5>Performa Setoran</h5>
+          <div class="header-tools">
+            Filter: <span class="tool-badge">7 Hari Terakhir</span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="performanceChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card-modern">
+        <div class="card-header-modern">
+          <h5>Riwayat Penjemputan</h5>
+          <button
+            class="btn-outline-modern text-danger border-danger-subtle"
+            onclick="resetData()"
+          >
+            Bersihkan Riwayat
+          </button>
+        </div>
+
+        <div class="list-header">
+          <div class="col-lokasi">Lokasi & Tanggal</div>
+          <div class="col-jenis">Status / Jenis</div>
+          <div class="col-berat">Progress (Kg)</div>
+          <div class="col-aksi">Detail</div>
+        </div>
+
+        <div id="historyList"></div>
+
+        <div
+          id="pesanKosong"
+          class="text-center text-muted py-5"
+          style="display: none"
+        >
+          <i class="bi bi-inbox fs-1 mb-3 d-block text-black-50"></i>
+          Belum ada riwayat penjemputan.<br />Yuk jadwalkan jemput sampah
+          pertamamu!
+        </div>
+      </div>
+
+      <div class="card-modern">
+        <div class="card-header-modern">
+          <h5>Riwayat Pencairan</h5>
+          <button
+            class="btn-outline-modern text-danger border-danger-subtle"
+            onclick="resetDataPencairan()"
+          >
+            Bersihkan Riwayat
+          </button>
+        </div>
+
+        <div class="list-header">
+          <div class="col-lokasi">Tanggal & Waktu</div>
+          <div class="col-jenis">Metode</div>
+          <div class="col-berat">Nominal (Rp)</div>
+          <div class="col-aksi">Status</div>
+        </div>
+
+        <div id="historyPencairanList"></div>
+
+        <div
+          id="pesanKosongPencairan"
+          class="text-center text-muted py-5"
+          style="display: none"
+        >
+          <i class="bi bi-wallet2 fs-1 mb-3 d-block text-black-50"></i>
+          Belum ada riwayat pencairan saldo.
+        </div>
+      </div>
+    </main>
+
+    <div class="modal fade" id="modalBukti" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal-content p-2">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold">Bukti Timbangan</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <img
+              id="imgBukti"
+              src=""
+              class="img-fluid rounded-4 shadow-sm"
+              alt="Bukti Berat"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalTarik" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal-content p-4">
+          <div class="modal-header border-0 px-0 pt-0">
+            <h5 class="modal-title fw-bold">Pencairan Saldo</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body px-0 pb-0 text-start">
+            <div
+              class="alert alert-secondary py-3 mb-4 text-center rounded-4 border-0"
+            >
+              Saldo Aktif:
+              <strong id="infoSaldoTarik" class="text-dark fs-4 ms-2">0</strong>
+              Poin
+            </div>
+            <form id="formTarik">
+              <div class="mb-4">
+                <label class="form-label text-muted small fw-bold mb-2"
+                  >Metode Pencairan</label
+                >
+
+                <input type="hidden" id="tarikMetode" required value="" />
+
+                <div class="bento-payment-grid">
+                  <div class="bento-tile" data-value="QRIS">
+                    <img
+                      src="assets/qris.png"
+                      alt="QRIS"
+                      class="payment-img-icon"
+                    />
+                    <div class="tile-title">QRIS</div>
+                  </div>
+                  <div class="bento-tile" data-value="GoPay">
+                    <img
+                      src="assets/gopay.png"
+                      alt="GoPay"
+                      class="payment-img-icon"
+                    />
+                    <div class="tile-title">GoPay</div>
+                  </div>
+                  <div class="bento-tile" data-value="OVO">
+                    <img
+                      src="assets/ovo.png"
+                      alt="OVO"
+                      class="payment-img-icon"
+                    />
+                    <div class="tile-title">OVO</div>
+                  </div>
+                  <div class="bento-tile" data-value="DANA">
+                    <img
+                      src="assets/dana.png"
+                      alt="DANA"
+                      class="payment-img-icon"
+                    />
+                    <div class="tile-title">DANA</div>
+                  </div>
+                  <div class="bento-tile" data-value="ShopeePay">
+                    <img
+                      src="assets/shopeepay.png"
+                      alt="ShopeePay"
+                      class="payment-img-icon"
+                    />
+                    <div class="tile-title">ShopeePay</div>
+                  </div>
+                  <div class="bento-tile" data-value="Transfer Bank">
+                    <i class="bi bi-bank fs-4 text-secondary"></i>
+                    <div class="tile-title">Bank</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3" id="grupPilihBank" style="display: none">
+                <label class="form-label text-muted small fw-bold mb-2"
+                  >Pilih Bank</label
+                >
+                <input type="hidden" id="tarikBank" value="" />
+
+                <div class="bento-bank-grid">
+                  <div class="bento-bank-tile" data-value="BCA">
+                    <img src="assets/bca.png" alt="BCA" class="bank-img-icon" />
+                    <div class="tile-title">BCA</div>
+                  </div>
+                  <div class="bento-bank-tile" data-value="BNI">
+                    <img src="assets/bni.png" alt="BNI" class="bank-img-icon" />
+                    <div class="tile-title">BNI</div>
+                  </div>
+                  <div class="bento-bank-tile" data-value="BRI">
+                    <img src="assets/bri.png" alt="BRI" class="bank-img-icon" />
+                    <div class="tile-title">BRI</div>
+                  </div>
+                  <div class="bento-bank-tile" data-value="Mandiri">
+                    <img
+                      src="assets/mandiri.png"
+                      alt="Mandiri"
+                      class="bank-img-icon"
+                    />
+                    <div class="tile-title">Mandiri</div>
+                  </div>
+                  <div class="bento-bank-tile" data-value="BSI">
+                    <img src="assets/bsi.png" alt="BSI" class="bank-img-icon" />
+                    <div class="tile-title">BSI</div>
+                  </div>
+                  <div class="bento-bank-tile" data-value="CIMB">
+                    <img
+                      src="assets/cimb.png"
+                      alt="CIMB"
+                      class="bank-img-icon"
+                    />
+                    <div class="tile-title">CIMB</div>
+                  </div>
+                  <div class="bento-bank-tile" data-value="Danamon">
+                    <img
+                      src="assets/danamon.png"
+                      alt="Danamon"
+                      class="bank-img-icon"
+                    />
+                    <div class="tile-title">Danamon</div>
+                  </div>
+                  <div class="bento-bank-tile" data-value="Permata">
+                    <img
+                      src="assets/permata.png"
+                      alt="Permata"
+                      class="bank-img-icon"
+                    />
+                    <div class="tile-title">Permata</div>
+                  </div>
+                  <div class="bento-bank-tile" data-value="Jago">
+                    <img
+                      src="assets/jago.png"
+                      alt="Jago"
+                      class="bank-img-icon"
+                    />
+                    <div class="tile-title">Jago</div>
+                  </div>
+                  <div class="bento-bank-tile" data-value="SeaBank">
+                    <img
+                      src="assets/seabank.png"
+                      alt="SeaBank"
+                      class="bank-img-icon"
+                    />
+                    <div class="tile-title">SeaBank</div>
+                  </div>
+                  <div class="bento-bank-tile" data-value="BCA Digital">
+                    <img
+                      src="assets/bcadigital.png"
+                      alt="BCA Digital"
+                      class="bank-img-icon"
+                    />
+                    <div class="tile-title">BCA Digital</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3 mt-4">
+                <label
+                  class="form-label text-muted small fw-bold"
+                  id="labelRekening"
+                  >Nomor Tujuan</label
+                >
+                <input
+                  type="text"
+                  class="form-control rounded-4 px-3 py-2"
+                  id="tarikRekening"
+                  required
+                  placeholder="Pilih metode pencairan dahulu"
+                  disabled
+                />
+              </div>
+
+              <div class="mb-3" id="opsiNominalGrup">
+                <label class="form-label text-muted small fw-bold"
+                  >Opsi Penarikan</label
+                >
+                <div class="d-flex gap-3">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="opsiTarik"
+                      id="tarikKustom"
+                      value="kustom"
+                      checked
+                    />
+                    <label class="form-check-label" for="tarikKustom"
+                      >Tentukan Nominal</label
+                    >
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="opsiTarik"
+                      id="tarikSemua"
+                      value="semua"
+                    />
+                    <label class="form-check-label" for="tarikSemua"
+                      >Tarik Semua Saldo</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label text-muted small fw-bold"
+                  >Jumlah Poin (Min. 50.000)</label
+                >
+                <input
+                  type="number"
+                  class="form-control rounded-4 px-3 py-2"
+                  id="tarikJumlah"
+                  min="50000"
+                  required
+                  placeholder="50000"
+                />
+              </div>
+
+              <button
+                type="submit"
+                id="btnSubmitTarik"
+                class="btn btn-dark rounded-pill w-100 py-2 fw-semibold"
+              >
+                Kirim Permintaan
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalQRIS" tabindex="-1">
+      <div
+        class="modal-dialog modal-dialog-centered d-flex justify-content-center"
+      >
+        <div class="modal-content qris-modal-content">
+          <div class="qris-official-card">
+            <div class="qris-top-row">
+              <div class="qris-logo-block">
+                <img src="assets/qris.png" alt="QRIS" class="qris-logo-img" />
+                <span class="qris-logo-text-official"
+                  >QR Code Standar<br />Pembayaran Nasional</span
+                >
+              </div>
+              <img src="assets/gpn.png" alt="GPN" class="gpn-logo-img" />
+            </div>
+
+            <div class="qris-merchant-details">
+              <h4>PT Kreasi Anak Baik</h4>
+              <p>NMID: ID1021093287626A01</p>
+              <p>TID: 08123456</p>
+            </div>
+
+            <div class="qris-qr-container">
+              <div class="qris-decor-left"></div>
+
+              <div class="qris-qr-box">
+                <img id="qrisImage" src="" alt="QR Code" />
+              </div>
+            </div>
+
+            <div class="qris-footer-satu">
+              <h5>SATU QRIS UNTUK SEMUA</h5>
+              <p>Cek aplikasi penyelenggara<br />di: www.aspi-qris.id</p>
+            </div>
+
+            <div class="qris-bottom-banner">
+              <div class="qris-print-info">
+                Dicetak oleh: Jemputin<br />
+                Versi cetak: 1.0.0
+              </div>
+              <div class="qris-decor-right">
+                <p>Cara bayar dengan QRIS:</p>
+                <div class="qris-icons-row">
+                  <div class="qris-icon-step">
+                    <i class="bi bi-phone"></i>
+                    <span>Buka Aplikasi</span>
+                  </div>
+                  <div class="qris-icon-step">
+                    <i class="bi bi-qr-code-scan"></i>
+                    <span>Scan dan Cek</span>
+                  </div>
+                  <div class="qris-icon-step">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Bayar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qris-action-box">
+            <p class="text-muted small fw-medium mb-1">Total Pencairan</p>
+            <h3 class="fw-bold text-dark mb-3" id="qrisNominalShow">Rp0</h3>
+            <button
+              class="btn-qris-action-new"
+              onclick="konfirmasiSelesaiQRIS()"
+            >
+              <i class="bi bi-check-circle me-2"></i>Selesai Scan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      let saldoAktifGlobal = 0;
+      let performanceChartInstance = null;
+
+      function toggleMenu() {
+        document.getElementById("mobileMenu").classList.toggle("show-mobile");
+      }
+
+      function initChart(riwayatData) {
+        const ctx = document
+          .getElementById("performanceChart")
+          .getContext("2d");
+
+        let gradientFill = ctx.createLinearGradient(0, 0, 0, 280);
+        gradientFill.addColorStop(0, "rgba(168, 85, 247, 0.15)");
+        gradientFill.addColorStop(1, "rgba(168, 85, 247, 0)");
+
+        if (performanceChartInstance) performanceChartInstance.destroy();
+
+        let labels = [];
+        let dataBerat = [];
+
+        if (!riwayatData || riwayatData.length === 0) {
+          for (let i = 6; i >= 0; i--) {
+            let d = new Date();
+            d.setDate(d.getDate() - i);
+            labels.push(
+              d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }),
+            );
+            dataBerat.push(0);
+          }
+        } else {
+          let dataPerTanggal = {};
+          riwayatData.forEach((item) => {
+            if (dataPerTanggal[item.tanggal]) {
+              dataPerTanggal[item.tanggal] += parseFloat(item.berat);
+            } else {
+              dataPerTanggal[item.tanggal] = parseFloat(item.berat);
+            }
+          });
+
+          let sortedDates = Object.keys(dataPerTanggal).sort(
+            (a, b) => new Date(a) - new Date(b),
+          );
+          let recentDates = sortedDates.slice(-7);
+
+          recentDates.forEach((tgl) => {
+            let d = new Date(tgl);
+            labels.push(
+              d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }),
+            );
+            dataBerat.push(dataPerTanggal[tgl]);
+          });
+        }
+
+        performanceChartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                type: "line",
+                label: "Tren Setoran (Line)",
+                data: dataBerat,
+                borderColor: "#a855f7",
+                backgroundColor: gradientFill,
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: "#fff",
+                pointBorderColor: "#a855f7",
+                pointBorderWidth: 2,
+                pointRadius: 4,
+                order: 1,
+              },
+              {
+                type: "bar",
+                label: "Volume Setoran (Bar)",
+                data: dataBerat,
+                backgroundColor: "rgba(168, 85, 247, 0.2)",
+                hoverBackgroundColor: "rgba(168, 85, 247, 0.4)",
+                borderRadius: 8,
+                barPercentage: 0.5,
+                order: 2,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                position: "top",
+                labels: {
+                  usePointStyle: true,
+                  boxWidth: 8,
+                  font: { family: "Inter", size: 12 },
+                },
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                border: { display: false },
+                grid: { color: "rgba(0,0,0,0.03)", drawBorder: false },
+                ticks: { color: "#9ca3af", font: { family: "Inter" } },
+              },
+              x: {
+                border: { display: false },
+                grid: { display: false },
+                ticks: { color: "#9ca3af", font: { family: "Inter" } },
+              },
+            },
+          },
+        });
+      }
+
+      function getStyleJenis(jenis) {
+        if (jenis === "Plastik") return { color: "#0284c7", bg: "#e0f2fe" };
+        if (jenis === "Kardus") return { color: "#b45309", bg: "#fef3c7" };
+        if (jenis === "Elektronik") return { color: "#e11d48", bg: "#ffe4e6" };
+        return { color: "#475569", bg: "#f1f5f9" };
+      }
+
+      function muatDataDashboard() {
+        let activeUser = JSON.parse(localStorage.getItem("currentUser"));
+        if (!activeUser) {
+          alert("Silakan login terlebih dahulu.");
+          window.location.href = "login.html";
+          return;
+        }
+
+        let namaLengkap = activeUser.nama || "Pengguna";
+        let firstName = namaLengkap.split(" ")[0];
+
+        const jam = new Date().getHours();
+        let sapaan = "Halo";
+
+        if (jam >= 4 && jam < 11) {
+          sapaan = "Selamat Pagi,";
+        } else if (jam >= 11 && jam < 15) {
+          sapaan = "Selamat Siang,";
+        } else if (jam >= 15 && jam < 18) {
+          sapaan = "Selamat Sore,";
+        } else {
+          sapaan = "Selamat Malam,";
+        }
+
+        document.getElementById("greetingName").innerText =
+          sapaan + " " + firstName + "! ✨";
+
+        document.getElementById("namaUserUI").innerText = namaLengkap;
+        document.getElementById("avatarInisial").innerText = namaLengkap
+          .trim()
+          .substring(0, 2)
+          .toUpperCase();
+
+        let riwayat = JSON.parse(localStorage.getItem("riwayatSampah")) || [];
+        initChart(riwayat);
+
+        let totalPlastik = 0,
+          totalKardus = 0,
+          totalElektronik = 0,
+          totalBeratSiswa = 0;
+        const listBody = document.getElementById("historyList");
+        listBody.innerHTML = "";
+
+        if (riwayat.length === 0) {
+          document.getElementById("pesanKosong").style.display = "block";
+        } else {
+          document.getElementById("pesanKosong").style.display = "none";
+          riwayat
+            .slice()
+            .reverse()
+            .forEach((item) => {
+              if (item.jenis === "Plastik") totalPlastik += item.berat;
+              else if (item.jenis === "Kardus") totalKardus += item.berat;
+              else if (item.jenis === "Elektronik")
+                totalElektronik += item.berat;
+
+              totalBeratSiswa += item.berat;
+              let style = getStyleJenis(item.jenis);
+              let tglObj = new Date(item.tanggal);
+              let tglRapi = tglObj.toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              });
+
+              let row = document.createElement("div");
+              row.className = "list-row";
+              row.innerHTML = `
+              <div class="col-lokasi">
+                <strong>${item.lokasi}</strong>
+                <small>${tglRapi}</small>
+              </div>
+              <div class="col-jenis">
+                <span class="modern-status-badge" style="color: ${style.color}; background-color: ${style.bg};">
+                  <i class="bi bi-circle-fill" style="font-size: 6px;"></i> ${item.jenis}
+                </span>
+              </div>
+              <div class="col-berat">${item.berat} Kg</div>
+              <div class="col-aksi">
+                <button class="btn-outline-modern" onclick="lihatBukti('${item.bukti}')">
+                  See Details <i class="bi bi-chevron-right ms-1"></i>
+                </button>
+              </div>
+            `;
+              listBody.appendChild(row);
+            });
+        }
+
+        let totalPoinKotor =
+          totalPlastik * 500 + totalKardus * 200 + totalElektronik * 1000;
+        let totalCo2 =
+          totalPlastik * 1.5 + totalKardus * 0.8 + totalElektronik * 2.0;
+        let totalPenarikan =
+          parseFloat(localStorage.getItem("totalPenarikanPoin")) || 0;
+
+        saldoAktifGlobal = totalPoinKotor - totalPenarikan;
+        if (saldoAktifGlobal < 0) saldoAktifGlobal = 0;
+
+        document.getElementById("totalPoinUI").innerText =
+          saldoAktifGlobal.toLocaleString("id-ID");
+        document.getElementById("totalBeratUI").innerText =
+          totalBeratSiswa.toLocaleString("id-ID");
+        document.getElementById("co2Result").innerText = totalCo2.toFixed(1);
+
+        let riwayatTarik =
+          JSON.parse(localStorage.getItem("riwayatPencairan")) || [];
+        const listTarik = document.getElementById("historyPencairanList");
+        listTarik.innerHTML = "";
+
+        if (riwayatTarik.length === 0) {
+          document.getElementById("pesanKosongPencairan").style.display =
+            "block";
+        } else {
+          document.getElementById("pesanKosongPencairan").style.display =
+            "none";
+          riwayatTarik
+            .slice()
+            .reverse()
+            .forEach((item) => {
+              let tglObj = new Date(item.tanggal);
+              let tglRapi = tglObj.toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+              });
+
+              let row = document.createElement("div");
+              row.className = "list-row";
+              row.innerHTML = `
+              <div class="col-lokasi">
+                <strong>${tglRapi}</strong>
+              </div>
+              <div class="col-jenis">
+                <span class="modern-status-badge" style="color: #0f172a; background-color: #f1f5f9;">
+                  <i class="bi bi-wallet2" style="font-size: 10px; margin-right: 4px;"></i> ${item.metode}
+                </span>
+              </div>
+              <div class="col-berat text-danger fw-bold">- Rp ${item.nominal.toLocaleString("id-ID")}</div>
+              <div class="col-aksi">
+                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-semibold">Berhasil</span>
+              </div>
+            `;
+              listTarik.appendChild(row);
+            });
+        }
+      }
+
+      function resetData() {
+        if (confirm("Yakin ingin menghapus riwayat penjemputan?")) {
+          localStorage.removeItem("riwayatSampah");
+          localStorage.removeItem("totalPenarikanPoin");
+          muatDataDashboard();
+        }
+      }
+
+      function resetDataPencairan() {
+        if (confirm("Yakin ingin menghapus riwayat pencairan?")) {
+          localStorage.removeItem("riwayatPencairan");
+          muatDataDashboard();
+        }
+      }
+
+      function logout() {
+        if (confirm("Keluar dari akun?")) {
+          localStorage.removeItem("currentUser");
+          window.location.href = "login.html";
+        }
+      }
+
+      function lihatBukti(foto) {
+        if (!foto || foto === "undefined") {
+          alert("Tidak ada foto.");
+          return;
+        }
+        document.getElementById("imgBukti").src = foto;
+        new bootstrap.Modal(document.getElementById("modalBukti")).show();
+      }
+
+      function bukaModalTarik() {
+        document.getElementById("infoSaldoTarik").innerText =
+          saldoAktifGlobal.toLocaleString("id-ID");
+        document.getElementById("formTarik").reset();
+
+        document.getElementById("tarikKustom").checked = true;
+        document.getElementById("tarikJumlah").disabled = false;
+
+        document
+          .querySelectorAll(".bento-tile")
+          .forEach((tile) => tile.classList.remove("active"));
+        document.getElementById("tarikMetode").value = "";
+
+        document
+          .querySelectorAll(".bento-bank-tile")
+          .forEach((tile) => tile.classList.remove("active"));
+        document.getElementById("tarikBank").value = "";
+
+        aturFormPencairan();
+        new bootstrap.Modal(document.getElementById("modalTarik")).show();
+      }
+
+      function aturFormPencairan() {
+        let met = document.getElementById("tarikMetode").value;
+        let grp = document.getElementById("grupPilihBank");
+        let lbl = document.getElementById("labelRekening");
+        let rkn = document.getElementById("tarikRekening");
+
+        if (!met) {
+          grp.style.display = "none";
+          rkn.disabled = true;
+          rkn.placeholder = "Pilih metode pencairan dahulu";
+          return;
+        }
+
+        rkn.disabled = false;
+
+        if (met === "Transfer Bank") {
+          grp.style.display = "block";
+          lbl.innerText = "Nomor Rekening Tujuan";
+          rkn.placeholder = "Contoh: 1234567890";
+        } else if (met === "QRIS") {
+          grp.style.display = "none";
+          lbl.innerText = "ID Merchant QRIS / No. HP Terdaftar QRIS";
+          rkn.placeholder = "Contoh: ID10203040506 atau 08123456789";
+        } else {
+          grp.style.display = "none";
+          lbl.innerText = `Nomor HP / Akun ${met}`;
+          rkn.placeholder = "Contoh: 08123456789";
+        }
+      }
+
+      document.querySelectorAll(".bento-tile").forEach((tile) => {
+        tile.addEventListener("click", function () {
+          document
+            .querySelectorAll(".bento-tile")
+            .forEach((t) => t.classList.remove("active"));
+          this.classList.add("active");
+
+          let nilaiMetode = this.getAttribute("data-value");
+          document.getElementById("tarikMetode").value = nilaiMetode;
+          aturFormPencairan();
+        });
+      });
+
+      document.querySelectorAll(".bento-bank-tile").forEach((tile) => {
+        tile.addEventListener("click", function () {
+          document
+            .querySelectorAll(".bento-bank-tile")
+            .forEach((t) => t.classList.remove("active"));
+          this.classList.add("active");
+
+          let nilaiBank = this.getAttribute("data-value");
+          document.getElementById("tarikBank").value = nilaiBank;
+        });
+      });
+
+      document.querySelectorAll('input[name="opsiTarik"]').forEach((radio) => {
+        radio.addEventListener("change", function () {
+          let inputJumlah = document.getElementById("tarikJumlah");
+          if (this.value === "semua") {
+            inputJumlah.value = saldoAktifGlobal;
+            inputJumlah.disabled = true;
+          } else {
+            inputJumlah.value = "";
+            inputJumlah.disabled = false;
+          }
+        });
+      });
+
+      function prosesPotongSaldo(jml, metode) {
+        let sblm = parseFloat(localStorage.getItem("totalPenarikanPoin")) || 0;
+        localStorage.setItem("totalPenarikanPoin", sblm + jml);
+
+        let riwayatTarik =
+          JSON.parse(localStorage.getItem("riwayatPencairan")) || [];
+        riwayatTarik.push({
+          tanggal: new Date().toISOString(),
+          metode: metode,
+          nominal: jml,
+          status: "Berhasil",
+        });
+        localStorage.setItem("riwayatPencairan", JSON.stringify(riwayatTarik));
+
+        muatDataDashboard();
+      }
+
+      document
+        .getElementById("formTarik")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          let met = document.getElementById("tarikMetode").value;
+          if (!met)
+            return alert("Silakan pilih metode pencairan terlebih dahulu.");
+
+          if (met === "Transfer Bank") {
+            let bnk = document.getElementById("tarikBank").value;
+            if (!bnk) return alert("Silakan pilih bank terlebih dahulu.");
+          }
+
+          let rekening = document.getElementById("tarikRekening").value.trim();
+          if (!rekening) return alert("Nomor tujuan tidak boleh kosong.");
+
+          let isValidRekening = false;
+          let pesanError = "";
+
+          if (["GoPay", "OVO", "DANA", "ShopeePay"].includes(met)) {
+            const regexHP = /^(08|628)[0-9]{8,11}$/;
+            if (!regexHP.test(rekening)) {
+              pesanError = `Nomor ${met} tidak valid. Pastikan hanya angka, diawali 08/628, dan berisi 10-14 digit.`;
+            } else {
+              isValidRekening = true;
+            }
+          } else if (met === "Transfer Bank") {
+            const regexRekening = /^[0-9]{10,16}$/;
+            if (!regexRekening.test(rekening)) {
+              pesanError =
+                "Nomor Rekening tidak valid. Pastikan hanya berisi 10-16 digit angka.";
+            } else {
+              isValidRekening = true;
+            }
+          } else if (met === "QRIS") {
+            const regexQris = /^[a-zA-Z0-9]{10,19}$/;
+            if (!regexQris.test(rekening)) {
+              pesanError =
+                "ID/Nomor QRIS tidak valid. Pastikan berisi 10-19 karakter huruf atau angka (tanpa spasi/simbol).";
+            } else {
+              isValidRekening = true;
+            }
+          }
+
+          if (!isValidRekening) {
+            return alert(pesanError);
+          }
+
+          let inputJumlah = document.getElementById("tarikJumlah");
+          let jml = parseFloat(inputJumlah.value);
+
+          if (isNaN(jml) || jml < 50000)
+            return alert("Minimal penarikan 50.000 poin");
+          if (jml > saldoAktifGlobal)
+            return alert("Saldo poin tidak mencukupi");
+
+          let btn = document.getElementById("btnSubmitTarik");
+          btn.innerHTML = "Memproses...";
+          btn.disabled = true;
+
+          if (met === "QRIS") {
+            setTimeout(() => {
+              bootstrap.Modal.getInstance(
+                document.getElementById("modalTarik"),
+              ).hide();
+              btn.innerHTML = "Kirim Permintaan";
+              btn.disabled = false;
+
+              let qrisUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=Tarik-Jemputin-${jml}`;
+              document.getElementById("qrisImage").src = qrisUrl;
+              document.getElementById("qrisNominalShow").innerText =
+                "IDR " + jml.toLocaleString("id-ID");
+
+              window.pendingWithdrawal = jml;
+
+              new bootstrap.Modal(document.getElementById("modalQRIS")).show();
+            }, 800);
+          } else {
+            setTimeout(() => {
+              prosesPotongSaldo(jml, met);
+              alert(`Berhasil dicairkan ke ${met}!`);
+
+              bootstrap.Modal.getInstance(
+                document.getElementById("modalTarik"),
+              ).hide();
+              btn.innerHTML = "Kirim Permintaan";
+              btn.disabled = false;
+            }, 1500);
+          }
+        });
+
+      function konfirmasiSelesaiQRIS() {
+        if (window.pendingWithdrawal) {
+          prosesPotongSaldo(window.pendingWithdrawal, "QRIS");
+          window.pendingWithdrawal = 0;
+        }
+        alert("Scan berhasil! Saldo telah masuk ke E-Wallet/Bank Anda.");
+        bootstrap.Modal.getInstance(
+          document.getElementById("modalQRIS"),
+        ).hide();
+      }
+
+      window.onload = muatDataDashboard;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jemputin | Beranda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+
+    <style>
+      :root {
+        --bg-main: #fcfcfc;
+        --text-primary: #1a1a1c;
+        --text-secondary: #6e6e73;
+        --card-bg: #ffffff;
+        --border-light: rgba(0, 0, 0, 0.04);
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        letter-spacing: -0.01em;
+      }
+
+      /* Navbar Custom */
+      .navbar-custom {
+        background-color: rgba(252, 252, 252, 0.85);
+        backdrop-filter: blur(12px);
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: var(--text-primary) !important;
+        letter-spacing: -0.03em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-links-center {
+        display: flex;
+        gap: 12px;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .nav-link-custom {
+        color: var(--text-secondary);
+        font-weight: 500;
+        font-size: 0.9rem;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 99px;
+        transition: all 0.2s;
+      }
+      .nav-link-custom:hover,
+      .nav-link-custom.active {
+        color: var(--text-primary);
+        background-color: rgba(0, 0, 0, 0.04);
+        font-weight: 600;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .icon-btn {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        transition: 0.2s;
+      }
+      .icon-btn:hover {
+        color: var(--text-primary);
+      }
+      .menu-toggle-btn {
+        display: none;
+      }
+      .avatar-sm {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: var(--text-primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .main-container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      /* Hero Section */
+      .mesh-hero {
+        background:
+          radial-gradient(circle at 0% 0%, #fff0f5 0%, transparent 40%),
+          radial-gradient(circle at 100% 0%, #e6e6fa 0%, transparent 40%),
+          radial-gradient(circle at 100% 100%, #fff4e6 0%, transparent 40%),
+          radial-gradient(circle at 0% 100%, #f0f8ff 0%, transparent 40%);
+        background-color: #fdfdfd;
+        border-radius: 28px;
+        padding: 6rem 3rem;
+        text-align: center;
+        margin-bottom: 40px;
+        border: 1px solid var(--border-light);
+      }
+      .mesh-hero h1 {
+        font-weight: 800;
+        font-size: 3rem;
+        letter-spacing: -0.04em;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+      }
+      .mesh-hero p {
+        color: var(--text-secondary);
+        font-size: 1.15rem;
+        max-width: 600px;
+        margin: 0 auto 24px;
+      }
+
+      /* Cards & Buttons */
+      .card-modern {
+        background: var(--card-bg);
+        border-radius: 24px;
+        border: 1px solid var(--border-light);
+        padding: 32px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        transition: transform 0.2s;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .card-modern:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+      }
+      .card-modern h4,
+      .card-modern h3 {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+      }
+      .btn-black {
+        background-color: var(--text-primary);
+        color: white;
+        border: none;
+        border-radius: 99px;
+        padding: 12px 28px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.2s;
+      }
+      .btn-black:hover {
+        background-color: #333336;
+        color: white;
+        transform: scale(1.02);
+      }
+      .text-link-modern {
+        color: #059669;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: 0.2s;
+      }
+      .text-link-modern:hover {
+        gap: 8px;
+        color: #047857;
+      }
+
+      @media (max-width: 991px) {
+        .container-nav-wrapper {
+          flex-wrap: wrap !important;
+        }
+        .nav-links-center {
+          position: static !important;
+          transform: none !important;
+          display: none !important;
+          width: 100%;
+          flex-direction: column;
+          gap: 6px;
+          padding: 16px 0 4px 0;
+          text-align: center;
+          order: 3;
+          border-top: 1px solid var(--border-light);
+          margin-top: 12px;
+        }
+        .nav-links-center.show-mobile {
+          display: flex !important;
+        }
+        .nav-link-custom {
+          display: block;
+          width: 100%;
+          border-radius: 12px;
+        }
+        .menu-toggle-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-custom sticky-top">
+      <div
+        class="container position-relative d-flex justify-content-between align-items-center container-nav-wrapper"
+        style="max-width: 1140px; padding: 0 20px"
+      >
+        <a class="navbar-brand" href="index.html">
+          <i class=""></i> Jemputin
+        </a>
+        <div class="nav-links-center" id="mobileMenu">
+          <a href="index.html" class="nav-link-custom active">Beranda</a>
+          <a href="pickup.html" class="nav-link-custom">Jemput</a>
+          <a href="locations.html" class="nav-link-custom">Lokasi</a>
+          <a href="dashboard.html" class="nav-link-custom">Dashboard</a>
+          <a href="edukasi.html" class="nav-link-custom">Edukasi</a>
+        </div>
+        <div class="nav-right">
+          <button class="icon-btn">
+            <i class="bi bi-search"></i>
+          </button>
+          <button class="icon-btn">
+            <i class="bi bi-bell"></i>
+          </button>
+          <div class="dropdown">
+            <div
+              class="avatar-sm"
+              id="avatarInisial"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              US
+            </div>
+            <ul
+              class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-4 p-2"
+            >
+              <li>
+                <h6 class="dropdown-header fw-bold" id="namaUserUI">
+                  Pengguna
+                </h6>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a
+                  class="dropdown-item text-danger fw-medium rounded-3"
+                  href="#"
+                  onclick="logout()"
+                >
+                  <i class="bi bi-box-arrow-right me-2"></i>Keluar
+                </a>
+              </li>
+            </ul>
+          </div>
+          <button class="icon-btn menu-toggle-btn" onclick="toggleMenu()">
+            <i class="bi bi-list fs-3"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-container">
+      <div class="mesh-hero">
+        <h1>Bebas Sampah, Mulai dari Rumah ✨</h1>
+        <p>
+          Platform sirkular ekonomi terpadu untuk mendaur ulang sampah, menekan
+          emisi karbon, dan mewujudkan Indonesia Melesat Maju.
+        </p>
+        <a href="pickup.html" class="btn-black mt-2"
+          >Jadwalkan Penjemputan <i class="bi bi-arrow-right ms-2"></i
+        ></a>
+      </div>
+
+      <!-- Features Section -->
+      <div class="row g-4">
+        <div class="col-md-7">
+          <div class="card-modern text-center p-5">
+            <h3>Jemput Sampah Daur Ulangmu</h3>
+            <p class="text-muted mb-0">
+              Kurir kami siap menjemput plastik, kaca, kardus, dan elektronik
+              langsung di depan pintumu. Proses cepat dan transparan.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-5 d-flex flex-column gap-4">
+          <div class="card-modern p-4">
+            <h4>Kalkulator Emisi</h4>
+            <p class="text-muted mb-4 fs-6">
+              Ubah sampah menjadi angka penyelamatan bumi dan dapatkan poinnya.
+            </p>
+            <a href="dashboard.html" class="text-link-modern mt-auto"
+              >Buka Kalkulator <i class="bi bi-chevron-right"></i
+            ></a>
+          </div>
+          <div class="card-modern p-4">
+            <h4>Bank Sampah</h4>
+            <p class="text-muted mb-4 fs-6">
+              Cari mitra penjemput terdekat yang ada di sekitar wilayahmu.
+            </p>
+            <a href="locations.html" class="text-link-modern mt-auto"
+              >Lihat Direktori <i class="bi bi-chevron-right"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial Section Baru -->
+      <div class="mt-5 pt-4 mb-4">
+        <h3 class="text-center mb-4 fw-bold" style="letter-spacing: -0.03em">
+          Apa Kata Mereka?
+        </h3>
+        <div class="row g-4">
+          <!-- Testimoni 1 (Jemput) -->
+          <div class="col-md-4">
+            <div class="card-modern p-4 h-100 justify-content-start">
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar-sm me-3" style="background-color: #059669">
+                  AN
+                </div>
+                <div>
+                  <h6 class="mb-0 fw-bold">Andi N.</h6>
+                  <small
+                    class="text-muted d-block mb-1"
+                    style="font-size: 0.75rem"
+                    >Wiraswasta</small
+                  >
+                  <div class="text-warning" style="font-size: 0.85rem">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted mb-0 fs-6">
+                “Sangat membantu! Sekarang pisahin sampah di rumah jadi lebih
+                gampang karena langsung dijemput oleh kurirnya.”
+              </p>
+            </div>
+          </div>
+          <!-- Testimoni 2 (Dashboard) -->
+          <div class="col-md-4">
+            <div class="card-modern p-4 h-100 justify-content-start">
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar-sm me-3" style="background-color: #2563eb">
+                  SR
+                </div>
+                <div>
+                  <h6 class="mb-0 fw-bold">Siti R.</h6>
+                  <small
+                    class="text-muted d-block mb-1"
+                    style="font-size: 0.75rem"
+                    >Ibu Rumah Tangga</small
+                  >
+                  <div class="text-warning" style="font-size: 0.85rem">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted mb-0 fs-6">
+                “Aplikasinya responsif, UI/UX bersih banget, kurir ramah, dan
+                dapet poin yang bisa ditukar. Jemputin emang mantap!”
+              </p>
+            </div>
+          </div>
+          <!-- Testimoni 3 (Kalkulator Emisi) -->
+          <div class="col-md-4">
+            <div class="card-modern p-4 h-100 justify-content-start">
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar-sm me-3" style="background-color: #d97706">
+                  BP
+                </div>
+                <div>
+                  <h6 class="mb-0 fw-bold">Budi P.</h6>
+                  <small
+                    class="text-muted d-block mb-1"
+                    style="font-size: 0.75rem"
+                    >Mahasiswa</small
+                  >
+                  <div class="text-warning" style="font-size: 0.85rem">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-half"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted mb-0 fs-6">
+                “Kalkulator emisi di dashboard bikin sadar betapa pentingnya
+                daur ulang. Saya jadi lebih semangat ngumpulin botol bekas.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Testimoni 4 (Edukasi) -->
+          <div class="col-md-4">
+            <div class="card-modern p-4 h-100 justify-content-start">
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar-sm me-3" style="background-color: #8b5cf6">
+                  RK
+                </div>
+                <div>
+                  <h6 class="mb-0 fw-bold">Rina K.</h6>
+                  <small
+                    class="text-muted d-block mb-1"
+                    style="font-size: 0.75rem"
+                    >Guru SMA</small
+                  >
+                  <div class="text-warning" style="font-size: 0.85rem">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted mb-0 fs-6">
+                “Artikel edukasinya sangat bermanfaat! Berkat halaman Blog, saya
+                jadi tahu bedanya 7 jenis plastik dan cara bikin pupuk kompos.”
+              </p>
+            </div>
+          </div>
+          <!-- Testimoni 5 (Lokasi) -->
+          <div class="col-md-4">
+            <div class="card-modern p-4 h-100 justify-content-start">
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar-sm me-3" style="background-color: #0ea5e9">
+                  DW
+                </div>
+                <div>
+                  <h6 class="mb-0 fw-bold">Dimas W.</h6>
+                  <small
+                    class="text-muted d-block mb-1"
+                    style="font-size: 0.75rem"
+                    >Pemilik Kafe</small
+                  >
+                  <div class="text-warning" style="font-size: 0.85rem">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted mb-0 fs-6">
+                “Fitur pencarian lokasi bank sampah terdekat akurat banget.
+                Praktis buat lihat status buka/tutup mitra sebelum request
+                jemput.”
+              </p>
+            </div>
+          </div>
+          <!-- Testimoni 6 (Pencairan / QRIS) -->
+          <div class="col-md-4">
+            <div class="card-modern p-4 h-100 justify-content-start">
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar-sm me-3" style="background-color: #ec4899">
+                  AL
+                </div>
+                <div>
+                  <h6 class="mb-0 fw-bold">Ayu L.</h6>
+                  <small
+                    class="text-muted d-block mb-1"
+                    style="font-size: 0.75rem"
+                    >Karyawan Swasta</small
+                  >
+                  <div class="text-warning" style="font-size: 0.85rem">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted mb-0 fs-6">
+                “Tarik poinnya instan! Tinggal scan QRIS dari dashboard, saldo
+                langsung masuk ke e-wallet. Fitur yang paling saya suka dari
+                Jemputin.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- End Testimonial Section -->
+    </main>
+
+    <footer class="text-center py-4 text-muted" style="font-size: 0.85rem">
+      <p class="mb-0">&copy; 2026 Jemputin. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function toggleMenu() {
+        document.getElementById("mobileMenu").classList.toggle("show-mobile");
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        let activeUser = JSON.parse(localStorage.getItem("currentUser"));
+        if (activeUser) {
+          let namaLengkap = activeUser.nama || "Pengguna";
+          document.getElementById("namaUserUI").innerText = namaLengkap;
+          document.getElementById("avatarInisial").innerText = namaLengkap
+            .trim()
+            .substring(0, 2)
+            .toUpperCase();
+        }
+      });
+
+      function logout() {
+        if (confirm("Apakah Anda yakin ingin keluar dari akun?")) {
+          localStorage.removeItem("currentUser");
+          window.location.href = "login.html";
+        }
+      }
+    </script>
+  </body>
+</html>
