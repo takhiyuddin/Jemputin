@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10b981" />
+    <title>Jemputin | Panel Kurir</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body>
+    <div id="appNavbar"></div>
+
+    <main class="main-container">
+      <section class="mesh-hero d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <span class="badge-pill-soft badge-soft-info mb-2"><i class="bi bi-truck"></i> Operasional Lapangan</span>
+          <h1>Panel Kurir Jemputin</h1>
+          <p class="mb-0">
+            Terima permintaan penjemputan, navigasi ke lokasi nasabah, lakukan timbang ulang aktual, dan unggah foto serah terima.
+          </p>
+        </div>
+        <button type="button" class="btn-outline-modern bg-white" id="btnRefreshCourier">
+          <i class="bi bi-arrow-clockwise"></i> Muat Ulang Tugas
+        </button>
+      </section>
+
+      <div class="filter-pill-group mb-4" id="courierStatusFilter">
+        <button type="button" class="filter-pill-btn active" data-st="Aktif">Tugas Aktif</button>
+        <button type="button" class="filter-pill-btn" data-st="Menunggu Konfirmasi">Menunggu Konfirmasi</button>
+        <button type="button" class="filter-pill-btn" data-st="Kurir Ditugaskan">Ditugaskan</button>
+        <button type="button" class="filter-pill-btn" data-st="Kurir Menuju Lokasi">Menuju Lokasi</button>
+        <button type="button" class="filter-pill-btn" data-st="Timbang & Verifikasi">Menunggu Admin</button>
+        <button type="button" class="filter-pill-btn" data-st="Selesai">Selesai</button>
+      </div>
+
+      <div id="courierOrdersContainer">
+        <div class="text-center text-muted py-5 small">Memuat daftar tugas kurir...</div>
+      </div>
+    </main>
+
+    <!-- Modal Timbang Ulang Aktual & Foto Serah Terima -->
+    <div class="modal fade" id="modalWeighIn" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content custom-modal-content p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0" id="weighModalTitle">Input Berat Aktual & Serah Terima</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <form id="formWeighIn">
+            <input type="hidden" id="weighPickupId" />
+            <p class="small text-muted">
+              Masukkan hasil timbang ulang aktual di lokasi nasabah. Data ini akan dikirim ke mitra Bank Sampah untuk verifikasi pencairan poin.
+            </p>
+            <div id="weighItemsContainer" class="mb-3"></div>
+            <div class="mb-4">
+              <label for="courierPhotoInput" class="form-label-modern">Foto Verifikasi Timbangan / Serah Terima</label>
+              <input type="file" id="courierPhotoInput" class="form-control-modern bg-white" accept="image/jpeg,image/png,image/webp" required />
+              <div class="small text-muted mt-1" id="courierPhotoStatus">Otomatis dikompresi sebelum dikirim.</div>
+            </div>
+            <button type="submit" id="btnSubmitWeigh" class="btn-emerald w-100 py-3">
+              <i class="bi bi-check2-circle"></i> Kirim Hasil Timbang ke Mitra
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="appFooter"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script>
+      (async function () {
+        const U = window.JemputinUtils;
+        const user = await window.JemputinLayout.initLayout("courier");
+        if (!user || !["kurir", "admin"].includes(user.role)) {
+          U.showToast("Halaman ini khusus akun Kurir atau Admin.", "error");
+          setTimeout(() => (window.location.href = "login.html"), 700);
+          return;
+        }
+
+        let pickups = [];
+        let activeFilter = "Aktif";
+        let courierPhotoB64 = "";
+
+        function renderOrders() {
+          const list = pickups.filter((p) => {
+            if (activeFilter === "Aktif") {
+              return ["Menunggu Konfirmasi", "Kurir Ditugaskan", "Kurir Menuju Lokasi", "Timbang & Verifikasi"].includes(p.status);
+            }
+            return p.status === activeFilter;
+          });
+
+          const container = document.getElementById("courierOrdersContainer");
+          if (!list.length) {
+            container.innerHTML = `<div class="card-modern text-center text-muted py-5 small"><i class="bi bi-truck fs-1 opacity-25 d-block mb-2"></i>Tidak ada order pada filter "${U.escapeHTML(activeFilter)}".</div>`;
+            return;
+          }
+
+          container.innerHTML = list
+            .map((p) => {
+              const st = U.getStatusMeta(p.status);
+              const mapsUrl =
+                p.lat && p.lng
+                  ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`
+                  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.pickup_address)}`;
+              const itemsText = (p.items || [])
+                .map((i) => `${U.escapeHTML(i.category)}: ${U.formatNumber(i.actual_kg ?? i.estimated_kg, 1)} Kg`)
+                .join(" • ");
+
+              let actionBtns = "";
+              if (p.status === "Menunggu Konfirmasi") {
+                actionBtns = `<button type="button" class="btn-black py-2 px-3 small btn-step" data-id="${p.id}" data-next="Kurir Ditugaskan"><i class="bi bi-hand-thumbs-up"></i> Ambil Tugas</button>`;
+              } else if (p.status === "Kurir Ditugaskan") {
+                actionBtns = `<button type="button" class="btn-emerald py-2 px-3 small btn-step" data-id="${p.id}" data-next="Kurir Menuju Lokasi"><i class="bi bi-truck"></i> Berangkat ke Lokasi</button>`;
+              } else if (p.status === "Kurir Menuju Lokasi") {
+                actionBtns = `<button type="button" class="btn-black py-2 px-3 small btn-open-weigh" data-id="${p.id}"><i class="bi bi-speedometer2"></i> Input Timbang Ulang</button>`;
+              }
+
+              return `
+                <div class="card-modern mb-3">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                    <div>
+                      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <strong class="fs-6">${U.escapeHTML(p.order_code)}</strong>
+                        <span class="badge-pill-soft ${st.badge}"><i class="bi ${st.icon}"></i> ${U.escapeHTML(p.status)}</span>
+                      </div>
+                      <div class="small mb-1"><strong>Nasabah:</strong> ${U.escapeHTML(p.user_name)} (${U.escapeHTML(p.user_phone)})</div>
+                      <div class="small mb-1"><strong>Alamat Jemput:</strong> ${U.escapeHTML(p.pickup_address)}</div>
+                      <div class="small mb-1"><strong>Tujuan Mitra:</strong> ${U.escapeHTML(p.partner_name)}</div>
+                      <div class="small text-muted mb-1"><strong>Jadwal:</strong> ${U.formatDateID(p.pickup_date)} (${U.escapeHTML(p.time_slot)})</div>
+                      <div class="small fw-semibold text-success">${itemsText}</div>
+                      ${p.notes ? `<div class="small text-muted mt-1"><i class="bi bi-chat-left-text me-1"></i>Catatan: ${U.escapeHTML(p.notes)}</div>` : ""}
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn-outline-modern py-2 px-3 small">
+                        <i class="bi bi-geo-alt-fill text-danger"></i> Navigasi Maps
+                      </a>
+                      ${actionBtns}
+                    </div>
+                  </div>
+                </div>`;
+            })
+            .join("");
+
+          container.querySelectorAll(".btn-step").forEach((b) => {
+            b.addEventListener("click", async () => {
+              b.disabled = true;
+              try {
+                const res = await window.JemputinAPI.updateCourierStatus(Number(b.dataset.id), {
+                  status: b.dataset.next,
+                });
+                U.showToast(res.message, "success");
+                loadOrders();
+              } catch (err) {
+                U.showToast(err.message, "error");
+                b.disabled = false;
+              }
+            });
+          });
+
+          container.querySelectorAll(".btn-open-weigh").forEach((b) => {
+            b.addEventListener("click", () => {
+              const p = pickups.find((x) => x.id === Number(b.dataset.id));
+              if (!p) return;
+              document.getElementById("weighPickupId").value = p.id;
+              document.getElementById("weighModalTitle").textContent = `Timbang Ulang — ${p.order_code}`;
+              courierPhotoB64 = "";
+              document.getElementById("courierPhotoInput").value = "";
+              document.getElementById("courierPhotoStatus").textContent = "Otomatis dikompresi sebelum dikirim.";
+              document.getElementById("weighItemsContainer").innerHTML = (p.items || [])
+                .map(
+                  (it) => `
+                <div class="row g-2 align-items-center p-2 border rounded-3 mb-2">
+                  <div class="col-6">
+                    <div class="fw-semibold small">${U.escapeHTML(it.category)}</div>
+                    <div class="text-muted" style="font-size:0.75rem;">Estimasi nasabah: ${U.formatNumber(it.estimated_kg, 2)} Kg</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="input-group input-group-sm">
+                      <input type="number" class="form-control actual-kg-input" data-item-id="${it.id}" step="0.1" min="0" max="500" value="${it.actual_kg ?? it.estimated_kg}" required />
+                      <span class="input-group-text">Kg Aktual</span>
+                    </div>
+                  </div>
+                </div>`
+                )
+                .join("");
+              bootstrap.Modal.getOrCreateInstance(document.getElementById("modalWeighIn")).show();
+            });
+          });
+        }
+
+        document.getElementById("courierPhotoInput").addEventListener("change", async function (e) {
+          const f = e.target.files[0];
+          if (!f) return;
+          try {
+            courierPhotoB64 = await U.compressImageToDataURL(f, 900, 0.72);
+            const kb = Math.round((courierPhotoB64.length * 3) / 4 / 1024);
+            document.getElementById("courierPhotoStatus").innerHTML = `<span class="text-success fw-semibold">Foto siap (${kb} KB).</span>`;
+          } catch (err) {
+            U.showToast(err.message, "error");
+            this.value = "";
+          }
+        });
+
+        document.getElementById("formWeighIn").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const pid = Number(document.getElementById("weighPickupId").value);
+          const items = Array.from(document.querySelectorAll(".actual-kg-input")).map((inp) => ({
+            id: Number(inp.dataset.itemId),
+            actual_kg: parseFloat(inp.value) || 0,
+          }));
+          if (!courierPhotoB64) return U.showToast("Unggah foto verifikasi timbangan terlebih dahulu.", "warning");
+
+          const btn = document.getElementById("btnSubmitWeigh");
+          btn.disabled = true;
+          try {
+            const res = await window.JemputinAPI.updateCourierStatus(pid, {
+              status: "Timbang & Verifikasi",
+              items,
+              courier_photo: courierPhotoB64,
+            });
+            bootstrap.Modal.getInstance(document.getElementById("modalWeighIn")).hide();
+            U.showToast(res.message, "success");
+            loadOrders();
+          } catch (err) {
+            U.showToast(err.message, "error");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        document.querySelectorAll("#courierStatusFilter button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#courierStatusFilter button").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeFilter = btn.dataset.st;
+            renderOrders();
+          });
+        });
+
+        async function loadOrders() {
+          try {
+            const res = await window.JemputinAPI.getCourierPickups();
+            pickups = res.pickups || [];
+            renderOrders();
+          } catch (err) {
+            U.showToast(err.message, "error");
+          }
+        }
+
+        document.getElementById("btnRefreshCourier").addEventListener("click", loadOrders);
+        await loadOrders();
+      })();
+    </script>
+  </body>
+</html>

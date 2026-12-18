@@ -3,7 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jemputin | Jadwal Jemput</title>
+    <meta name="theme-color" content="#10b981" />
+    <title>Jemputin | Jadwalkan Penjemputan</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,536 +21,541 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
     />
-
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
     <style>
-      :root {
-        --bg-main: #fcfcfc;
-        --text-primary: #1a1a1c;
-        --text-secondary: #6e6e73;
-        --card-bg: #ffffff;
-        --border-light: rgba(0, 0, 0, 0.04);
-      }
-      body {
-        font-family: "Inter", sans-serif;
-        background-color: var(--bg-main);
-        color: var(--text-primary);
-        letter-spacing: -0.01em;
-      }
-
-      /* Navbar Custom */
-      .navbar-custom {
-        background-color: rgba(252, 252, 252, 0.85);
-        backdrop-filter: blur(12px);
-        padding: 1rem 0;
-        border-bottom: 1px solid var(--border-light);
-      }
-      .navbar-brand {
-        font-weight: 700;
-        font-size: 1.25rem;
-        color: var(--text-primary) !important;
-        letter-spacing: -0.03em;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .nav-links-center {
-        display: flex;
-        gap: 12px;
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-      .nav-link-custom {
-        color: var(--text-secondary);
-        font-weight: 500;
-        font-size: 0.9rem;
-        text-decoration: none;
-        padding: 8px 16px;
-        border-radius: 99px;
-        transition: all 0.2s;
-      }
-      .nav-link-custom:hover,
-      .nav-link-custom.active {
-        color: var(--text-primary);
-        background-color: rgba(0, 0, 0, 0.04);
-        font-weight: 600;
-      }
-      .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-      }
-      .icon-btn {
-        background: none;
-        border: none;
-        font-size: 1.2rem;
-        color: var(--text-secondary);
-        transition: 0.2s;
-      }
-      .icon-btn:hover {
-        color: var(--text-primary);
-      }
-      .menu-toggle-btn {
-        display: none;
-      }
-      .avatar-sm {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background-color: var(--text-primary);
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 600;
-        font-size: 0.85rem;
-        cursor: pointer;
-      }
-
-      /* Main Content Layout */
-      .main-container {
-        max-width: 850px;
-        margin: 0 auto;
-        padding: 50px 20px;
-      }
-      .card-modern {
-        background: var(--card-bg);
-        border-radius: 24px;
-        border: 1px solid var(--border-light);
-        padding: 50px 60px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
-      }
-
-      /* Form Controls */
-      .form-label {
-        font-weight: 600;
-        font-size: 0.9rem;
-        color: var(--text-secondary);
-        margin-bottom: 10px;
-      }
-      .form-control-modern,
-      .form-select-modern {
-        width: 100%;
+      #pickupPinMap {
+        height: 230px;
         border-radius: 16px;
-        padding: 16px 20px;
-        border: 1px solid rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border-light);
+        z-index: 1;
+      }
+      .waste-item-row {
         background: #fafafa;
-        font-size: 1rem;
-        color: var(--text-primary);
-        transition: 0.2s;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 16px;
+        padding: 14px;
       }
-      .form-control-modern:focus,
-      .form-select-modern:focus {
-        outline: none;
-        border-color: var(--text-primary);
-        background: #fff;
-        box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
-      }
-      .form-control-modern[readonly] {
-        background-color: rgba(0, 0, 0, 0.03);
-        color: var(--text-secondary);
-        cursor: not-allowed;
-      }
-
-      input[type="file"].form-control-modern {
-        padding: 10px 14px;
-        cursor: pointer;
-        line-height: 1.5;
-      }
-      input[type="file"].form-control-modern::file-selector-button {
-        background-color: var(--text-primary);
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 12px;
-        margin-right: 15px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.2s ease-in-out;
-      }
-      input[type="file"].form-control-modern::file-selector-button:hover {
-        background-color: #333336;
-        transform: translateY(-1px);
-      }
-
-      /* Buttons */
-      .btn-black {
-        background-color: var(--text-primary);
-        color: white;
-        border: none;
-        border-radius: 99px;
-        padding: 16px;
-        font-weight: 600;
-        transition: 0.2s;
-        width: 100%;
-        font-size: 1rem;
-        margin-top: 10px;
-      }
-      .btn-black:hover:not(:disabled) {
-        background-color: #333336;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-      }
-
-      .custom-modal-content {
-        border-radius: 24px;
-        border: none;
-        padding: 30px;
+      .estimate-banner {
+        background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+        border: 1px solid rgba(5, 150, 105, 0.2);
+        border-radius: 18px;
+        padding: 18px 20px;
       }
       .img-preview {
         border-radius: 16px;
         border: 1px solid var(--border-light);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        max-height: 220px;
         object-fit: cover;
-      }
-
-      @media (max-width: 991px) {
-        .container-nav-wrapper {
-          flex-wrap: wrap !important;
-        }
-        .nav-links-center {
-          position: static !important;
-          transform: none !important;
-          display: none !important;
-          width: 100%;
-          flex-direction: column;
-          gap: 6px;
-          padding: 16px 0 4px 0;
-          text-align: center;
-          order: 3;
-          border-top: 1px solid var(--border-light);
-          margin-top: 12px;
-        }
-        .nav-links-center.show-mobile {
-          display: flex !important;
-        }
-        .nav-link-custom {
-          display: block;
-          width: 100%;
-          border-radius: 12px;
-        }
-        .menu-toggle-btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .card-modern {
-          padding: 30px 20px;
-        }
       }
     </style>
   </head>
   <body>
-    <nav class="navbar navbar-custom sticky-top">
-      <div
-        class="container position-relative d-flex justify-content-between align-items-center container-nav-wrapper"
-        style="max-width: 1140px; padding: 0 20px"
-      >
-        <a class="navbar-brand" href="index.html">
-          <i class=" "></i> Jemputin
-        </a>
-        <div class="nav-links-center" id="mobileMenu">
-          <a href="index.html" class="nav-link-custom">Beranda</a>
-          <a href="pickup.html" class="nav-link-custom active">Jemput</a>
-          <a href="locations.html" class="nav-link-custom">Lokasi</a>
-          <a href="dashboard.html" class="nav-link-custom">Dashboard</a>
-          <a href="edukasi.html" class="nav-link-custom">Edukasi</a>
-        </div>
-        <div class="nav-right">
-          <button class="icon-btn">
-            <i class="bi bi-search"></i>
-          </button>
-          <button class="icon-btn">
-            <i class="bi bi-bell"></i>
-          </button>
-          <div class="dropdown">
-            <div
-              class="avatar-sm"
-              id="avatarInisial"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              US
-            </div>
-            <ul
-              class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-4 p-2"
-            >
-              <li>
-                <h6 class="dropdown-header fw-bold" id="namaUserUI">
-                  Pengguna
-                </h6>
-              </li>
-              <li><hr class="dropdown-divider" /></li>
-              <li>
-                <a
-                  class="dropdown-item text-danger fw-medium rounded-3"
-                  href="#"
-                  onclick="logout()"
-                >
-                  <i class="bi bi-box-arrow-right me-2"></i>Keluar
-                </a>
-              </li>
-            </ul>
-          </div>
-          <button class="icon-btn menu-toggle-btn" onclick="toggleMenu()">
-            <i class="bi bi-list fs-3"></i>
-          </button>
-        </div>
-      </div>
-    </nav>
+    <div id="appNavbar"></div>
 
-    <main class="main-container">
+    <main class="main-container-narrow">
       <div class="card-modern">
-        <div class="mb-5 border-bottom pb-4 text-center">
-          <h2 class="fw-bold mb-2" style="letter-spacing: -0.02em">
-            Jadwal Penjemputan
-          </h2>
-          <p class="text-muted mb-0 fs-6">
-            Lengkapi detail penjemputan serta jenis dan berat sampah Anda di
-            bawah ini.
-          </p>
+        <div class="mb-4 pb-3 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+          <div>
+            <h2 class="fw-bold mb-1">Jadwal Penjemputan Multi-Item</h2>
+            <p class="text-muted small mb-0">
+              Pilih mitra langsung di sini, tentukan beberapa kategori sampah sekaligus, dan pantau estimasi poin secara real-time.
+            </p>
+          </div>
+          <a href="locations.html" class="btn-outline-modern">
+            <i class="bi bi-map"></i> Lihat Peta Mitra
+          </a>
         </div>
 
-        <form id="pickupForm">
-          <div class="row g-4 mb-4">
-            <div class="col-12">
-              <label class="form-label">Alamat Penjemputan (Rumah)</label>
-              <textarea
-                class="form-control-modern"
-                id="alamatRumah"
-                rows="3"
-                required
-                placeholder="Masukkan alamat lengkap untuk penjemputan kurir..."
-                style="resize: none"
-              ></textarea>
+        <form id="pickupForm" novalidate>
+          <!-- 1. Mitra Bank Sampah -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <label for="partnerSelect" class="form-label-modern mb-0">Mitra Bank Sampah Tujuan</label>
+              <button type="button" class="btn btn-sm btn-link text-success text-decoration-none fw-semibold p-0" id="btnPickNearest">
+                <i class="bi bi-crosshair me-1"></i>Pilih Mitra Terdekat
+              </button>
             </div>
-            <div class="col-12">
-              <label class="form-label">Lokasi Tujuan Bank Sampah</label>
-              <input
-                type="text"
-                class="form-control-modern fw-semibold"
-                id="lokasi"
-                readonly
-                placeholder="Pilih dari menu Lokasi terlebih dahulu"
-              />
+            <select id="partnerSelect" class="form-select-modern" required>
+              <option value="">Memuat daftar mitra...</option>
+            </select>
+            <div class="small text-muted mt-1" id="partnerMetaInfo"></div>
+          </div>
+
+          <!-- 2. Alamat + Pin Peta GPS -->
+          <div class="mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <label for="alamatRumah" class="form-label-modern mb-0">Alamat Penjemputan (Rumah / Kantor)</label>
+              <div class="d-flex flex-wrap gap-2">
+                <select id="savedAddressSelect" class="form-select form-select-sm rounded-pill d-none" style="width: auto"></select>
+                <button type="button" class="btn-outline-modern py-1 px-3 small" id="btnGpsAddress">
+                  <i class="bi bi-geo-alt-fill text-success"></i> Gunakan GPS Saya
+                </button>
+              </div>
+            </div>
+            <textarea
+              class="form-control-modern mb-2"
+              id="alamatRumah"
+              rows="2"
+              required
+              minlength="8"
+              placeholder="Contoh: Jl. Anggrek No. 12, Condongcatur, Depok, Sleman (pagar hijau)"
+              style="resize: none"
+            ></textarea>
+            <div id="pickupPinMap" aria-label="Peta titik penjemputan"></div>
+            <div class="small text-muted mt-1" id="pinCoordText">
+              Klik peta atau geser pin untuk menandai lokasi rumah agar kurir mudah bernavigasi.
             </div>
           </div>
 
-          <div class="row g-4 mb-4">
+          <!-- 3. Tanggal & Slot Waktu -->
+          <div class="row g-3 mb-4">
             <div class="col-md-6">
-              <label class="form-label">Nama Lengkap</label>
-              <input
-                type="text"
-                class="form-control-modern"
-                id="nama"
-                readonly
-                required
-              />
+              <label for="tanggal" class="form-label-modern">Tanggal Penjemputan</label>
+              <input type="date" class="form-control-modern" id="tanggal" required />
             </div>
             <div class="col-md-6">
-              <label class="form-label">Tanggal Penjemputan</label>
-              <input
-                type="date"
-                class="form-control-modern"
-                id="tanggal"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="row g-4 mb-4">
-            <div class="col-md-6">
-              <label class="form-label">Jenis Sampah</label>
-              <select class="form-select-modern" id="jenis" required>
-                <option value="">Pilih Kategori...</option>
-                <option value="Plastik">Plastik & Botol</option>
-                <option value="Kardus">Kardus & Kertas</option>
-                <option value="Elektronik">E-Waste (Elektronik)</option>
+              <label for="timeSlot" class="form-label-modern">Slot Waktu Penjemputan</label>
+              <select class="form-select-modern" id="timeSlot" required>
+                <option value="Pagi (08:00 - 11:00)">Pagi (08:00 - 11:00 WIB)</option>
+                <option value="Siang (13:00 - 16:00)">Siang (13:00 - 16:00 WIB)</option>
+                <option value="Sore (16:00 - 18:00)">Sore (16:00 - 18:00 WIB)</option>
               </select>
             </div>
-            <div class="col-md-6">
-              <label class="form-label">Perkiraan Berat (Kg)</label>
-              <input
-                type="number"
-                class="form-control-modern"
-                id="berat"
-                min="2"
-                required
-                placeholder="Minimal 2 Kg"
-              />
+          </div>
+
+          <!-- 4. Daftar Multi-Item Sampah -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <label class="form-label-modern mb-0">Rincian Jenis & Perkiraan Berat Sampah (Total Min. 2 Kg)</label>
+              <button type="button" class="btn-outline-modern py-1 px-3 small" id="btnAddItem">
+                <i class="bi bi-plus-lg"></i> Tambah Jenis Sampah
+              </button>
+            </div>
+            <div id="wasteItemsContainer" class="d-flex flex-column gap-2"></div>
+          </div>
+
+          <!-- 5. Estimasi Poin & CO2 Real-time -->
+          <div class="estimate-banner mb-4">
+            <div class="row g-3 text-center text-md-start align-items-center">
+              <div class="col-md-4">
+                <div class="small text-muted">Total Perkiraan Berat</div>
+                <div class="fw-bold fs-5 text-dark" id="estTotalKg">0 Kg</div>
+              </div>
+              <div class="col-md-4">
+                <div class="small text-muted">Estimasi Poin (Rp)</div>
+                <div class="fw-bold fs-5 text-success" id="estTotalPoints">Rp 0</div>
+              </div>
+              <div class="col-md-4">
+                <div class="small text-muted">Estimasi CO₂ Dicegah</div>
+                <div class="fw-bold fs-5 text-primary" id="estTotalCo2">0 Kg CO₂</div>
+              </div>
+            </div>
+            <div class="small text-muted mt-2 pt-2 border-top">
+              <i class="bi bi-shield-check text-success me-1"></i>
+              Poin akhir akan masuk ke saldo aktif setelah kurir melakukan timbang ulang di lokasi dan disetujui mitra Bank Sampah.
             </div>
           </div>
 
-          <div class="mb-5">
-            <label class="form-label"
-              >Bukti Berat Sampah (Foto di Timbangan)</label
-            >
+          <!-- 6. Unggah Foto Timbangan (Kompresi Otomatis) -->
+          <div class="mb-4">
+            <label for="buktiFoto" class="form-label-modern">
+              Foto Bukti Sampah di Timbangan (Otomatis Dikompresi)
+            </label>
             <input
               type="file"
               class="form-control-modern bg-white"
               id="buktiFoto"
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp"
               required
             />
-            <div
-              class="mt-4 text-center"
-              id="previewContainer"
-              style="display: none"
-            >
-              <img
-                id="previewImage"
-                src=""
-                alt="Preview Bukti"
-                class="img-preview img-fluid"
-                style="max-height: 200px"
-              />
+            <div class="small text-muted mt-1" id="photoStatusText">
+              Format JPG/PNG/WebP. Gambar otomatis diperkecil agar cepat diunggah dan hemat penyimpanan.
+            </div>
+            <div class="mt-3 text-center d-none" id="previewContainer">
+              <img id="previewImage" src="" alt="Pratinjau foto timbangan" class="img-preview img-fluid shadow-sm" />
             </div>
           </div>
 
-          <button type="submit" id="submitBtn" class="btn-black">
-            Kirim Permintaan Jemput
+          <!-- 7. Catatan -->
+          <div class="mb-4">
+            <label for="pickupNotes" class="form-label-modern">Catatan untuk Kurir (Opsional)</label>
+            <input
+              type="text"
+              class="form-control-modern"
+              id="pickupNotes"
+              placeholder="Contoh: Tolong hubungi via WA 15 menit sebelum tiba"
+            />
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-black w-100 py-3">
+            <i class="bi bi-send"></i> Kirim Permintaan Penjemputan
           </button>
         </form>
       </div>
     </main>
 
+    <!-- Modal Sukses -->
     <div class="modal fade" id="successModal" tabindex="-1">
       <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content custom-modal-content text-center">
-          <div class="mb-4">
-            <i
-              class="bi bi-check-circle-fill text-success"
-              style="font-size: 3.5rem"
-            ></i>
+        <div class="modal-content custom-modal-content p-4 text-center">
+          <div class="mb-3">
+            <i class="bi bi-check-circle-fill text-success" style="font-size: 3.5rem"></i>
           </div>
-          <h4 class="fw-bold mb-3">Permintaan Berhasil!</h4>
-          <p class="text-muted mb-4 px-2">
-            Penjemputan sebesar
-            <strong id="resBerat" class="text-dark"></strong> Kg telah
-            dijadwalkan dan tersimpan di sistem kami. Kurir akan segera menuju
-            lokasi Anda.
-          </p>
-          <button
-            type="button"
-            class="btn btn-dark rounded-pill px-5 py-2"
-            data-bs-dismiss="modal"
-          >
-            Tutup
-          </button>
+          <h4 class="fw-bold mb-2">Penjemputan Dijadwalkan!</h4>
+          <p class="text-muted small mb-3" id="successModalMsg"></p>
+          <div class="p-3 rounded-4 bg-light small mb-4 text-start" id="successModalDetail"></div>
+          <div class="d-flex gap-2 justify-content-center">
+            <button type="button" class="btn-outline-modern" data-bs-dismiss="modal">Buat Lagi</button>
+            <a href="dashboard.html" class="btn-black">Lacak di Dashboard</a>
+          </div>
         </div>
       </div>
     </div>
 
+    <div id="appFooter"></div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/layout.js"></script>
     <script>
-      let fotoBase64 = "";
-
-      function toggleMenu() {
-        document.getElementById("mobileMenu").classList.toggle("show-mobile");
-      }
-
-      window.onload = function () {
-        let activeUser = JSON.parse(localStorage.getItem("currentUser"));
-        if (!activeUser) {
-          alert("Silakan login terlebih dahulu untuk menjadwalkan kurir.");
-          window.location.href = "login.html";
+      (async function () {
+        const U = window.JemputinUtils;
+        const user = await window.JemputinLayout.initLayout("pickup");
+        if (!user) {
+          U.showToast("Silakan masuk terlebih dahulu untuk menjadwalkan penjemputan.", "warning");
+          setTimeout(() => (window.location.href = "login.html"), 700);
           return;
         }
 
-        let namaLengkap = activeUser.nama || "Pengguna";
-        document.getElementById("nama").value = namaLengkap;
+        let partners = [];
+        let rates = [];
+        let ratesMap = {};
+        let compressedPhotoDataUrl = "";
+        let pinLat = -7.7565;
+        let pinLng = 110.3982;
 
-        document.getElementById("namaUserUI").innerText = namaLengkap;
-        document.getElementById("avatarInisial").innerText = namaLengkap
-          .trim()
-          .substring(0, 2)
-          .toUpperCase();
+        // Batas tanggal minimal hari ini (mencegah tanggal masa lalu)
+        const dateInput = document.getElementById("tanggal");
+        const todayStr = U.toLocalISODate(new Date());
+        dateInput.min = todayStr;
+        dateInput.value = todayStr;
 
-        const lokasiTersimpan = localStorage.getItem("lokasiPilihan");
-        if (lokasiTersimpan) {
-          document.getElementById("lokasi").value = lokasiTersimpan;
+        // Pre-fill alamat utama & daftar alamat tersimpan
+        const addrInput = document.getElementById("alamatRumah");
+        if (user.default_address) addrInput.value = user.default_address;
+        if (user.saved_addresses && user.saved_addresses.length > 0) {
+          const sel = document.getElementById("savedAddressSelect");
+          sel.classList.remove("d-none");
+          sel.innerHTML =
+            '<option value="">Pilih alamat tersimpan...</option>' +
+            user.saved_addresses
+              .map((a, i) => `<option value="${i}">${U.escapeHTML(a.label)}</option>`)
+              .join("");
+          sel.addEventListener("change", () => {
+            const idx = sel.value;
+            if (idx !== "") {
+              const chosen = user.saved_addresses[Number(idx)];
+              addrInput.value = chosen.address;
+              if (chosen.lat && chosen.lng) movePin(chosen.lat, chosen.lng);
+            }
+          });
         }
-      };
 
-      function logout() {
-        if (confirm("Apakah Anda yakin ingin keluar dari akun?")) {
-          localStorage.removeItem("currentUser");
-          window.location.href = "login.html";
+        // Peta Pin Lokasi Rumah
+        const map = L.map("pickupPinMap").setView([pinLat, pinLng], 14);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap",
+        }).addTo(map);
+        const marker = L.marker([pinLat, pinLng], { draggable: true }).addTo(map);
+
+        function movePin(lat, lng) {
+          pinLat = Number(lat);
+          pinLng = Number(lng);
+          marker.setLatLng([pinLat, pinLng]);
+          map.setView([pinLat, pinLng], 15);
+          document.getElementById("pinCoordText").textContent =
+            `Koordinat terpilih: ${pinLat.toFixed(5)}, ${pinLng.toFixed(5)} (geser pin jika perlu)`;
         }
-      }
 
-      document
-        .getElementById("buktiFoto")
-        .addEventListener("change", function (e) {
+        marker.on("dragend", () => {
+          const pos = marker.getLatLng();
+          movePin(pos.lat, pos.lng);
+        });
+        map.on("click", (e) => movePin(e.latlng.lat, e.latlng.lng));
+
+        // Deteksi GPS + Reverse Geocoding (Nominatim)
+        document.getElementById("btnGpsAddress").addEventListener("click", () => {
+          if (!navigator.geolocation) {
+            return U.showToast("Browser tidak mendukung GPS.", "warning");
+          }
+          const btn = document.getElementById("btnGpsAddress");
+          btn.disabled = true;
+          btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Mendeteksi...';
+          navigator.geolocation.getCurrentPosition(
+            async (pos) => {
+              movePin(pos.coords.latitude, pos.coords.longitude);
+              try {
+                const res = await fetch(
+                  `https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&accept-language=id`
+                );
+                if (res.ok) {
+                  const geo = await res.json();
+                  if (geo.display_name) addrInput.value = geo.display_name;
+                }
+              } catch (_) {}
+              U.showToast("Lokasi GPS berhasil ditandai di peta.", "success");
+              btn.disabled = false;
+              btn.innerHTML = '<i class="bi bi-geo-alt-fill text-success"></i> Gunakan GPS Saya';
+            },
+            () => {
+              U.showToast("Izin GPS ditolak. Silakan klik langsung titik rumah Anda di peta.", "info");
+              btn.disabled = false;
+              btn.innerHTML = '<i class="bi bi-geo-alt-fill text-success"></i> Gunakan GPS Saya';
+            },
+            { timeout: 6000 }
+          );
+        });
+
+        // Muat Mitra & Tarif Sampah
+        const [ptRes, rateRes] = await Promise.all([
+          window.JemputinAPI.getPartners(),
+          window.JemputinAPI.getRates(),
+        ]);
+        partners = (ptRes.partners || []).filter((p) => p.is_active);
+        rates = rateRes.rates || [];
+        ratesMap = Object.fromEntries(rates.map((r) => [r.category, r]));
+
+        const partnerSel = document.getElementById("partnerSelect");
+        partnerSel.innerHTML =
+          '<option value="">-- Pilih Mitra Bank Sampah --</option>' +
+          partners
+            .map((p) => {
+              const st = U.getPartnerOpenState(p);
+              return `<option value="${p.id}">${U.escapeHTML(p.name)} — ${U.escapeHTML(p.district)} (${st.label})</option>`;
+            })
+            .join("");
+
+        function updatePartnerInfo() {
+          const p = partners.find((x) => x.id === Number(partnerSel.value));
+          const info = document.getElementById("partnerMetaInfo");
+          if (!p) {
+            info.textContent = "";
+            return;
+          }
+          const st = U.getPartnerOpenState(p);
+          const dist = U.haversineKm(pinLat, pinLng, p.lat, p.lng).toFixed(1);
+          info.innerHTML = `<i class="bi bi-geo-alt me-1"></i>${U.escapeHTML(p.address)} • <strong>${st.label}</strong> (${U.escapeHTML(st.detail)}) • ~${dist} km • Menerima: ${U.escapeHTML((p.accepted_types || []).join(", "))}`;
+        }
+        partnerSel.addEventListener("change", updatePartnerInfo);
+
+        // Preselect dari URL ?partner_id=
+        const urlPid = new URLSearchParams(window.location.search).get("partner_id");
+        if (urlPid && partners.some((p) => p.id === Number(urlPid))) {
+          partnerSel.value = urlPid;
+          updatePartnerInfo();
+        }
+
+        document.getElementById("btnPickNearest").addEventListener("click", () => {
+          if (!partners.length) return;
+          let best = partners[0];
+          let minD = Infinity;
+          partners.forEach((p) => {
+            const d = U.haversineKm(pinLat, pinLng, p.lat, p.lng);
+            if (d < minD) {
+              minD = d;
+              best = p;
+            }
+          });
+          partnerSel.value = String(best.id);
+          updatePartnerInfo();
+          U.showToast(`Mitra terdekat dipilih: ${best.name} (~${minD.toFixed(1)} km).`, "success");
+        });
+
+        // Multi-Item Sampah Builder
+        const itemsContainer = document.getElementById("wasteItemsContainer");
+
+        function recalcEstimates() {
+          let totKg = 0;
+          let totPts = 0;
+          let totCo2 = 0;
+          itemsContainer.querySelectorAll(".waste-item-row").forEach((row) => {
+            const cat = row.querySelector(".item-cat").value;
+            const kg = parseFloat(row.querySelector(".item-kg").value) || 0;
+            const rate = ratesMap[cat];
+            const sub = row.querySelector(".item-subtotal");
+            if (rate && kg > 0) {
+              const pts = Math.round(kg * rate.points_per_kg);
+              totKg += kg;
+              totPts += pts;
+              totCo2 += kg * rate.co2_per_kg;
+              sub.textContent = `≈ ${U.formatRupiah(pts)}`;
+            } else {
+              sub.textContent = "Rp 0";
+            }
+          });
+          document.getElementById("estTotalKg").textContent = `${U.formatNumber(totKg, 2)} Kg`;
+          document.getElementById("estTotalPoints").textContent = U.formatRupiah(totPts);
+          document.getElementById("estTotalCo2").textContent = `${U.formatNumber(totCo2, 2)} Kg CO₂`;
+        }
+
+        function addWasteRow(defaultCat = "") {
+          const row = document.createElement("div");
+          row.className = "waste-item-row";
+          const optionsHtml = rates
+            .map(
+              (r) =>
+                `<option value="${U.escapeHTML(r.category)}" ${r.category === defaultCat ? "selected" : ""}>${U.escapeHTML(r.label)} (${U.formatRupiah(r.points_per_kg)}/${U.escapeHTML(r.unit)})</option>`
+            )
+            .join("");
+          row.innerHTML = `
+            <div class="row g-2 align-items-center">
+              <div class="col-md-6">
+                <select class="form-select-modern py-2 item-cat" required aria-label="Kategori Sampah">
+                  <option value="">Pilih kategori sampah...</option>
+                  ${optionsHtml}
+                </select>
+              </div>
+              <div class="col-6 col-md-3">
+                <input type="number" class="form-control-modern py-2 item-kg" step="0.1" min="0.5" max="500" required placeholder="Berat (Kg)" aria-label="Perkiraan berat" />
+              </div>
+              <div class="col-4 col-md-2 text-md-end small fw-semibold text-success item-subtotal">Rp 0</div>
+              <div class="col-2 col-md-1 text-end">
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-circle btn-remove-item" aria-label="Hapus item">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>
+          `;
+          row.querySelector(".item-cat").addEventListener("change", recalcEstimates);
+          row.querySelector(".item-kg").addEventListener("input", recalcEstimates);
+          row.querySelector(".btn-remove-item").addEventListener("click", () => {
+            if (itemsContainer.querySelectorAll(".waste-item-row").length <= 1) {
+              return U.showToast("Minimal harus ada 1 kategori sampah.", "warning");
+            }
+            row.remove();
+            recalcEstimates();
+          });
+          itemsContainer.appendChild(row);
+          recalcEstimates();
+        }
+
+        addWasteRow("Plastik");
+        document.getElementById("btnAddItem").addEventListener("click", () => addWasteRow());
+
+        // Kompresi Foto Otomatis
+        document.getElementById("buktiFoto").addEventListener("change", async function (e) {
           const file = e.target.files[0];
-          if (file) {
-            const reader = new FileReader();
-            reader.onload = function (event) {
-              fotoBase64 = event.target.result;
-              document.getElementById("previewImage").src = fotoBase64;
-              document.getElementById("previewContainer").style.display =
-                "block";
-            };
-            reader.readAsDataURL(file);
+          const statusEl = document.getElementById("photoStatusText");
+          if (!file) {
+            compressedPhotoDataUrl = "";
+            document.getElementById("previewContainer").classList.add("d-none");
+            return;
+          }
+          try {
+            statusEl.textContent = "Mengompresi gambar...";
+            const dataUrl = await U.compressImageToDataURL(file, 900, 0.72);
+            compressedPhotoDataUrl = dataUrl;
+            const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+            document.getElementById("previewImage").src = dataUrl;
+            document.getElementById("previewContainer").classList.remove("d-none");
+            statusEl.innerHTML = `<span class="text-success fw-semibold"><i class="bi bi-check-circle me-1"></i>Siap diunggah (${kb} KB setelah kompresi otomatis).</span>`;
+          } catch (err) {
+            compressedPhotoDataUrl = "";
+            this.value = "";
+            statusEl.innerHTML = `<span class="text-danger">${U.escapeHTML(err.message)}</span>`;
+            U.showToast(err.message, "error");
           }
         });
 
-      document
-        .getElementById("pickupForm")
-        .addEventListener("submit", function (event) {
-          event.preventDefault();
+        // Submit Form Penjemputan
+        document.getElementById("pickupForm").addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const partner_id = Number(partnerSel.value);
+          const pickup_address = addrInput.value.trim();
+          const pickup_date = dateInput.value;
+          const time_slot = document.getElementById("timeSlot").value;
+          const notes = document.getElementById("pickupNotes").value.trim();
 
-          const alamatRumah = document.getElementById("alamatRumah").value;
-          const lokasi = document.getElementById("lokasi").value;
-          const jenis = document.getElementById("jenis").value;
-          const berat = parseFloat(document.getElementById("berat").value);
-          const tanggal = document.getElementById("tanggal").value;
+          if (!partner_id) return U.showToast("Pilih mitra Bank Sampah tujuan terlebih dahulu.", "warning");
+          if (pickup_address.length < 8) return U.showToast("Alamat penjemputan minimal 8 karakter.", "warning");
+          if (!pickup_date || pickup_date < todayStr) {
+            return U.showToast("Tanggal penjemputan tidak boleh di masa lalu.", "warning");
+          }
 
-          if (lokasi === "")
-            return alert(
-              "Mohon pilih Lokasi Bank Sampah melalui menu 'Lokasi' terlebih dahulu.",
-            );
-          if (berat < 2)
-            return alert("Mohon maaf, minimal berat penjemputan adalah 2 Kg.");
-          if (!fotoBase64)
-            return alert("Mohon unggah foto bukti sampah di atas timbangan!");
+          const items = [];
+          let totalKg = 0;
+          const seenCats = new Set();
+          for (const row of itemsContainer.querySelectorAll(".waste-item-row")) {
+            const category = row.querySelector(".item-cat").value;
+            const estimated_kg = parseFloat(row.querySelector(".item-kg").value);
+            if (!category) return U.showToast("Pilih kategori sampah pada setiap baris.", "warning");
+            if (seenCats.has(category)) {
+              return U.showToast(`Kategori '${category}' duplikat — gabungkan beratnya di satu baris.`, "warning");
+            }
+            if (isNaN(estimated_kg) || estimated_kg <= 0) {
+              return U.showToast(`Masukkan perkiraan berat yang valid untuk ${category}.`, "warning");
+            }
+            seenCats.add(category);
+            totalKg += estimated_kg;
+            items.push({ category, estimated_kg });
+          }
 
-          const submitBtn = document.getElementById("submitBtn");
-          submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status"></span> Memverifikasi...`;
-          submitBtn.disabled = true;
+          if (totalKg < 2) {
+            return U.showToast("Total berat seluruh sampah minimal 2 Kg.", "warning");
+          }
+          if (!compressedPhotoDataUrl) {
+            return U.showToast("Unggah foto bukti sampah di atas timbangan terlebih dahulu.", "warning");
+          }
 
-          setTimeout(() => {
-            let riwayat =
-              JSON.parse(localStorage.getItem("riwayatSampah")) || [];
-
-            riwayat.push({
-              alamatRumah: alamatRumah,
-              jenis: jenis,
-              berat: berat,
-              tanggal: tanggal,
-              lokasi: lokasi,
-              bukti: fotoBase64,
+          const btn = document.getElementById("submitBtn");
+          btn.disabled = true;
+          btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Menyimpan Jadwal...';
+          try {
+            const res = await window.JemputinAPI.createPickup({
+              partner_id,
+              pickup_address,
+              lat: pinLat,
+              lng: pinLng,
+              pickup_date,
+              time_slot,
+              notes,
+              items,
+              photo: compressedPhotoDataUrl,
             });
-            localStorage.setItem("riwayatSampah", JSON.stringify(riwayat));
+            const p = res.pickup;
+            document.getElementById("successModalMsg").textContent =
+              `Order ${p.order_code} telah diterima dengan status "Menunggu Konfirmasi". Poin akan aktif setelah kurir menimbang ulang dan mitra menyetujui.`;
+            document.getElementById("successModalDetail").innerHTML = `
+              <div><strong>Kode Order:</strong> ${U.escapeHTML(p.order_code)}</div>
+              <div><strong>Mitra Tujuan:</strong> ${U.escapeHTML(p.partner_name)}</div>
+              <div><strong>Jadwal:</strong> ${U.formatDateID(p.pickup_date)} (${U.escapeHTML(p.time_slot)})</div>
+              <div><strong>Perkiraan Berat:</strong> ${U.formatNumber(p.estimated_weight_kg, 2)} Kg (Estimasi ${U.formatRupiah(p.estimated_points)})</div>
+            `;
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("successModal")).show();
+            window.JemputinLayout.refreshNotifications();
 
-            document.getElementById("resBerat").innerText = berat;
-            new bootstrap.Modal(document.getElementById("successModal")).show();
-
-            this.reset();
-            document.getElementById("previewContainer").style.display = "none";
-            fotoBase64 = "";
-            submitBtn.innerHTML = "Kirim Permintaan Jemput";
-            submitBtn.disabled = false;
-
-            document.getElementById("lokasi").value = lokasi;
-            let activeUser = JSON.parse(localStorage.getItem("currentUser"));
-            document.getElementById("nama").value = activeUser.nama;
-          }, 1500);
+            // Reset items & foto
+            itemsContainer.innerHTML = "";
+            addWasteRow("Plastik");
+            document.getElementById("buktiFoto").value = "";
+            document.getElementById("previewContainer").classList.add("d-none");
+            document.getElementById("photoStatusText").textContent = "Format JPG/PNG/WebP.";
+            document.getElementById("pickupNotes").value = "";
+            compressedPhotoDataUrl = "";
+          } catch (err) {
+            U.showToast(err.message, "error");
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-send"></i> Kirim Permintaan Penjemputan';
+          }
         });
+      })();
     </script>
   </body>
 </html>

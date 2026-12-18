@@ -1,0 +1,24 @@
+{
+  "name": "Jemputin - Ekonomi Sirkular & Bank Sampah",
+  "short_name": "Jemputin",
+  "description": "Platform pengelolaan sampah daur ulang, penjemputan kurir, kalkulator emisi CO2, dan pencairan poin.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#fcfcfc",
+  "theme_color": "#10b981",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -3,8 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jemputin | Dashboard</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" /> 
+    <meta name="theme-color" content="#10b981" />
+    <title>Jemputin | Dashboard Nasabah</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
@@ -19,1689 +22,1225 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
     />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+    <link rel="stylesheet" href="assets/css/main.css" />
     <style>
-      :root {
-        --bg-main: #fcfcfc;
-        --text-primary: #1a1a1c;
-        --text-secondary: #6e6e73;
-        --card-bg: #ffffff;
-        --border-light: rgba(0, 0, 0, 0.04);
-      }
-
-      body {
-        font-family: "Inter", sans-serif;
-        background-color: var(--bg-main);
-        color: var(--text-primary);
-        letter-spacing: -0.01em;
-      }
-
-      .navbar-custom {
-        background-color: rgba(252, 252, 252, 0.85);
-        backdrop-filter: blur(12px);
-        padding: 1rem 0;
-        border-bottom: 1px solid var(--border-light);
-      }
-      .navbar-brand {
-        font-weight: 700;
-        font-size: 1.25rem;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--text-primary);
-        letter-spacing: -0.03em;
-      }
-      .nav-links-center {
-        display: flex;
-        gap: 12px;
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-      .nav-link-custom {
-        color: var(--text-secondary);
-        font-weight: 500;
-        font-size: 0.9rem;
-        text-decoration: none;
-        padding: 8px 16px;
-        border-radius: 99px;
-        transition: all 0.2s;
-      }
-      .nav-link-custom:hover,
-      .nav-link-custom.active {
-        color: var(--text-primary);
-        background-color: rgba(0, 0, 0, 0.04);
-        font-weight: 600;
-      }
-      .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-      }
-      .icon-btn {
-        background: none;
-        border: none;
-        font-size: 1.2rem;
-        color: var(--text-secondary);
-        transition: 0.2s;
-      }
-      .icon-btn:hover {
-        color: var(--text-primary);
-      }
-      .menu-toggle-btn {
-        display: none;
-      }
-      .avatar-sm {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background-color: var(--text-primary);
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 600;
-        font-size: 0.85rem;
-        cursor: pointer;
-      }
-
-      .main-container {
-        max-width: 1140px;
-        margin: 0 auto;
-        padding: 40px 20px;
-      }
-
-      .mesh-hero {
-        background:
-          radial-gradient(circle at 0% 0%, #fff0f5 0%, transparent 40%),
-          radial-gradient(circle at 100% 0%, #e6e6fa 0%, transparent 40%),
-          radial-gradient(circle at 100% 100%, #fff4e6 0%, transparent 40%),
-          radial-gradient(circle at 0% 100%, #f0f8ff 0%, transparent 40%);
-        background-color: #fdfdfd;
-        border-radius: 28px;
-        padding: 5rem 4rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 40px;
-        position: relative;
-        overflow: hidden;
-      }
-      .mesh-hero h1 {
-        font-weight: 800;
-        font-size: 2.75rem;
-        letter-spacing: -0.04em;
-        margin-bottom: 8px;
-        color: var(--text-primary);
-      }
-      .mesh-hero p {
-        color: var(--text-secondary);
-        font-size: 1.1rem;
-        margin: 0;
-      }
-      .floating-pill {
-        position: absolute;
-        right: 4rem;
-        background: var(--text-primary);
-        color: white;
-        padding: 0.75rem 1.5rem;
-        border-radius: 99px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        cursor: pointer;
-        transition: transform 0.2s;
-        border: none;
-      }
-      .floating-pill:hover {
-        transform: scale(1.02);
-      }
-
-      .card-modern {
-        background: var(--card-bg);
-        border-radius: 24px;
-        border: 1px solid var(--border-light);
-        padding: 32px;
-        margin-bottom: 30px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-      }
-      .card-header-modern {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 32px;
-      }
-      .card-header-modern h5 {
-        font-weight: 700;
-        font-size: 1.25rem;
-        letter-spacing: -0.02em;
-        margin: 0;
-      }
-      .header-tools {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 0.85rem;
-        color: var(--text-secondary);
-        font-weight: 500;
-      }
-      .tool-badge {
-        background: rgba(0, 0, 0, 0.03);
-        padding: 6px 14px;
-        border-radius: 99px;
-        color: var(--text-primary);
-        font-weight: 600;
-      }
-
-      .stats-container {
+      .stats-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
       }
-      .stat-item {
+      .stat-box {
         background: #fdfdfd;
         border: 1px solid var(--border-light);
         border-radius: 20px;
-        padding: 24px;
-        transition: transform 0.2s;
+        padding: 20px;
       }
-      .stat-item:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
-      }
-      .stat-header {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 16px;
-        color: var(--text-secondary);
-        font-size: 0.9rem;
-        font-weight: 500;
-      }
-      .stat-value {
-        font-size: 1.75rem;
+      .stat-val {
+        font-size: 1.6rem;
         font-weight: 800;
         letter-spacing: -0.03em;
-        display: flex;
-        align-items: center;
-        gap: 12px;
       }
-      .trend-pill {
-        font-size: 0.75rem;
-        background: #dcfce7;
-        color: #166534;
-        padding: 4px 10px;
-        border-radius: 99px;
-        font-weight: 600;
-        display: inline-flex;
-        align-items: center;
-      }
-
       .chart-box {
         position: relative;
-        height: 280px;
+        height: 270px;
         width: 100%;
       }
-
-      .list-header {
-        display: flex;
-        padding-bottom: 16px;
-        font-size: 0.8rem;
-        color: var(--text-secondary);
-        font-weight: 500;
-        border-bottom: 1px solid var(--border-light);
-      }
-      .list-row {
-        display: flex;
-        align-items: center;
-        padding: 20px 0;
-        border-bottom: 1px solid var(--border-light);
-        transition: 0.2s;
-      }
-      .list-row:last-child {
-        border-bottom: none;
-      }
-
-      .col-lokasi {
-        flex: 2;
-        display: flex;
-        flex-direction: column;
-      }
-      .col-lokasi strong {
-        font-weight: 600;
-        font-size: 0.95rem;
-        color: var(--text-primary);
-      }
-      .col-lokasi small {
-        font-size: 0.8rem;
-        color: var(--text-secondary);
-        margin-top: 4px;
-      }
-
-      .col-jenis {
-        flex: 1.5;
-      }
-      .modern-status-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 12px;
-        border-radius: 99px;
-        font-size: 0.8rem;
-        font-weight: 600;
-      }
-      .col-berat {
-        flex: 1;
-      }
-      .col-aksi {
-        flex: 1;
-        text-align: right;
-      }
-
-      .btn-outline-modern {
-        background: transparent;
-        color: var(--text-primary);
-        border: 1px solid rgba(0, 0, 0, 0.1);
-        border-radius: 99px;
-        padding: 6px 16px;
-        font-weight: 600;
-        font-size: 0.85rem;
-        transition: all 0.2s;
-      }
-      .btn-outline-modern:hover {
-        background: #f4f4f5;
-      }
-
-      .custom-modal-content {
-        border-radius: 24px;
-        border: none;
-      }
-
-      .bento-payment-grid,
-      .bento-bank-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-      }
-      .bento-tile,
-      .bento-bank-tile {
-        background: #fafafa;
-        border: 1px solid rgba(0, 0, 0, 0.05);
-        border-radius: 16px;
-        padding: 16px 12px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        cursor: pointer;
-        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        user-select: none;
-        min-height: 90px;
-      }
-      .bento-tile:hover,
-      .bento-bank-tile:hover {
-        background: #f4f4f5;
-        transform: translateY(-2px);
-        border-color: rgba(0, 0, 0, 0.1);
-      }
-      .bento-tile.active,
-      .bento-bank-tile.active {
-        background: var(--text-primary);
-        color: white;
-        border-color: var(--text-primary);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-      }
-      .bento-tile.active i,
-      .bento-bank-tile.active i {
-        color: white !important;
-      }
-
-      .payment-img-icon,
-      .bank-img-icon {
-        width: 44px;
-        height: 26px;
-        object-fit: contain;
-      }
-
-      .bento-tile.active .payment-img-icon,
-      .bento-bank-tile.active .bank-img-icon {
-        filter: brightness(0) invert(1);
-      }
-
-      .tile-title {
-        font-weight: 600;
-        font-size: 0.85rem;
-        letter-spacing: -0.01em;
-        margin-top: 6px;
-      }
-
-      .qris-modal-content {
-        background: transparent !important;
-        border: none !important;
-        width: 100%;
-        max-width: 380px;
-        margin: 0 auto;
-      }
-
-      .qris-official-card {
-        background-color: #ffffff;
-        border-radius: 12px;
-        padding: 0;
-        position: relative;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .qris-top-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 24px 20px 10px 20px;
-      }
-
-      .qris-logo-block {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .qris-logo-img {
-        height: 24px;
-        object-fit: contain;
-      }
-
-      .qris-logo-text-official {
-        font-size: 0.55rem;
-        font-weight: 700;
-        line-height: 1.2;
-        color: #000;
-      }
-
-      .gpn-logo-img {
-        height: 28px;
-        object-fit: contain;
-      }
-
-      .qris-merchant-details {
-        text-align: center;
-        padding: 10px 20px 15px 20px;
-      }
-
-      .qris-merchant-details h4 {
-        font-weight: 800;
-        font-size: 1.2rem;
-        margin-top: 8px;
-        margin-bottom: 2px;
-        color: #000;
-        letter-spacing: -0.02em;
-      }
-
-      .qris-merchant-details p {
-        font-size: 0.75rem;
-        margin: 0;
-        color: #000;
-        font-weight: 500;
-      }
-
-      .qris-qr-container {
-        position: relative;
-        text-align: center;
-        padding: 30px 0;
-        background-color: #ffffff;
-        background-image:
-          linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-        background-size: 20px 20px;
-      }
-
-      .qris-decor-left {
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 0;
-        height: 0;
-        border-top: 55px solid transparent;
-        border-bottom: 55px solid transparent;
-        border-left: 65px solid #ed1c24;
-        z-index: 1;
-      }
-
-      .qris-qr-box {
-        background: #fff;
-        padding: 10px;
-        display: inline-block;
-        position: relative;
-        z-index: 2;
-        width: 230px;
-        height: 230px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        border-radius: 8px;
-      }
-
-      .qris-qr-box img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-
-      .qris-footer-satu {
-        text-align: center;
-        padding: 15px 20px 5px 20px;
-      }
-
-      .qris-footer-satu h5 {
-        font-size: 0.95rem;
-        font-weight: 800;
-        margin-bottom: 2px;
-        color: #000;
-      }
-
-      .qris-footer-satu p {
-        font-size: 0.7rem;
-        color: #000;
-        margin: 0;
-        font-weight: 500;
-      }
-
-      .qris-bottom-banner {
-        display: flex;
-        justify-content: space-between;
-        align-items: stretch;
-        margin-top: 10px;
-      }
-
-      .qris-print-info {
-        padding: 15px 10px 15px 20px;
-        font-size: 0.55rem;
-        color: #666;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        line-height: 1.4;
-      }
-
-      .qris-decor-right {
-        background: #ed1c24;
-        padding: 15px 10px 15px 25px;
-        color: #fff;
-        clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
-        width: 65%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .qris-decor-right p {
-        font-size: 0.6rem;
-        font-weight: 700;
-        margin-bottom: 10px;
-        text-align: center;
-      }
-
-      .qris-icons-row {
-        display: flex;
-        gap: 10px;
-        justify-content: center;
-        width: 100%;
-      }
-
-      .qris-icon-step {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        flex: 1;
-        max-width: 55px;
-      }
-
-      .qris-icon-step i {
-        font-size: 13px;
-        background: #fff;
-        color: #ed1c24;
-        width: 26px;
-        height: 26px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 50%;
-        margin-bottom: 6px;
-      }
-
-      .qris-icon-step span {
-        font-size: 0.5rem;
-        font-weight: 600;
-        line-height: 1.2;
-        display: block;
-      }
-
-      .qris-action-box {
-        background: #ffffff;
-        border-radius: 16px;
+      .order-card {
+        border: 1px solid var(--border-light);
+        border-radius: 20px;
         padding: 20px;
-        margin-top: 16px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-        text-align: center;
+        margin-bottom: 14px;
+        background: #fff;
       }
-
-      .btn-qris-action-new {
-        background-color: #ed1c24;
-        color: #ffffff;
-        border: none;
-        border-radius: 12px;
-        padding: 14px;
-        width: 100%;
-        font-weight: 700;
-        font-size: 0.95rem;
-        transition: all 0.2s;
+      .star-picker i {
+        font-size: 1.7rem;
+        cursor: pointer;
+        color: #d1d5db;
+        transition: color 0.15s;
       }
-
-      .btn-qris-action-new:hover {
-        background-color: #c9161d;
+      .star-picker i.active {
+        color: #f59e0b;
       }
-
+      .tier-card {
+        background: linear-gradient(135deg, #1a1a1c 0%, #27272a 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: 24px;
+      }
       @media (max-width: 991px) {
-        .container-nav-wrapper {
-          flex-wrap: wrap !important;
-        }
-        .nav-links-center {
-          position: static !important;
-          transform: none !important;
-          display: none !important;
-          width: 100%;
-          flex-direction: column;
-          gap: 6px;
-          padding: 16px 0 4px 0;
-          text-align: center;
-          order: 3;
-          border-top: 1px solid var(--border-light);
-          margin-top: 12px;
-        }
-        .nav-links-center.show-mobile {
-          display: flex !important;
-        }
-        .nav-link-custom {
-          display: block;
-          width: 100%;
-          border-radius: 12px;
-        }
-        .menu-toggle-btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .floating-pill {
-          position: relative;
-          right: auto;
-          margin-top: 24px;
-        }
-        .mesh-hero {
-          padding: 3rem 2rem;
-          flex-direction: column;
-          align-items: flex-start;
-          text-align: left;
-        }
-        .stats-container {
-          grid-template-columns: 1fr;
-        }
-        .list-header {
-          display: none;
-        }
-        .list-row {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 12px;
-        }
-        .col-aksi {
-          text-align: left;
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
         }
       }
-
       @media (max-width: 576px) {
-        .bento-payment-grid,
-        .bento-bank-grid {
-          grid-template-columns: repeat(2, 1fr);
+        .stats-grid {
+          grid-template-columns: 1fr;
         }
       }
     </style>
   </head>
   <body>
-    <nav class="navbar navbar-custom sticky-top">
-      <div
-        class="container position-relative d-flex justify-content-between align-items-center container-nav-wrapper"
-        style="max-width: 1140px; padding: 0 20px"
-      >
-        <a class="navbar-brand" href="index.html">
-          <i class=" "></i> Jemputin
-        </a>
-
-        <div class="nav-links-center" id="mobileMenu">
-          <a href="index.html" class="nav-link-custom">Beranda</a>
-          <a href="pickup.html" class="nav-link-custom">Jemput</a>
-          <a href="locations.html" class="nav-link-custom">Lokasi</a>
-          <a href="dashboard.html" class="nav-link-custom active">Dashboard</a>
-          <a href="edukasi.html" class="nav-link-custom">Edukasi</a>
-        </div>
-
-        <div class="nav-right">
-          <button class="icon-btn"><i class="bi bi-search"></i></button>
-          <button class="icon-btn"><i class="bi bi-bell"></i></button>
-          <div class="dropdown">
-            <div
-              class="avatar-sm"
-              id="avatarInisial"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              US
-            </div>
-            <ul
-              class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-4 p-2"
-            >
-              <li>
-                <h6 class="dropdown-header fw-bold" id="namaUserUI">
-                  Pengguna
-                </h6>
-              </li>
-              <li><hr class="dropdown-divider" /></li>
-              <li>
-                <a
-                  class="dropdown-item text-danger fw-medium rounded-3"
-                  href="#"
-                  onclick="logout()"
-                  ><i class="bi bi-box-arrow-right me-2"></i>Keluar</a
-                >
-              </li>
-            </ul>
-          </div>
-          <button class="icon-btn menu-toggle-btn" onclick="toggleMenu()">
-            <i class="bi bi-list fs-3"></i>
-          </button>
-        </div>
-      </div>
-    </nav>
+    <div id="appNavbar"></div>
 
     <main class="main-container">
-      <div class="mesh-hero">
+      <!-- Hero Sambutan -->
+      <section class="mesh-hero d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
         <div>
-          <h1 id="greetingName">Mornin' Pengguna! ✨</h1>
-          <p>Take a look into your environmental impact</p>
+          <h1 id="greetingName">Halo, Nasabah!</h1>
+          <p class="mb-0">
+            Pantau saldo poin terverifikasi, pelacakan kurir, dampak karbon, dan pencairan dana Anda.
+          </p>
         </div>
-        <button class="floating-pill" onclick="bukaModalTarik()">
-          <i class="bi bi-wallet2"></i> Tarik Saldo Poin
-        </button>
-      </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="pickup.html" class="btn-outline-modern bg-white">
+            <i class="bi bi-truck"></i> Jadwalkan Jemput
+          </a>
+          <button type="button" class="btn-black" id="btnOpenWithdraw">
+            <i class="bi bi-wallet2"></i> Tarik / Tukar Poin
+          </button>
+        </div>
+      </section>
 
-      <div class="card-modern">
+      <!-- Ringkasan 4 KPI -->
+      <section class="card-modern mb-4">
         <div class="card-header-modern">
           <h5>Ringkasan Akun</h5>
-          <div class="header-tools">
-            Connected Tools: <span class="tool-badge">Dompet Poin</span>
-          </div>
+          <span class="badge-pill-soft badge-soft-success">
+            <i class="bi bi-shield-check"></i> Saldo Terverifikasi Mitra
+          </span>
         </div>
-        <div class="stats-container">
-          <div class="stat-item">
-            <div class="stat-header">
-              <span>Total Saldo Poin</span>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="d-flex justify-content-between text-muted small mb-2">
+              <span>Saldo Poin Aktif</span>
               <i class="bi bi-coin text-warning fs-5"></i>
             </div>
-            <div class="stat-value">
-              <span id="totalPoinUI">0</span>
-            </div>
+            <div class="stat-val text-dark" id="totalPoinUI">Rp 0</div>
+            <div class="small text-muted mt-1" id="bonusPoinInfo">Termasuk bonus kuis/referral</div>
           </div>
-          <div class="stat-item">
-            <div class="stat-header">
-              <span>Total Sampah</span>
+          <div class="stat-box">
+            <div class="d-flex justify-content-between text-muted small mb-2">
+              <span>Poin Menunggu Verifikasi</span>
+              <i class="bi bi-hourglass-split text-info fs-5"></i>
+            </div>
+            <div class="stat-val text-secondary" id="pendingPoinUI">Rp 0</div>
+            <div class="small text-muted mt-1" id="pendingOrderInfo">0 order aktif</div>
+          </div>
+          <div class="stat-box">
+            <div class="d-flex justify-content-between text-muted small mb-2">
+              <span>Total Sampah Disetor</span>
               <i class="bi bi-box-seam text-primary fs-5"></i>
             </div>
-            <div class="stat-value">
-              <span id="totalBeratUI">0</span>
-              <span class="fs-6 text-muted fw-medium">Kg</span>
+            <div class="stat-val">
+              <span id="totalBeratUI">0</span> <span class="fs-6 fw-medium text-muted">Kg</span>
             </div>
+            <div class="small text-muted mt-1" id="completedOrderInfo">0 penjemputan selesai</div>
           </div>
-          <div class="stat-item">
-            <div class="stat-header">
+          <div class="stat-box">
+            <div class="d-flex justify-content-between text-muted small mb-2">
               <span>Emisi CO₂ Dicegah</span>
               <i class="bi bi-cloud-check text-success fs-5"></i>
             </div>
-            <div class="stat-value">
-              <span id="co2Result">0</span>
-              <span class="fs-6 text-muted fw-medium">Kg</span>
-              <span class="trend-pill ms-auto"
-                ><i class="bi bi-arrow-up-right me-1"></i>Aman</span
-              >
+            <div class="stat-val text-success">
+              <span id="co2Result">0</span> <span class="fs-6 fw-medium text-muted">Kg</span>
+            </div>
+            <div class="small text-muted mt-1" id="treeEquivInfo">≈ 0 pohon dewasa/tahun</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gamifikasi + Leaderboard -->
+      <section class="row g-4 mb-4">
+        <div class="col-lg-7">
+          <div class="tier-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                  <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 small fw-semibold mb-2">
+                    Level Kontributor
+                  </span>
+                  <h4 class="fw-bold mb-1" id="tierNameUI">Eco Starter</h4>
+                  <div class="small text-white-50" id="tierNextUI">Kumpulkan 15 Kg untuk naik level</div>
+                </div>
+                <div class="text-end">
+                  <div class="small text-white-50">Streak Rutin</div>
+                  <div class="fw-bold fs-5 text-warning">
+                    <i class="bi bi-fire"></i> <span id="streakUI">1</span> Minggu
+                  </div>
+                </div>
+              </div>
+              <div class="progress bg-secondary bg-opacity-25 mb-3" style="height: 10px; border-radius: 99px">
+                <div class="progress-bar bg-success" id="tierProgressBar" style="width: 10%"></div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mb-3" id="badgesContainer"></div>
+            </div>
+
+            <div class="p-3 rounded-4 bg-white bg-opacity-10 d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div class="small">
+                <div class="text-white-50">Kode Referral Anda (+2.000 poin/teman)</div>
+                <strong class="fs-6" id="referralCodeUI">-</strong>
+              </div>
+              <button type="button" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold" id="btnCopyRef">
+                <i class="bi bi-clipboard me-1"></i>Salin Kode
+              </button>
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="card-modern">
-        <div class="card-header-modern">
-          <h5>Performa Setoran</h5>
-          <div class="header-tools">
-            Filter: <span class="tool-badge">7 Hari Terakhir</span>
+        <div class="col-lg-5">
+          <div class="card-modern h-100">
+            <div class="card-header-modern mb-3">
+              <h5><i class="bi bi-trophy-fill text-warning me-2"></i>Papan Peringkat</h5>
+              <span class="small text-muted">Top Nasabah</span>
+            </div>
+            <div id="leaderboardList"></div>
           </div>
         </div>
-        <div class="chart-box">
-          <canvas id="performanceChart"></canvas>
-        </div>
-      </div>
+      </section>
 
-      <div class="card-modern">
+      <!-- Analitik Grafik Ganda (Filter Kalender Nyata + Donut Komposisi) -->
+      <section class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="card-modern h-100">
+            <div class="card-header-modern">
+              <h5>Performa Setoran Terverifikasi</h5>
+              <div class="filter-pill-group" id="chartPeriodGroup">
+                <button type="button" class="filter-pill-btn active" data-days="7">7 Hari</button>
+                <button type="button" class="filter-pill-btn" data-days="30">30 Hari</button>
+                <button type="button" class="filter-pill-btn" data-days="365">1 Tahun</button>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="performanceChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card-modern h-100">
+            <div class="card-header-modern">
+              <h5>Komposisi Sampah</h5>
+              <span class="small text-muted">Per Kategori</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="compositionChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kalkulator Emisi & Poin Interaktif -->
+      <section class="card-modern mb-4" id="kalkulator-emisi">
         <div class="card-header-modern">
-          <h5>Riwayat Penjemputan</h5>
-          <button
-            class="btn-outline-modern text-danger border-danger-subtle"
-            onclick="resetData()"
-          >
-            Bersihkan Riwayat
-          </button>
+          <div>
+            <h5><i class="bi bi-calculator text-success me-2"></i>Kalkulator Emisi & Simulasi Poin</h5>
+            <p class="text-muted small mb-0">
+              Geser atau masukkan perkiraan berat sampah untuk melihat simulasi penghasilan poin (Rp) dan pengurangan karbon.
+            </p>
+          </div>
+          <a href="pickup.html" class="btn-emerald py-2">Lanjut Jadwalkan</a>
         </div>
-
-        <div class="list-header">
-          <div class="col-lokasi">Lokasi & Tanggal</div>
-          <div class="col-jenis">Status / Jenis</div>
-          <div class="col-berat">Progress (Kg)</div>
-          <div class="col-aksi">Detail</div>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <div class="row g-3" id="calcInputsGrid"></div>
+          </div>
+          <div class="col-lg-5">
+            <div class="p-4 rounded-4 border" style="background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 100%)">
+              <div class="small text-muted mb-1">Estimasi Total Nilai Poin</div>
+              <div class="fw-bold fs-2 text-success mb-3" id="calcOutPoints">Rp 0</div>
+              <div class="d-flex justify-content-between small py-2 border-top">
+                <span class="text-muted">Total Berat Sampah</span>
+                <strong id="calcOutKg">0 Kg</strong>
+              </div>
+              <div class="d-flex justify-content-between small py-2 border-top">
+                <span class="text-muted">Emisi CO₂ Dicegah</span>
+                <strong class="text-primary" id="calcOutCo2">0 Kg CO₂</strong>
+              </div>
+              <div class="d-flex justify-content-between small py-2 border-top">
+                <span class="text-muted">Setara Penanaman Pohon</span>
+                <strong id="calcOutTrees">0 pohon/tahun</strong>
+              </div>
+              <div class="d-flex justify-content-between small py-2 border-top">
+                <span class="text-muted">Setara Penghematan Mobil</span>
+                <strong id="calcOutKm">0 km</strong>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
+      <!-- Pelacakan & Riwayat Penjemputan (Immutable) -->
+      <section class="card-modern mb-4">
+        <div class="card-header-modern">
+          <div>
+            <h5>Pelacakan & Riwayat Penjemputan</h5>
+            <p class="text-muted small mb-0">
+              Riwayat tercatat permanen di sistem demi transparansi saldo. Anda dapat menjadwal ulang atau membatalkan sebelum kurir berangkat.
+            </p>
+          </div>
+          <a href="pickup.html" class="btn-outline-modern">+ Buat Penjemputan</a>
+        </div>
         <div id="historyList"></div>
+      </section>
 
-        <div
-          id="pesanKosong"
-          class="text-center text-muted py-5"
-          style="display: none"
-        >
-          <i class="bi bi-inbox fs-1 mb-3 d-block text-black-50"></i>
-          Belum ada riwayat penjemputan.<br />Yuk jadwalkan jemput sampah
-          pertamamu!
-        </div>
-      </div>
-
-      <div class="card-modern">
+      <!-- Riwayat Pencairan & Penukaran Poin (Immutable) -->
+      <section class="card-modern">
         <div class="card-header-modern">
-          <h5>Riwayat Pencairan</h5>
-          <button
-            class="btn-outline-modern text-danger border-danger-subtle"
-            onclick="resetDataPencairan()"
-          >
-            Bersihkan Riwayat
-          </button>
+          <div>
+            <h5>Riwayat Pencairan & Penukaran Poin</h5>
+            <p class="text-muted small mb-0">
+              Klik <strong>Struk</strong> untuk melihat detail referensi disbursement atau mencetak bukti transaksi.
+            </p>
+          </div>
         </div>
-
-        <div class="list-header">
-          <div class="col-lokasi">Tanggal & Waktu</div>
-          <div class="col-jenis">Metode</div>
-          <div class="col-berat">Nominal (Rp)</div>
-          <div class="col-aksi">Status</div>
-        </div>
-
         <div id="historyPencairanList"></div>
-
-        <div
-          id="pesanKosongPencairan"
-          class="text-center text-muted py-5"
-          style="display: none"
-        >
-          <i class="bi bi-wallet2 fs-1 mb-3 d-block text-black-50"></i>
-          Belum ada riwayat pencairan saldo.
-        </div>
-      </div>
+      </section>
     </main>
 
-    <div class="modal fade" id="modalBukti" tabindex="-1">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content custom-modal-content p-2">
-          <div class="modal-header border-0 pb-0">
-            <h5 class="modal-title fw-bold">Bukti Timbangan</h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-            ></button>
+    <!-- Modal Detail Order & Bukti Timbangan -->
+    <div class="modal fade" id="modalOrderDetail" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content custom-modal-content p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0" id="detailOrderTitle">Detail Penjemputan</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
           </div>
-          <div class="modal-body text-center">
-            <img
-              id="imgBukti"
-              src=""
-              class="img-fluid rounded-4 shadow-sm"
-              alt="Bukti Berat"
-            />
-          </div>
+          <div id="detailOrderBody"></div>
         </div>
       </div>
     </div>
 
-    <div class="modal fade" id="modalTarik" tabindex="-1">
+    <!-- Modal Jadwal Ulang -->
+    <div class="modal fade" id="modalReschedule" tabindex="-1">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content custom-modal-content p-4">
-          <div class="modal-header border-0 px-0 pt-0">
-            <h5 class="modal-title fw-bold">Pencairan Saldo</h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-            ></button>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Ubah Jadwal Penjemputan</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
           </div>
-          <div class="modal-body px-0 pb-0 text-start">
-            <div
-              class="alert alert-secondary py-3 mb-4 text-center rounded-4 border-0"
-            >
-              Saldo Aktif:
-              <strong id="infoSaldoTarik" class="text-dark fs-4 ms-2">0</strong>
-              Poin
+          <form id="formReschedule">
+            <input type="hidden" id="reschedOrderId" />
+            <div class="mb-3">
+              <label for="reschedDate" class="form-label-modern">Tanggal Baru</label>
+              <input type="date" id="reschedDate" class="form-control-modern" required />
             </div>
-            <form id="formTarik">
-              <div class="mb-4">
-                <label class="form-label text-muted small fw-bold mb-2"
-                  >Metode Pencairan</label
-                >
-
-                <input type="hidden" id="tarikMetode" required value="" />
-
-                <div class="bento-payment-grid">
-                  <div class="bento-tile" data-value="QRIS">
-                    <img
-                      src="assets/qris.png"
-                      alt="QRIS"
-                      class="payment-img-icon"
-                    />
-                    <div class="tile-title">QRIS</div>
-                  </div>
-                  <div class="bento-tile" data-value="GoPay">
-                    <img
-                      src="assets/gopay.png"
-                      alt="GoPay"
-                      class="payment-img-icon"
-                    />
-                    <div class="tile-title">GoPay</div>
-                  </div>
-                  <div class="bento-tile" data-value="OVO">
-                    <img
-                      src="assets/ovo.png"
-                      alt="OVO"
-                      class="payment-img-icon"
-                    />
-                    <div class="tile-title">OVO</div>
-                  </div>
-                  <div class="bento-tile" data-value="DANA">
-                    <img
-                      src="assets/dana.png"
-                      alt="DANA"
-                      class="payment-img-icon"
-                    />
-                    <div class="tile-title">DANA</div>
-                  </div>
-                  <div class="bento-tile" data-value="ShopeePay">
-                    <img
-                      src="assets/shopeepay.png"
-                      alt="ShopeePay"
-                      class="payment-img-icon"
-                    />
-                    <div class="tile-title">ShopeePay</div>
-                  </div>
-                  <div class="bento-tile" data-value="Transfer Bank">
-                    <i class="bi bi-bank fs-4 text-secondary"></i>
-                    <div class="tile-title">Bank</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mb-3" id="grupPilihBank" style="display: none">
-                <label class="form-label text-muted small fw-bold mb-2"
-                  >Pilih Bank</label
-                >
-                <input type="hidden" id="tarikBank" value="" />
-
-                <div class="bento-bank-grid">
-                  <div class="bento-bank-tile" data-value="BCA">
-                    <img src="assets/bca.png" alt="BCA" class="bank-img-icon" />
-                    <div class="tile-title">BCA</div>
-                  </div>
-                  <div class="bento-bank-tile" data-value="BNI">
-                    <img src="assets/bni.png" alt="BNI" class="bank-img-icon" />
-                    <div class="tile-title">BNI</div>
-                  </div>
-                  <div class="bento-bank-tile" data-value="BRI">
-                    <img src="assets/bri.png" alt="BRI" class="bank-img-icon" />
-                    <div class="tile-title">BRI</div>
-                  </div>
-                  <div class="bento-bank-tile" data-value="Mandiri">
-                    <img
-                      src="assets/mandiri.png"
-                      alt="Mandiri"
-                      class="bank-img-icon"
-                    />
-                    <div class="tile-title">Mandiri</div>
-                  </div>
-                  <div class="bento-bank-tile" data-value="BSI">
-                    <img src="assets/bsi.png" alt="BSI" class="bank-img-icon" />
-                    <div class="tile-title">BSI</div>
-                  </div>
-                  <div class="bento-bank-tile" data-value="CIMB">
-                    <img
-                      src="assets/cimb.png"
-                      alt="CIMB"
-                      class="bank-img-icon"
-                    />
-                    <div class="tile-title">CIMB</div>
-                  </div>
-                  <div class="bento-bank-tile" data-value="Danamon">
-                    <img
-                      src="assets/danamon.png"
-                      alt="Danamon"
-                      class="bank-img-icon"
-                    />
-                    <div class="tile-title">Danamon</div>
-                  </div>
-                  <div class="bento-bank-tile" data-value="Permata">
-                    <img
-                      src="assets/permata.png"
-                      alt="Permata"
-                      class="bank-img-icon"
-                    />
-                    <div class="tile-title">Permata</div>
-                  </div>
-                  <div class="bento-bank-tile" data-value="Jago">
-                    <img
-                      src="assets/jago.png"
-                      alt="Jago"
-                      class="bank-img-icon"
-                    />
-                    <div class="tile-title">Jago</div>
-                  </div>
-                  <div class="bento-bank-tile" data-value="SeaBank">
-                    <img
-                      src="assets/seabank.png"
-                      alt="SeaBank"
-                      class="bank-img-icon"
-                    />
-                    <div class="tile-title">SeaBank</div>
-                  </div>
-                  <div class="bento-bank-tile" data-value="BCA Digital">
-                    <img
-                      src="assets/bcadigital.png"
-                      alt="BCA Digital"
-                      class="bank-img-icon"
-                    />
-                    <div class="tile-title">BCA Digital</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mb-3 mt-4">
-                <label
-                  class="form-label text-muted small fw-bold"
-                  id="labelRekening"
-                  >Nomor Tujuan</label
-                >
-                <input
-                  type="text"
-                  class="form-control rounded-4 px-3 py-2"
-                  id="tarikRekening"
-                  required
-                  placeholder="Pilih metode pencairan dahulu"
-                  disabled
-                />
-              </div>
-
-              <div class="mb-3" id="opsiNominalGrup">
-                <label class="form-label text-muted small fw-bold"
-                  >Opsi Penarikan</label
-                >
-                <div class="d-flex gap-3">
-                  <div class="form-check">
-                    <input
-                      class="form-check-input"
-                      type="radio"
-                      name="opsiTarik"
-                      id="tarikKustom"
-                      value="kustom"
-                      checked
-                    />
-                    <label class="form-check-label" for="tarikKustom"
-                      >Tentukan Nominal</label
-                    >
-                  </div>
-                  <div class="form-check">
-                    <input
-                      class="form-check-input"
-                      type="radio"
-                      name="opsiTarik"
-                      id="tarikSemua"
-                      value="semua"
-                    />
-                    <label class="form-check-label" for="tarikSemua"
-                      >Tarik Semua Saldo</label
-                    >
-                  </div>
-                </div>
-              </div>
-
-              <div class="mb-4">
-                <label class="form-label text-muted small fw-bold"
-                  >Jumlah Poin (Min. 50.000)</label
-                >
-                <input
-                  type="number"
-                  class="form-control rounded-4 px-3 py-2"
-                  id="tarikJumlah"
-                  min="50000"
-                  required
-                  placeholder="50000"
-                />
-              </div>
-
-              <button
-                type="submit"
-                id="btnSubmitTarik"
-                class="btn btn-dark rounded-pill w-100 py-2 fw-semibold"
-              >
-                Kirim Permintaan
-              </button>
-            </form>
-          </div>
+            <div class="mb-4">
+              <label for="reschedSlot" class="form-label-modern">Slot Waktu Baru</label>
+              <select id="reschedSlot" class="form-select-modern" required>
+                <option value="Pagi (08:00 - 11:00)">Pagi (08:00 - 11:00 WIB)</option>
+                <option value="Siang (13:00 - 16:00)">Siang (13:00 - 16:00 WIB)</option>
+                <option value="Sore (16:00 - 18:00)">Sore (16:00 - 18:00 WIB)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-black w-100">Simpan Jadwal Baru</button>
+          </form>
         </div>
       </div>
     </div>
 
-    <div class="modal fade" id="modalQRIS" tabindex="-1">
-      <div
-        class="modal-dialog modal-dialog-centered d-flex justify-content-center"
-      >
-        <div class="modal-content qris-modal-content">
-          <div class="qris-official-card">
-            <div class="qris-top-row">
-              <div class="qris-logo-block">
-                <img src="assets/qris.png" alt="QRIS" class="qris-logo-img" />
-                <span class="qris-logo-text-official"
-                  >QR Code Standar<br />Pembayaran Nasional</span
-                >
-              </div>
-              <img src="assets/gpn.png" alt="GPN" class="gpn-logo-img" />
-            </div>
-
-            <div class="qris-merchant-details">
-              <h4>PT Kreasi Anak Baik</h4>
-              <p>NMID: ID1021093287626A01</p>
-              <p>TID: 08123456</p>
-            </div>
-
-            <div class="qris-qr-container">
-              <div class="qris-decor-left"></div>
-
-              <div class="qris-qr-box">
-                <img id="qrisImage" src="" alt="QR Code" />
+    <!-- Modal Rating & Ulasan -->
+    <div class="modal fade" id="modalReview" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal-content p-4 text-center">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Beri Rating & Ulasan</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <form id="formReview" class="text-start">
+            <input type="hidden" id="reviewOrderId" />
+            <input type="hidden" id="reviewRatingVal" value="5" />
+            <div class="text-center mb-3">
+              <div class="small text-muted mb-2">Bagaimana pelayanan kurir & mitra Bank Sampah?</div>
+              <div class="star-picker" id="starPicker">
+                <i class="bi bi-star-fill active" data-v="1"></i>
+                <i class="bi bi-star-fill active" data-v="2"></i>
+                <i class="bi bi-star-fill active" data-v="3"></i>
+                <i class="bi bi-star-fill active" data-v="4"></i>
+                <i class="bi bi-star-fill active" data-v="5"></i>
               </div>
             </div>
+            <div class="mb-3">
+              <label for="reviewComment" class="form-label-modern">Ulasan Singkat</label>
+              <textarea id="reviewComment" class="form-control-modern" rows="3" placeholder="Kurir ramah, timbangan akurat..."></textarea>
+            </div>
+            <button type="submit" class="btn-emerald w-100">Kirim Ulasan</button>
+          </form>
+        </div>
+      </div>
+    </div>
 
-            <div class="qris-footer-satu">
-              <h5>SATU QRIS UNTUK SEMUA</h5>
-              <p>Cek aplikasi penyelenggara<br />di: www.aspi-qris.id</p>
+    <!-- Modal Pencairan & Penukaran Poin (Disbursement + Voucher + Pulsa + Donasi + PIN 6-Digit) -->
+    <div class="modal fade" id="modalTarik" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content custom-modal-content p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Pencairan & Penukaran Saldo Poin</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+
+          <div class="alert alert-light border rounded-4 py-3 px-4 mb-4 d-flex justify-content-between align-items-center">
+            <span class="small text-muted">Saldo Aktif Tersedia</span>
+            <strong class="fs-4 text-success" id="infoSaldoTarik">Rp 0</strong>
+          </div>
+
+          <form id="formTarik" novalidate>
+            <div id="savedAccQuickWrap" class="mb-3 d-none">
+              <label for="savedAccSelect" class="form-label-modern">Gunakan Rekening / E-Wallet Favorit</label>
+              <select id="savedAccSelect" class="form-select-modern py-2"></select>
             </div>
 
-            <div class="qris-bottom-banner">
-              <div class="qris-print-info">
-                Dicetak oleh: Jemputin<br />
-                Versi cetak: 1.0.0
-              </div>
-              <div class="qris-decor-right">
-                <p>Cara bayar dengan QRIS:</p>
-                <div class="qris-icons-row">
-                  <div class="qris-icon-step">
-                    <i class="bi bi-phone"></i>
-                    <span>Buka Aplikasi</span>
-                  </div>
-                  <div class="qris-icon-step">
-                    <i class="bi bi-qr-code-scan"></i>
-                    <span>Scan dan Cek</span>
-                  </div>
-                  <div class="qris-icon-step">
-                    <i class="bi bi-check-circle-fill"></i>
-                    <span>Bayar</span>
-                  </div>
+            <div class="mb-3">
+              <label class="form-label-modern">Pilih Metode Pencairan / Penukaran</label>
+              <input type="hidden" id="tarikMethod" value="" />
+              <input type="hidden" id="tarikProvider" value="" />
+              <div class="bento-payment-grid">
+                <div class="bento-tile" role="button" tabindex="0" data-method="Transfer Bank" data-provider="">
+                  <i class="bi bi-bank fs-4 text-secondary"></i>
+                  <div class="tile-title">Transfer Bank</div>
+                </div>
+                <div class="bento-tile" role="button" tabindex="0" data-method="E-Wallet" data-provider="GoPay">
+                  <img src="assets/gopay.webp" alt="GoPay" class="payment-img-icon" />
+                  <div class="tile-title">GoPay</div>
+                </div>
+                <div class="bento-tile" role="button" tabindex="0" data-method="E-Wallet" data-provider="OVO">
+                  <img src="assets/ovo.webp" alt="OVO" class="payment-img-icon" />
+                  <div class="tile-title">OVO</div>
+                </div>
+                <div class="bento-tile" role="button" tabindex="0" data-method="E-Wallet" data-provider="DANA">
+                  <img src="assets/dana.webp" alt="DANA" class="payment-img-icon" />
+                  <div class="tile-title">DANA</div>
+                </div>
+                <div class="bento-tile" role="button" tabindex="0" data-method="E-Wallet" data-provider="ShopeePay">
+                  <img src="assets/shopeepay.webp" alt="ShopeePay" class="payment-img-icon" />
+                  <div class="tile-title">ShopeePay</div>
+                </div>
+                <div class="bento-tile" role="button" tabindex="0" data-method="Voucher Belanja" data-provider="Voucher EcoMart">
+                  <i class="bi bi-ticket-perforated fs-4 text-success"></i>
+                  <div class="tile-title">Voucher Belanja</div>
+                </div>
+                <div class="bento-tile" role="button" tabindex="0" data-method="Pulsa / Token PLN" data-provider="Pulsa & PLN">
+                  <i class="bi bi-lightning-charge fs-4 text-warning"></i>
+                  <div class="tile-title">Pulsa / PLN</div>
+                </div>
+                <div class="bento-tile" role="button" tabindex="0" data-method="Donasi Pohon" data-provider="LindungiHutan">
+                  <i class="bi bi-tree fs-4 text-success"></i>
+                  <div class="tile-title">Donasi Pohon</div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div class="qris-action-box">
-            <p class="text-muted small fw-medium mb-1">Total Pencairan</p>
-            <h3 class="fw-bold text-dark mb-3" id="qrisNominalShow">Rp0</h3>
-            <button
-              class="btn-qris-action-new"
-              onclick="konfirmasiSelesaiQRIS()"
-            >
-              <i class="bi bi-check-circle me-2"></i>Selesai Scan
+            <!-- Grid Bank (WebP Terkompresi) -->
+            <div class="mb-3 d-none" id="grupPilihBank">
+              <label class="form-label-modern">Pilih Bank Tujuan (Disbursement Midtrans Iris)</label>
+              <div class="bento-bank-grid">
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="BCA"><img src="assets/bca.webp" alt="BCA" class="bank-img-icon" /><div class="tile-title">BCA</div></div>
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="BNI"><img src="assets/bni.webp" alt="BNI" class="bank-img-icon" /><div class="tile-title">BNI</div></div>
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="BRI"><img src="assets/bri.webp" alt="BRI" class="bank-img-icon" /><div class="tile-title">BRI</div></div>
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="Mandiri"><img src="assets/mandiri.webp" alt="Mandiri" class="bank-img-icon" /><div class="tile-title">Mandiri</div></div>
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="BSI"><img src="assets/bsi.webp" alt="BSI" class="bank-img-icon" /><div class="tile-title">BSI</div></div>
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="CIMB"><img src="assets/cimb.webp" alt="CIMB" class="bank-img-icon" /><div class="tile-title">CIMB</div></div>
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="Danamon"><img src="assets/danamon.webp" alt="Danamon" class="bank-img-icon" /><div class="tile-title">Danamon</div></div>
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="Permata"><img src="assets/permata.webp" alt="Permata" class="bank-img-icon" /><div class="tile-title">Permata</div></div>
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="Jago"><img src="assets/jago.webp" alt="Jago" class="bank-img-icon" /><div class="tile-title">Jago</div></div>
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="SeaBank"><img src="assets/seabank.webp" alt="SeaBank" class="bank-img-icon" /><div class="tile-title">SeaBank</div></div>
+                <div class="bento-bank-tile" role="button" tabindex="0" data-bank="BCA Digital"><img src="assets/bcadigital.webp" alt="BCA Digital" class="bank-img-icon" /><div class="tile-title">BCA Digital</div></div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="tarikRekening" class="form-label-modern" id="labelRekening">Nomor Tujuan</label>
+                <input type="text" class="form-control-modern py-2" id="tarikRekening" disabled placeholder="Pilih metode dahulu" />
+              </div>
+              <div class="col-md-6">
+                <label for="tarikHolder" class="form-label-modern">Nama Penerima</label>
+                <input type="text" class="form-control-modern py-2" id="tarikHolder" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="tarikJumlah" class="form-label-modern mb-0" id="labelMinTarik">Nominal Poin (Min. Rp 50.000)</label>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="toggleTarikSemua" />
+                  <label class="form-check-label small fw-semibold" for="toggleTarikSemua">Tarik Semua Saldo</label>
+                </div>
+              </div>
+              <input type="number" class="form-control-modern py-2" id="tarikJumlah" step="1000" min="10000" required placeholder="50000" />
+              <div class="small text-muted mt-1" id="tarikSemuaNote"></div>
+            </div>
+
+            <div class="mb-4">
+              <label for="tarikPin" class="form-label-modern">Verifikasi PIN Pencairan (6 Digit)</label>
+              <input
+                type="password"
+                class="form-control-modern py-2"
+                id="tarikPin"
+                inputmode="numeric"
+                maxlength="6"
+                required
+                placeholder="Masukkan 6 digit PIN Anda (PIN akun demo: 123456)"
+              />
+            </div>
+
+            <button type="submit" id="btnSubmitTarik" class="btn-black w-100 py-3">
+              <i class="bi bi-shield-check"></i> Konfirmasi & Kirim Permintaan
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Struk Pencairan (Siap Cetak / Simpan PDF) -->
+    <div class="modal fade" id="modalReceipt" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal-content p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Bukti Transaksi Pencairan</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div id="printableReceipt" class="receipt-box mb-3"></div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-outline-modern flex-fill" data-bs-dismiss="modal">Tutup</button>
+            <button type="button" class="btn-black flex-fill" onclick="window.print()">
+              <i class="bi bi-printer"></i> Cetak / Simpan PDF
             </button>
           </div>
         </div>
       </div>
     </div>
 
+    <div id="appFooter"></div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/layout.js"></script>
     <script>
-      let saldoAktifGlobal = 0;
-      let performanceChartInstance = null;
-
-      function toggleMenu() {
-        document.getElementById("mobileMenu").classList.toggle("show-mobile");
-      }
-
-      function initChart(riwayatData) {
-        const ctx = document
-          .getElementById("performanceChart")
-          .getContext("2d");
-
-        let gradientFill = ctx.createLinearGradient(0, 0, 0, 280);
-        gradientFill.addColorStop(0, "rgba(168, 85, 247, 0.15)");
-        gradientFill.addColorStop(1, "rgba(168, 85, 247, 0)");
-
-        if (performanceChartInstance) performanceChartInstance.destroy();
-
-        let labels = [];
-        let dataBerat = [];
-
-        if (!riwayatData || riwayatData.length === 0) {
-          for (let i = 6; i >= 0; i--) {
-            let d = new Date();
-            d.setDate(d.getDate() - i);
-            labels.push(
-              d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }),
-            );
-            dataBerat.push(0);
-          }
-        } else {
-          let dataPerTanggal = {};
-          riwayatData.forEach((item) => {
-            if (dataPerTanggal[item.tanggal]) {
-              dataPerTanggal[item.tanggal] += parseFloat(item.berat);
-            } else {
-              dataPerTanggal[item.tanggal] = parseFloat(item.berat);
-            }
-          });
-
-          let sortedDates = Object.keys(dataPerTanggal).sort(
-            (a, b) => new Date(a) - new Date(b),
-          );
-          let recentDates = sortedDates.slice(-7);
-
-          recentDates.forEach((tgl) => {
-            let d = new Date(tgl);
-            labels.push(
-              d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }),
-            );
-            dataBerat.push(dataPerTanggal[tgl]);
-          });
+      (async function () {
+        const U = window.JemputinUtils;
+        const navUser = await window.JemputinLayout.initLayout("dashboard");
+        if (!navUser) {
+          U.showToast("Silakan masuk terlebih dahulu.", "warning");
+          setTimeout(() => (window.location.href = "login.html"), 500);
+          return;
         }
 
-        performanceChartInstance = new Chart(ctx, {
-          type: "bar",
-          data: {
-            labels: labels,
-            datasets: [
-              {
-                type: "line",
-                label: "Tren Setoran (Line)",
-                data: dataBerat,
-                borderColor: "#a855f7",
-                backgroundColor: gradientFill,
-                borderWidth: 3,
-                tension: 0.4,
-                fill: true,
-                pointBackgroundColor: "#fff",
-                pointBorderColor: "#a855f7",
-                pointBorderWidth: 2,
-                pointRadius: 4,
-                order: 1,
-              },
-              {
-                type: "bar",
-                label: "Volume Setoran (Bar)",
-                data: dataBerat,
-                backgroundColor: "rgba(168, 85, 247, 0.2)",
-                hoverBackgroundColor: "rgba(168, 85, 247, 0.4)",
-                borderRadius: 8,
-                barPercentage: 0.5,
-                order: 2,
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: {
-                display: true,
-                position: "top",
-                labels: {
-                  usePointStyle: true,
-                  boxWidth: 8,
-                  font: { family: "Inter", size: 12 },
+        let dashData = null;
+        let currentPeriodDays = 7;
+        let perfChart = null;
+        let compChart = null;
+
+        function setGreeting(nama) {
+          const first = (nama || "Nasabah").split(" ")[0];
+          const h = new Date().getHours();
+          const sapa = h >= 4 && h < 11 ? "Selamat Pagi," : h >= 11 && h < 15 ? "Selamat Siang," : h >= 15 && h < 18 ? "Selamat Sore," : "Selamat Malam,";
+          document.getElementById("greetingName").textContent = `${sapa} ${first}!`;
+        }
+
+        function renderPerformanceChart(pickups, days) {
+          const ctx = document.getElementById("performanceChart").getContext("2d");
+          if (perfChart) perfChart.destroy();
+
+          const donePickups = pickups.filter((p) => p.status === "Selesai");
+          const labels = [];
+          const values = [];
+          const now = new Date();
+
+          if (days === 365) {
+            // Agregasi 12 bulan kalender terakhir
+            const bucket = {};
+            for (let i = 11; i >= 0; i--) {
+              const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+              const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+              bucket[key] = { label: d.toLocaleDateString("id-ID", { month: "short", year: "2-digit" }), kg: 0 };
+            }
+            donePickups.forEach((p) => {
+              const d = U.parseLocalDate(p.pickup_date);
+              const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+              if (bucket[key]) bucket[key].kg += Number(p.actual_weight_kg ?? p.estimated_weight_kg ?? 0);
+            });
+            Object.values(bucket).forEach((b) => {
+              labels.push(b.label);
+              values.push(Number(b.kg.toFixed(2)));
+            });
+          } else {
+            // Agregasi tepat 7 atau 30 hari kalender terakhir (termasuk hari dengan 0 Kg)
+            const bucket = {};
+            for (let i = days - 1; i >= 0; i--) {
+              const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+              const key = U.toLocalISODate(d);
+              bucket[key] = { label: d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }), kg: 0 };
+            }
+            donePickups.forEach((p) => {
+              if (bucket[p.pickup_date]) {
+                bucket[p.pickup_date].kg += Number(p.actual_weight_kg ?? p.estimated_weight_kg ?? 0);
+              }
+            });
+            Object.values(bucket).forEach((b) => {
+              labels.push(b.label);
+              values.push(Number(b.kg.toFixed(2)));
+            });
+          }
+
+          const grad = ctx.createLinearGradient(0, 0, 0, 260);
+          grad.addColorStop(0, "rgba(16, 185, 129, 0.22)");
+          grad.addColorStop(1, "rgba(16, 185, 129, 0)");
+
+          perfChart = new Chart(ctx, {
+            type: "bar",
+            data: {
+              labels,
+              datasets: [
+                {
+                  type: "line",
+                  label: "Tren (Kg)",
+                  data: values,
+                  borderColor: "#059669",
+                  backgroundColor: grad,
+                  borderWidth: 2.5,
+                  tension: 0.35,
+                  fill: true,
+                  pointRadius: days > 14 ? 2 : 4,
                 },
+                {
+                  type: "bar",
+                  label: "Setoran (Kg)",
+                  data: values,
+                  backgroundColor: "rgba(16, 185, 129, 0.25)",
+                  borderRadius: 6,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: "top" } },
+              scales: {
+                y: { beginAtZero: true, grid: { color: "rgba(0,0,0,0.04)" } },
+                x: { grid: { display: false } },
               },
             },
-            scales: {
-              y: {
-                beginAtZero: true,
-                border: { display: false },
-                grid: { color: "rgba(0,0,0,0.03)", drawBorder: false },
-                ticks: { color: "#9ca3af", font: { family: "Inter" } },
-              },
-              x: {
-                border: { display: false },
-                grid: { display: false },
-                ticks: { color: "#9ca3af", font: { family: "Inter" } },
-              },
+          });
+        }
+
+        function renderCompositionChart(pickups, rates) {
+          const ctx = document.getElementById("compositionChart").getContext("2d");
+          if (compChart) compChart.destroy();
+          const totals = {};
+          pickups
+            .filter((p) => p.status === "Selesai")
+            .forEach((p) => {
+              (p.items || []).forEach((it) => {
+                const kg = Number(it.actual_kg ?? it.estimated_kg ?? 0);
+                totals[it.category] = (totals[it.category] || 0) + kg;
+              });
+            });
+          const entries = Object.entries(totals);
+          const colorMap = Object.fromEntries((rates || []).map((r) => [r.category, r.color]));
+          const labels = entries.length ? entries.map((e) => e[0]) : ["Belum ada data"];
+          const data = entries.length ? entries.map((e) => Number(e[1].toFixed(2))) : [1];
+          const colors = entries.length ? entries.map((e) => colorMap[e[0]] || "#10b981") : ["#e5e7eb"];
+
+          compChart = new Chart(ctx, {
+            type: "doughnut",
+            data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 0 }] },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: "66%",
+              plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } } },
             },
-          },
-        });
-      }
-
-      function getStyleJenis(jenis) {
-        if (jenis === "Plastik") return { color: "#0284c7", bg: "#e0f2fe" };
-        if (jenis === "Kardus") return { color: "#b45309", bg: "#fef3c7" };
-        if (jenis === "Elektronik") return { color: "#e11d48", bg: "#ffe4e6" };
-        return { color: "#475569", bg: "#f1f5f9" };
-      }
-
-      function muatDataDashboard() {
-        let activeUser = JSON.parse(localStorage.getItem("currentUser"));
-        if (!activeUser) {
-          alert("Silakan login terlebih dahulu.");
-          window.location.href = "login.html";
-          return;
+          });
         }
 
-        let namaLengkap = activeUser.nama || "Pengguna";
-        let firstName = namaLengkap.split(" ")[0];
-
-        const jam = new Date().getHours();
-        let sapaan = "Halo";
-
-        if (jam >= 4 && jam < 11) {
-          sapaan = "Selamat Pagi,";
-        } else if (jam >= 11 && jam < 15) {
-          sapaan = "Selamat Siang,";
-        } else if (jam >= 15 && jam < 18) {
-          sapaan = "Selamat Sore,";
-        } else {
-          sapaan = "Selamat Malam,";
-        }
-
-        document.getElementById("greetingName").innerText =
-          sapaan + " " + firstName + "! ✨";
-
-        document.getElementById("namaUserUI").innerText = namaLengkap;
-        document.getElementById("avatarInisial").innerText = namaLengkap
-          .trim()
-          .substring(0, 2)
-          .toUpperCase();
-
-        let riwayat = JSON.parse(localStorage.getItem("riwayatSampah")) || [];
-        initChart(riwayat);
-
-        let totalPlastik = 0,
-          totalKardus = 0,
-          totalElektronik = 0,
-          totalBeratSiswa = 0;
-        const listBody = document.getElementById("historyList");
-        listBody.innerHTML = "";
-
-        if (riwayat.length === 0) {
-          document.getElementById("pesanKosong").style.display = "block";
-        } else {
-          document.getElementById("pesanKosong").style.display = "none";
-          riwayat
-            .slice()
-            .reverse()
-            .forEach((item) => {
-              if (item.jenis === "Plastik") totalPlastik += item.berat;
-              else if (item.jenis === "Kardus") totalKardus += item.berat;
-              else if (item.jenis === "Elektronik")
-                totalElektronik += item.berat;
-
-              totalBeratSiswa += item.berat;
-              let style = getStyleJenis(item.jenis);
-              let tglObj = new Date(item.tanggal);
-              let tglRapi = tglObj.toLocaleDateString("id-ID", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              });
-
-              let row = document.createElement("div");
-              row.className = "list-row";
-              row.innerHTML = `
-              <div class="col-lokasi">
-                <strong>${item.lokasi}</strong>
-                <small>${tglRapi}</small>
+        function renderCalculator(rates) {
+          const grid = document.getElementById("calcInputsGrid");
+          grid.innerHTML = rates
+            .map(
+              (r, i) => `
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 border bg-light-subtle">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="small">${U.escapeHTML(r.category)}</strong>
+                  <span class="small text-success fw-semibold">${U.formatRupiah(r.points_per_kg)}/${U.escapeHTML(r.unit)}</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <input type="range" class="form-range calc-range" min="0" max="30" step="0.5" value="${i === 0 ? 5 : i === 1 ? 3 : 0}" data-idx="${i}" aria-label="Slider ${U.escapeHTML(r.category)}" />
+                  <input type="number" class="form-control form-control-sm rounded-3 calc-num" style="width:72px;" min="0" max="500" step="0.5" value="${i === 0 ? 5 : i === 1 ? 3 : 0}" data-idx="${i}" aria-label="Berat ${U.escapeHTML(r.category)}" />
+                </div>
               </div>
-              <div class="col-jenis">
-                <span class="modern-status-badge" style="color: ${style.color}; background-color: ${style.bg};">
-                  <i class="bi bi-circle-fill" style="font-size: 6px;"></i> ${item.jenis}
-                </span>
-              </div>
-              <div class="col-berat">${item.berat} Kg</div>
-              <div class="col-aksi">
-                <button class="btn-outline-modern" onclick="lihatBukti('${item.bukti}')">
-                  See Details <i class="bi bi-chevron-right ms-1"></i>
-                </button>
-              </div>
-            `;
-              listBody.appendChild(row);
+            </div>`
+            )
+            .join("");
+
+          function updateCalc() {
+            let kg = 0, pts = 0, co2 = 0;
+            grid.querySelectorAll(".calc-num").forEach((inp) => {
+              const r = rates[Number(inp.dataset.idx)];
+              const v = Math.max(0, parseFloat(inp.value) || 0);
+              kg += v;
+              pts += Math.round(v * r.points_per_kg);
+              co2 += v * r.co2_per_kg;
             });
-        }
+            document.getElementById("calcOutPoints").textContent = U.formatRupiah(pts);
+            document.getElementById("calcOutKg").textContent = `${U.formatNumber(kg, 1)} Kg`;
+            document.getElementById("calcOutCo2").textContent = `${U.formatNumber(co2, 1)} Kg CO₂`;
+            document.getElementById("calcOutTrees").textContent = `${U.formatNumber(co2 / 21.7, 2)} pohon/tahun`;
+            document.getElementById("calcOutKm").textContent = `${U.formatNumber(co2 * 4.5, 1)} km`;
+          }
 
-        let totalPoinKotor =
-          totalPlastik * 500 + totalKardus * 200 + totalElektronik * 1000;
-        let totalCo2 =
-          totalPlastik * 1.5 + totalKardus * 0.8 + totalElektronik * 2.0;
-        let totalPenarikan =
-          parseFloat(localStorage.getItem("totalPenarikanPoin")) || 0;
-
-        saldoAktifGlobal = totalPoinKotor - totalPenarikan;
-        if (saldoAktifGlobal < 0) saldoAktifGlobal = 0;
-
-        document.getElementById("totalPoinUI").innerText =
-          saldoAktifGlobal.toLocaleString("id-ID");
-        document.getElementById("totalBeratUI").innerText =
-          totalBeratSiswa.toLocaleString("id-ID");
-        document.getElementById("co2Result").innerText = totalCo2.toFixed(1);
-
-        let riwayatTarik =
-          JSON.parse(localStorage.getItem("riwayatPencairan")) || [];
-        const listTarik = document.getElementById("historyPencairanList");
-        listTarik.innerHTML = "";
-
-        if (riwayatTarik.length === 0) {
-          document.getElementById("pesanKosongPencairan").style.display =
-            "block";
-        } else {
-          document.getElementById("pesanKosongPencairan").style.display =
-            "none";
-          riwayatTarik
-            .slice()
-            .reverse()
-            .forEach((item) => {
-              let tglObj = new Date(item.tanggal);
-              let tglRapi = tglObj.toLocaleDateString("id-ID", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-              });
-
-              let row = document.createElement("div");
-              row.className = "list-row";
-              row.innerHTML = `
-              <div class="col-lokasi">
-                <strong>${tglRapi}</strong>
-              </div>
-              <div class="col-jenis">
-                <span class="modern-status-badge" style="color: #0f172a; background-color: #f1f5f9;">
-                  <i class="bi bi-wallet2" style="font-size: 10px; margin-right: 4px;"></i> ${item.metode}
-                </span>
-              </div>
-              <div class="col-berat text-danger fw-bold">- Rp ${item.nominal.toLocaleString("id-ID")}</div>
-              <div class="col-aksi">
-                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-semibold">Berhasil</span>
-              </div>
-            `;
-              listTarik.appendChild(row);
+          grid.querySelectorAll(".calc-range").forEach((sl) => {
+            sl.addEventListener("input", () => {
+              grid.querySelector(`.calc-num[data-idx="${sl.dataset.idx}"]`).value = sl.value;
+              updateCalc();
             });
-        }
-      }
-
-      function resetData() {
-        if (confirm("Yakin ingin menghapus riwayat penjemputan?")) {
-          localStorage.removeItem("riwayatSampah");
-          localStorage.removeItem("totalPenarikanPoin");
-          muatDataDashboard();
-        }
-      }
-
-      function resetDataPencairan() {
-        if (confirm("Yakin ingin menghapus riwayat pencairan?")) {
-          localStorage.removeItem("riwayatPencairan");
-          muatDataDashboard();
-        }
-      }
-
-      function logout() {
-        if (confirm("Keluar dari akun?")) {
-          localStorage.removeItem("currentUser");
-          window.location.href = "login.html";
-        }
-      }
-
-      function lihatBukti(foto) {
-        if (!foto || foto === "undefined") {
-          alert("Tidak ada foto.");
-          return;
-        }
-        document.getElementById("imgBukti").src = foto;
-        new bootstrap.Modal(document.getElementById("modalBukti")).show();
-      }
-
-      function bukaModalTarik() {
-        document.getElementById("infoSaldoTarik").innerText =
-          saldoAktifGlobal.toLocaleString("id-ID");
-        document.getElementById("formTarik").reset();
-
-        document.getElementById("tarikKustom").checked = true;
-        document.getElementById("tarikJumlah").disabled = false;
-
-        document
-          .querySelectorAll(".bento-tile")
-          .forEach((tile) => tile.classList.remove("active"));
-        document.getElementById("tarikMetode").value = "";
-
-        document
-          .querySelectorAll(".bento-bank-tile")
-          .forEach((tile) => tile.classList.remove("active"));
-        document.getElementById("tarikBank").value = "";
-
-        aturFormPencairan();
-        new bootstrap.Modal(document.getElementById("modalTarik")).show();
-      }
-
-      function aturFormPencairan() {
-        let met = document.getElementById("tarikMetode").value;
-        let grp = document.getElementById("grupPilihBank");
-        let lbl = document.getElementById("labelRekening");
-        let rkn = document.getElementById("tarikRekening");
-
-        if (!met) {
-          grp.style.display = "none";
-          rkn.disabled = true;
-          rkn.placeholder = "Pilih metode pencairan dahulu";
-          return;
+          });
+          grid.querySelectorAll(".calc-num").forEach((num) => {
+            num.addEventListener("input", () => {
+              const sl = grid.querySelector(`.calc-range[data-idx="${num.dataset.idx}"]`);
+              sl.value = Math.min(30, parseFloat(num.value) || 0);
+              updateCalc();
+            });
+          });
+          updateCalc();
         }
 
-        rkn.disabled = false;
-
-        if (met === "Transfer Bank") {
-          grp.style.display = "block";
-          lbl.innerText = "Nomor Rekening Tujuan";
-          rkn.placeholder = "Contoh: 1234567890";
-        } else if (met === "QRIS") {
-          grp.style.display = "none";
-          lbl.innerText = "ID Merchant QRIS / No. HP Terdaftar QRIS";
-          rkn.placeholder = "Contoh: ID10203040506 atau 08123456789";
-        } else {
-          grp.style.display = "none";
-          lbl.innerText = `Nomor HP / Akun ${met}`;
-          rkn.placeholder = "Contoh: 08123456789";
+        function renderStepper(status) {
+          const steps = ["Menunggu", "Ditugaskan", "Menuju Lokasi", "Timbang", "Selesai"];
+          const meta = U.getStatusMeta(status);
+          if (meta.step < 0) {
+            return `<div class="small text-danger mt-2"><i class="bi bi-x-circle me-1"></i>Status: <strong>${U.escapeHTML(status)}</strong></div>`;
+          }
+          return `
+            <div class="order-stepper">
+              ${steps
+                .map((lbl, idx) => {
+                  const cls = idx < meta.step ? "done" : idx === meta.step ? "current" : "";
+                  return `
+                  <div class="stepper-step ${cls}">
+                    <div class="stepper-dot">${idx < meta.step ? '<i class="bi bi-check"></i>' : idx + 1}</div>
+                    <div class="stepper-label">${lbl}</div>
+                  </div>`;
+                })
+                .join("")}
+            </div>`;
         }
-      }
 
-      document.querySelectorAll(".bento-tile").forEach((tile) => {
-        tile.addEventListener("click", function () {
-          document
-            .querySelectorAll(".bento-tile")
-            .forEach((t) => t.classList.remove("active"));
-          this.classList.add("active");
+        function renderPickups(pickups) {
+          const el = document.getElementById("historyList");
+          if (!pickups.length) {
+            el.innerHTML = `<div class="text-center text-muted py-5 small"><i class="bi bi-inbox fs-1 d-block opacity-25 mb-2"></i>Belum ada riwayat penjemputan. Yuk buat jadwal pertamamu!</div>`;
+            return;
+          }
+          el.innerHTML = pickups
+            .map((p) => {
+              const st = U.getStatusMeta(p.status);
+              const itemSummary = (p.items || [])
+                .map((it) => `${U.escapeHTML(it.category)} (${U.formatNumber(it.actual_kg ?? it.estimated_kg, 1)} Kg)`)
+                .join(", ");
+              const canModify = ["Menunggu Konfirmasi", "Kurir Ditugaskan"].includes(p.status);
+              const canReview = p.status === "Selesai" && !p.review;
+              const weightLabel =
+                p.actual_weight_kg !== null && p.actual_weight_kg !== undefined
+                  ? `${U.formatNumber(p.actual_weight_kg, 1)} Kg (Aktual)`
+                  : `${U.formatNumber(p.estimated_weight_kg, 1)} Kg (Estimasi)`;
+              const ptsLabel =
+                p.status === "Selesai"
+                  ? `<span class="text-success fw-bold">+${U.formatRupiah(p.actual_points)}</span>`
+                  : `<span class="text-muted">Est. ${U.formatRupiah(p.estimated_points)}</span>`;
 
-          let nilaiMetode = this.getAttribute("data-value");
-          document.getElementById("tarikMetode").value = nilaiMetode;
-          aturFormPencairan();
+              return `
+                <div class="order-card">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                    <div>
+                      <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                        <strong>${U.escapeHTML(p.order_code)}</strong>
+                        <span class="badge-pill-soft ${st.badge}"><i class="bi ${st.icon}"></i> ${U.escapeHTML(p.status)}</span>
+                      </div>
+                      <div class="small text-muted">
+                        <i class="bi bi-building me-1"></i>${U.escapeHTML(p.partner_name)} •
+                        <i class="bi bi-calendar3 mx-1"></i>${U.formatDateID(p.pickup_date)} (${U.escapeHTML(p.time_slot)})
+                      </div>
+                      <div class="small mt-1">${itemSummary} — <strong>${weightLabel}</strong></div>
+                    </div>
+                    <div class="text-md-end">
+                      <div>${ptsLabel}</div>
+                      <div class="d-flex flex-wrap gap-1 mt-2 justify-content-md-end">
+                        <button type="button" class="btn-outline-modern py-1 px-3 small btn-detail-order" data-id="${p.id}">Detail & Foto</button>
+                        ${canModify ? `<button type="button" class="btn-outline-modern py-1 px-3 small btn-resched-order" data-id="${p.id}">Ubah Jadwal</button>` : ""}
+                        ${canModify ? `<button type="button" class="btn-outline-modern py-1 px-3 small text-danger border-danger-subtle btn-cancel-order" data-id="${p.id}">Batalkan</button>` : ""}
+                        ${canReview ? `<button type="button" class="btn-emerald py-1 px-3 small btn-review-order" data-id="${p.id}"><i class="bi bi-star"></i> Beri Rating</button>` : ""}
+                        ${p.review ? `<span class="badge-pill-soft badge-soft-warning"><i class="bi bi-star-fill"></i> ${p.review.rating}/5</span>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                  ${renderStepper(p.status)}
+                </div>`;
+            })
+            .join("");
+
+          // Event listener aman (tanpa inline onclick XSS / base64)
+          el.querySelectorAll(".btn-detail-order").forEach((b) => {
+            b.addEventListener("click", () => openOrderDetail(Number(b.dataset.id)));
+          });
+          el.querySelectorAll(".btn-resched-order").forEach((b) => {
+            b.addEventListener("click", () => {
+              const p = dashData.pickups.find((x) => x.id === Number(b.dataset.id));
+              document.getElementById("reschedOrderId").value = p.id;
+              const dt = document.getElementById("reschedDate");
+              dt.min = U.toLocalISODate(new Date());
+              dt.value = p.pickup_date >= dt.min ? p.pickup_date : dt.min;
+              document.getElementById("reschedSlot").value = p.time_slot;
+              bootstrap.Modal.getOrCreateInstance(document.getElementById("modalReschedule")).show();
+            });
+          });
+          el.querySelectorAll(".btn-cancel-order").forEach((b) => {
+            b.addEventListener("click", async () => {
+              const ok = await U.showConfirmModal("Batalkan Penjemputan?", "Order yang dibatalkan tidak akan dijemput oleh kurir.", {
+                confirmText: "Ya, Batalkan",
+                danger: true,
+              });
+              if (!ok) return;
+              try {
+                await window.JemputinAPI.cancelPickup(Number(b.dataset.id), "Dibatalkan oleh nasabah");
+                U.showToast("Order berhasil dibatalkan.", "info");
+                loadDashboard();
+              } catch (err) {
+                U.showToast(err.message, "error");
+              }
+            });
+          });
+          el.querySelectorAll(".btn-review-order").forEach((b) => {
+            b.addEventListener("click", () => {
+              document.getElementById("reviewOrderId").value = b.dataset.id;
+              document.getElementById("reviewComment").value = "";
+              setStars(5);
+              bootstrap.Modal.getOrCreateInstance(document.getElementById("modalReview")).show();
+            });
+          });
+        }
+
+        function openOrderDetail(id) {
+          const p = dashData.pickups.find((x) => x.id === id);
+          if (!p) return;
+          document.getElementById("detailOrderTitle").textContent = `Detail Order ${p.order_code}`;
+          const rows = (p.items || [])
+            .map(
+              (it) => `
+            <tr>
+              <td>${U.escapeHTML(it.category)}</td>
+              <td>${U.formatNumber(it.estimated_kg, 2)} Kg</td>
+              <td>${it.actual_kg !== null && it.actual_kg !== undefined ? U.formatNumber(it.actual_kg, 2) + " Kg" : "-"}</td>
+              <td class="text-end">${U.formatRupiah(it.points_rate)}/Kg</td>
+            </tr>`
+            )
+            .join("");
+
+          const userImg = p.user_photo_url
+            ? `<img src="${U.escapeHTML(p.user_photo_url)}" alt="Foto nasabah" class="img-fluid rounded-4 border" style="max-height:220px;object-fit:cover;" />`
+            : `<div class="p-4 rounded-4 bg-light text-muted small text-center">Foto timbangan awal tidak tersedia (data demo)</div>`;
+          const courierImg = p.courier_photo_url
+            ? `<img src="${U.escapeHTML(p.courier_photo_url)}" alt="Foto kurir" class="img-fluid rounded-4 border" style="max-height:220px;object-fit:cover;" />`
+            : `<div class="p-4 rounded-4 bg-light text-muted small text-center">Belum ada foto verifikasi kurir</div>`;
+
+          document.getElementById("detailOrderBody").innerHTML = `
+            <div class="row g-2 small mb-3">
+              <div class="col-md-6"><strong>Mitra:</strong> ${U.escapeHTML(p.partner_name)}</div>
+              <div class="col-md-6"><strong>Kurir:</strong> ${U.escapeHTML(p.courier_name || "Belum ditugaskan")}</div>
+              <div class="col-12"><strong>Alamat Jemput:</strong> ${U.escapeHTML(p.pickup_address)}</div>
+              ${p.notes ? `<div class="col-12"><strong>Catatan:</strong> ${U.escapeHTML(p.notes)}</div>` : ""}
+              ${p.cancel_reason ? `<div class="col-12 text-danger"><strong>Alasan Batal/Tolak:</strong> ${U.escapeHTML(p.cancel_reason)}</div>` : ""}
+            </div>
+            <div class="table-responsive mb-3">
+              <table class="table table-sm align-middle small">
+                <thead><tr><th>Kategori</th><th>Estimasi</th><th>Aktual Kurir</th><th class="text-end">Tarif</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6"><div class="small fw-semibold mb-1">Foto Timbangan Nasabah</div>${userImg}</div>
+              <div class="col-md-6"><div class="small fw-semibold mb-1">Foto Verifikasi Kurir</div>${courierImg}</div>
+            </div>
+          `;
+          bootstrap.Modal.getOrCreateInstance(document.getElementById("modalOrderDetail")).show();
+        }
+
+        function renderWithdrawals(list) {
+          const el = document.getElementById("historyPencairanList");
+          if (!list.length) {
+            el.innerHTML = `<div class="text-center text-muted py-5 small"><i class="bi bi-wallet2 fs-1 d-block opacity-25 mb-2"></i>Belum ada riwayat pencairan atau penukaran poin.</div>`;
+            return;
+          }
+          el.innerHTML = `
+            <div class="table-responsive">
+              <table class="table align-middle small mb-0">
+                <thead>
+                  <tr class="text-muted">
+                    <th>Tanggal & Ref</th>
+                    <th>Metode & Tujuan</th>
+                    <th>Nominal</th>
+                    <th>Status</th>
+                    <th class="text-end">Bukti</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${list
+                    .map((w) => {
+                      const cls = w.status === "Berhasil" ? "badge-soft-success" : w.status === "Ditolak" ? "badge-soft-danger" : "badge-soft-warning";
+                      return `
+                      <tr>
+                        <td>
+                          <div class="fw-semibold">${U.formatDateTimeID(w.created_at)}</div>
+                          <div class="text-muted" style="font-size:0.75rem;">${U.escapeHTML(w.ref_code)}</div>
+                        </td>
+                        <td>
+                          <div class="fw-semibold">${U.escapeHTML(w.method)} • ${U.escapeHTML(w.provider)}</div>
+                          <div class="text-muted" style="font-size:0.78rem;">${U.escapeHTML(w.account_number_masked)} (${U.escapeHTML(w.account_holder)})</div>
+                        </td>
+                        <td class="fw-bold text-danger">- ${U.formatRupiah(w.amount)}</td>
+                        <td><span class="badge-pill-soft ${cls}">${U.escapeHTML(w.status)}</span></td>
+                        <td class="text-end">
+                          <button type="button" class="btn-outline-modern py-1 px-3 small btn-show-receipt" data-id="${w.id}">
+                            <i class="bi bi-receipt"></i> Struk
+                          </button>
+                        </td>
+                      </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>`;
+
+          el.querySelectorAll(".btn-show-receipt").forEach((b) => {
+            b.addEventListener("click", () => {
+              const w = dashData.withdrawals.find((x) => x.id === Number(b.dataset.id));
+              if (!w) return;
+              document.getElementById("printableReceipt").innerHTML = `
+                <div class="text-center border-bottom pb-3 mb-3">
+                  <div class="fw-bold fs-5"><i class="bi bi-recycle text-success me-1"></i>Jemputin</div>
+                  <div class="small text-muted">Struk Resmi Pencairan / Penukaran Poin</div>
+                </div>
+                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Kode Referensi</span><strong>${U.escapeHTML(w.ref_code)}</strong></div>
+                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Waktu Transaksi</span><span>${U.formatDateTimeID(w.created_at)}</span></div>
+                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Metode</span><span>${U.escapeHTML(w.method)} (${U.escapeHTML(w.provider)})</span></div>
+                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Tujuan</span><span>${U.escapeHTML(w.account_number_masked)}</span></div>
+                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Penerima</span><span>${U.escapeHTML(w.account_holder)}</span></div>
+                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Gateway</span><span>${U.escapeHTML(w.gateway)}</span></div>
+                <div class="d-flex justify-content-between small py-1"><span class="text-muted">Status</span><strong>${U.escapeHTML(w.status)}</strong></div>
+                <div class="d-flex justify-content-between fs-5 fw-bold border-top mt-3 pt-3"><span>Total Nilai</span><span class="text-success">${U.formatRupiah(w.amount)}</span></div>
+                <div class="small text-muted mt-2 text-center">${U.escapeHTML(w.note || "")}</div>
+              `;
+              bootstrap.Modal.getOrCreateInstance(document.getElementById("modalReceipt")).show();
+            });
+          });
+        }
+
+        function renderGamification(data) {
+          const s = data.summary;
+          const tier = U.getUserTier(s.total_weight_kg);
+          document.getElementById("tierNameUI").innerHTML = `<i class="bi ${tier.icon} me-2" style="color:${tier.color};"></i>${tier.name}`;
+          document.getElementById("tierNextUI").textContent = tier.nextKg
+            ? `${U.formatNumber(s.total_weight_kg, 1)} / ${tier.nextKg} Kg menuju level berikutnya`
+            : "Anda telah mencapai level tertinggi!";
+          document.getElementById("tierProgressBar").style.width = `${tier.progress}%`;
+          document.getElementById("streakUI").textContent = s.streak_weeks || 1;
+          document.getElementById("referralCodeUI").textContent = s.referral_code || "-";
+
+          const badges = [];
+          if (s.completed_orders >= 1) badges.push({ label: "Pilah Pemula", icon: "bi-check-circle" });
+          if (s.total_co2_kg >= 20) badges.push({ label: "Pahlawan Karbon 20Kg+", icon: "bi-cloud-check" });
+          if (s.streak_weeks >= 3) badges.push({ label: "Eco Streak 3+ Minggu", icon: "bi-fire" });
+          if (data.quiz_passed >= 1) badges.push({ label: "Juara Kuis Edukasi", icon: "bi-mortarboard" });
+          document.getElementById("badgesContainer").innerHTML = badges.length
+            ? badges.map((b) => `<span class="badge bg-white bg-opacity-10 text-white fw-normal px-3 py-2 rounded-pill"><i class="bi ${b.icon} text-success me-1"></i>${b.label}</span>`).join("")
+            : `<span class="small text-white-50">Selesaikan setoran atau kuis edukasi untuk membuka lencana.</span>`;
+
+          document.getElementById("leaderboardList").innerHTML = (data.leaderboard || [])
+            .slice(0, 5)
+            .map(
+              (lb, idx) => `
+            <div class="d-flex justify-content-between align-items-center p-2 rounded-3 mb-2 ${lb.is_me ? "bg-success-subtle border border-success-subtle" : "bg-light"}">
+              <div class="d-flex align-items-center gap-2">
+                <span class="fw-bold text-muted" style="width:20px;">#${idx + 1}</span>
+                <div>
+                  <div class="fw-semibold small">${U.escapeHTML(lb.nama)} ${lb.is_me ? '<span class="badge bg-success ms-1">Anda</span>' : ""}</div>
+                  <div class="text-muted" style="font-size:0.72rem;">CO₂ ${U.formatNumber(lb.total_co2, 1)} Kg • Streak ${lb.streak_weeks}m</div>
+                </div>
+              </div>
+              <strong class="small text-success">${U.formatNumber(lb.total_kg, 1)} Kg</strong>
+            </div>`
+            )
+            .join("");
+        }
+
+        async function loadDashboard() {
+          try {
+            dashData = await window.JemputinAPI.getDashboard();
+            const s = dashData.summary;
+            setGreeting(dashData.user.nama);
+            document.getElementById("totalPoinUI").textContent = U.formatRupiah(s.active_balance);
+            document.getElementById("bonusPoinInfo").textContent = `Bonus kuis & referral: ${U.formatRupiah(s.bonus_points)}`;
+            document.getElementById("pendingPoinUI").textContent = U.formatRupiah(s.pending_points);
+            document.getElementById("pendingOrderInfo").textContent = `${s.pending_orders} order dalam proses`;
+            document.getElementById("totalBeratUI").textContent = U.formatNumber(s.total_weight_kg, 1);
+            document.getElementById("completedOrderInfo").textContent = `${s.completed_orders} penjemputan selesai`;
+            document.getElementById("co2Result").textContent = U.formatNumber(s.total_co2_kg, 1);
+            document.getElementById("treeEquivInfo").textContent = `≈ ${U.formatNumber(s.total_co2_kg / 21.7, 1)} pohon dewasa/tahun`;
+
+            renderGamification(dashData);
+            renderPerformanceChart(dashData.pickups, currentPeriodDays);
+            renderCompositionChart(dashData.pickups, dashData.rates);
+            renderCalculator(dashData.rates);
+            renderPickups(dashData.pickups);
+            renderWithdrawals(dashData.withdrawals);
+          } catch (err) {
+            U.showToast(err.message, "error");
+          }
+        }
+
+        // Filter periode grafik nyata
+        document.getElementById("chartPeriodGroup").querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#chartPeriodGroup button").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentPeriodDays = Number(btn.dataset.days);
+            if (dashData) renderPerformanceChart(dashData.pickups, currentPeriodDays);
+          });
         });
-      });
 
-      document.querySelectorAll(".bento-bank-tile").forEach((tile) => {
-        tile.addEventListener("click", function () {
-          document
-            .querySelectorAll(".bento-bank-tile")
-            .forEach((t) => t.classList.remove("active"));
-          this.classList.add("active");
-
-          let nilaiBank = this.getAttribute("data-value");
-          document.getElementById("tarikBank").value = nilaiBank;
-        });
-      });
-
-      document.querySelectorAll('input[name="opsiTarik"]').forEach((radio) => {
-        radio.addEventListener("change", function () {
-          let inputJumlah = document.getElementById("tarikJumlah");
-          if (this.value === "semua") {
-            inputJumlah.value = saldoAktifGlobal;
-            inputJumlah.disabled = true;
-          } else {
-            inputJumlah.value = "";
-            inputJumlah.disabled = false;
+        // Copy referral
+        document.getElementById("btnCopyRef").addEventListener("click", async () => {
+          const code = document.getElementById("referralCodeUI").textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            U.showToast(`Kode referral ${code} disalin!`, "success");
+          } catch (_) {
+            U.showToast(`Kode referral Anda: ${code}`, "info");
           }
         });
-      });
 
-      function prosesPotongSaldo(jml, metode) {
-        let sblm = parseFloat(localStorage.getItem("totalPenarikanPoin")) || 0;
-        localStorage.setItem("totalPenarikanPoin", sblm + jml);
-
-        let riwayatTarik =
-          JSON.parse(localStorage.getItem("riwayatPencairan")) || [];
-        riwayatTarik.push({
-          tanggal: new Date().toISOString(),
-          metode: metode,
-          nominal: jml,
-          status: "Berhasil",
-        });
-        localStorage.setItem("riwayatPencairan", JSON.stringify(riwayatTarik));
-
-        muatDataDashboard();
-      }
-
-      document
-        .getElementById("formTarik")
-        .addEventListener("submit", function (e) {
+        // Reschedule submit
+        document.getElementById("formReschedule").addEventListener("submit", async (e) => {
           e.preventDefault();
-
-          let met = document.getElementById("tarikMetode").value;
-          if (!met)
-            return alert("Silakan pilih metode pencairan terlebih dahulu.");
-
-          if (met === "Transfer Bank") {
-            let bnk = document.getElementById("tarikBank").value;
-            if (!bnk) return alert("Silakan pilih bank terlebih dahulu.");
-          }
-
-          let rekening = document.getElementById("tarikRekening").value.trim();
-          if (!rekening) return alert("Nomor tujuan tidak boleh kosong.");
-
-          let isValidRekening = false;
-          let pesanError = "";
-
-          if (["GoPay", "OVO", "DANA", "ShopeePay"].includes(met)) {
-            const regexHP = /^(08|628)[0-9]{8,11}$/;
-            if (!regexHP.test(rekening)) {
-              pesanError = `Nomor ${met} tidak valid. Pastikan hanya angka, diawali 08/628, dan berisi 10-14 digit.`;
-            } else {
-              isValidRekening = true;
-            }
-          } else if (met === "Transfer Bank") {
-            const regexRekening = /^[0-9]{10,16}$/;
-            if (!regexRekening.test(rekening)) {
-              pesanError =
-                "Nomor Rekening tidak valid. Pastikan hanya berisi 10-16 digit angka.";
-            } else {
-              isValidRekening = true;
-            }
-          } else if (met === "QRIS") {
-            const regexQris = /^[a-zA-Z0-9]{10,19}$/;
-            if (!regexQris.test(rekening)) {
-              pesanError =
-                "ID/Nomor QRIS tidak valid. Pastikan berisi 10-19 karakter huruf atau angka (tanpa spasi/simbol).";
-            } else {
-              isValidRekening = true;
-            }
-          }
-
-          if (!isValidRekening) {
-            return alert(pesanError);
-          }
-
-          let inputJumlah = document.getElementById("tarikJumlah");
-          let jml = parseFloat(inputJumlah.value);
-
-          if (isNaN(jml) || jml < 50000)
-            return alert("Minimal penarikan 50.000 poin");
-          if (jml > saldoAktifGlobal)
-            return alert("Saldo poin tidak mencukupi");
-
-          let btn = document.getElementById("btnSubmitTarik");
-          btn.innerHTML = "Memproses...";
-          btn.disabled = true;
-
-          if (met === "QRIS") {
-            setTimeout(() => {
-              bootstrap.Modal.getInstance(
-                document.getElementById("modalTarik"),
-              ).hide();
-              btn.innerHTML = "Kirim Permintaan";
-              btn.disabled = false;
-
-              let qrisUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=Tarik-Jemputin-${jml}`;
-              document.getElementById("qrisImage").src = qrisUrl;
-              document.getElementById("qrisNominalShow").innerText =
-                "IDR " + jml.toLocaleString("id-ID");
-
-              window.pendingWithdrawal = jml;
-
-              new bootstrap.Modal(document.getElementById("modalQRIS")).show();
-            }, 800);
-          } else {
-            setTimeout(() => {
-              prosesPotongSaldo(jml, met);
-              alert(`Berhasil dicairkan ke ${met}!`);
-
-              bootstrap.Modal.getInstance(
-                document.getElementById("modalTarik"),
-              ).hide();
-              btn.innerHTML = "Kirim Permintaan";
-              btn.disabled = false;
-            }, 1500);
+          try {
+            await window.JemputinAPI.reschedulePickup(
+              document.getElementById("reschedOrderId").value,
+              document.getElementById("reschedDate").value,
+              document.getElementById("reschedSlot").value
+            );
+            bootstrap.Modal.getInstance(document.getElementById("modalReschedule")).hide();
+            U.showToast("Jadwal penjemputan diperbarui.", "success");
+            loadDashboard();
+          } catch (err) {
+            U.showToast(err.message, "error");
           }
         });
 
-      function konfirmasiSelesaiQRIS() {
-        if (window.pendingWithdrawal) {
-          prosesPotongSaldo(window.pendingWithdrawal, "QRIS");
-          window.pendingWithdrawal = 0;
+        // Star picker & Review submit
+        function setStars(val) {
+          document.getElementById("reviewRatingVal").value = val;
+          document.querySelectorAll("#starPicker i").forEach((ic) => {
+            ic.classList.toggle("active", Number(ic.dataset.v) <= val);
+          });
         }
-        alert("Scan berhasil! Saldo telah masuk ke E-Wallet/Bank Anda.");
-        bootstrap.Modal.getInstance(
-          document.getElementById("modalQRIS"),
-        ).hide();
-      }
+        document.querySelectorAll("#starPicker i").forEach((ic) => {
+          ic.addEventListener("click", () => setStars(Number(ic.dataset.v)));
+        });
+        document.getElementById("formReview").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            const res = await window.JemputinAPI.submitReview(
+              document.getElementById("reviewOrderId").value,
+              Number(document.getElementById("reviewRatingVal").value),
+              document.getElementById("reviewComment").value.trim()
+            );
+            bootstrap.Modal.getInstance(document.getElementById("modalReview")).hide();
+            U.showToast(res.message, "success");
+            loadDashboard();
+          } catch (err) {
+            U.showToast(err.message, "error");
+          }
+        });
 
-      window.onload = muatDataDashboard;
+        // ==================== LOGIKA MODAL PENCAIRAN AMAN ====================
+        function getCurrentMinWithdraw(method) {
+          return ["Voucher Belanja", "Pulsa / Token PLN", "Donasi Pohon"].includes(method) ? 10000 : 50000;
+        }
+
+        function refreshWithdrawUI() {
+          const method = document.getElementById("tarikMethod").value;
+          const provider = document.getElementById("tarikProvider").value;
+          const bankWrap = document.getElementById("grupPilihBank");
+          const accInput = document.getElementById("tarikRekening");
+          const accLabel = document.getElementById("labelRekening");
+          const minAmt = getCurrentMinWithdraw(method);
+          const bal = dashData ? dashData.summary.active_balance : 0;
+
+          document.getElementById("labelMinTarik").textContent = `Nominal Poin (Min. ${U.formatRupiah(minAmt)})`;
+          document.getElementById("tarikJumlah").min = minAmt;
+
+          const toggleAll = document.getElementById("toggleTarikSemua");
+          const noteAll = document.getElementById("tarikSemuaNote");
+          if (bal < minAmt) {
+            toggleAll.checked = false;
+            toggleAll.disabled = true;
+            document.getElementById("tarikJumlah").disabled = false;
+            noteAll.innerHTML = `<span class="text-warning"><i class="bi bi-info-circle me-1"></i>Saldo aktif (${U.formatRupiah(bal)}) belum mencapai minimal ${U.formatRupiah(minAmt)} untuk metode ini.</span>`;
+          } else {
+            toggleAll.disabled = false;
+            noteAll.textContent = "";
+          }
+
+          if (!method) {
+            bankWrap.classList.add("d-none");
+            accInput.disabled = true;
+            accInput.placeholder = "Pilih metode dahulu";
+            return;
+          }
+
+          accInput.disabled = false;
+          if (method === "Transfer Bank") {
+            bankWrap.classList.remove("d-none");
+            accLabel.textContent = "Nomor Rekening Tujuan";
+            accInput.placeholder = "Contoh: 1234567890 (8–16 digit)";
+          } else if (method === "E-Wallet") {
+            bankWrap.classList.add("d-none");
+            accLabel.textContent = `Nomor HP Akun ${provider}`;
+            accInput.placeholder = "Contoh: 081234567890";
+          } else if (method === "Pulsa / Token PLN") {
+            bankWrap.classList.add("d-none");
+            accLabel.textContent = "Nomor HP / ID Pelanggan PLN";
+            accInput.placeholder = "Contoh: 081234567890 atau 530012345678";
+          } else {
+            bankWrap.classList.add("d-none");
+            accLabel.textContent = "Email Pengiriman Bukti / Voucher";
+            accInput.value = accInput.value || (dashData ? dashData.user.email : "");
+          }
+        }
+
+        function selectMethodTile(tile) {
+          document.querySelectorAll(".bento-tile").forEach((t) => t.classList.remove("active"));
+          tile.classList.add("active");
+          document.getElementById("tarikMethod").value = tile.dataset.method;
+          document.getElementById("tarikProvider").value = tile.dataset.provider || "";
+          if (tile.dataset.method !== "Transfer Bank") {
+            document.querySelectorAll(".bento-bank-tile").forEach((b) => b.classList.remove("active"));
+          }
+          refreshWithdrawUI();
+        }
+
+        document.querySelectorAll(".bento-tile").forEach((tile) => {
+          tile.addEventListener("click", () => selectMethodTile(tile));
+          tile.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectMethodTile(tile);
+            }
+          });
+        });
+
+        document.querySelectorAll(".bento-bank-tile").forEach((tile) => {
+          const pickBank = () => {
+            document.querySelectorAll(".bento-bank-tile").forEach((b) => b.classList.remove("active"));
+            tile.classList.add("active");
+            document.getElementById("tarikProvider").value = tile.dataset.bank;
+          };
+          tile.addEventListener("click", pickBank);
+          tile.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              pickBank();
+            }
+          });
+        });
+
+        document.getElementById("toggleTarikSemua").addEventListener("change", function () {
+          const inp = document.getElementById("tarikJumlah");
+          if (this.checked && dashData) {
+            inp.value = dashData.summary.active_balance;
+            inp.disabled = true;
+          } else {
+            inp.value = "";
+            inp.disabled = false;
+          }
+        });
+
+        document.getElementById("btnOpenWithdraw").addEventListener("click", () => {
+          if (!dashData) return;
+          document.getElementById("formTarik").reset();
+          document.getElementById("infoSaldoTarik").textContent = U.formatRupiah(dashData.summary.active_balance);
+          document.getElementById("tarikHolder").value = dashData.user.nama || "";
+          document.getElementById("tarikMethod").value = "";
+          document.getElementById("tarikProvider").value = "";
+          document.querySelectorAll(".bento-tile, .bento-bank-tile").forEach((t) => t.classList.remove("active"));
+
+          const savedWrap = document.getElementById("savedAccQuickWrap");
+          const savedSel = document.getElementById("savedAccSelect");
+          const accs = dashData.user.saved_accounts || [];
+          if (accs.length) {
+            savedWrap.classList.remove("d-none");
+            savedSel.innerHTML =
+              '<option value="">-- Atau pilih rekening tersimpan --</option>' +
+              accs.map((a, i) => `<option value="${i}">${U.escapeHTML(a.provider)} (${U.escapeHTML(a.method)}) - ${U.maskAccountNumber(a.account)}</option>`).join("");
+          } else {
+            savedWrap.classList.add("d-none");
+          }
+
+          refreshWithdrawUI();
+          bootstrap.Modal.getOrCreateInstance(document.getElementById("modalTarik")).show();
+        });
+
+        document.getElementById("savedAccSelect").addEventListener("change", function () {
+          if (this.value === "" || !dashData) return;
+          const acc = dashData.user.saved_accounts[Number(this.value)];
+          if (!acc) return;
+          const tile =
+            acc.method === "Transfer Bank"
+              ? document.querySelector('.bento-tile[data-method="Transfer Bank"]')
+              : document.querySelector(`.bento-tile[data-provider="${acc.provider}"]`);
+          if (tile) selectMethodTile(tile);
+          if (acc.method === "Transfer Bank") {
+            const bt = document.querySelector(`.bento-bank-tile[data-bank="${acc.provider}"]`);
+            if (bt) bt.click();
+          }
+          document.getElementById("tarikRekening").value = acc.account;
+          document.getElementById("tarikHolder").value = acc.holder || dashData.user.nama;
+        });
+
+        document.getElementById("formTarik").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const method = document.getElementById("tarikMethod").value;
+          const provider = document.getElementById("tarikProvider").value;
+          const account = document.getElementById("tarikRekening").value.trim();
+          const holder = document.getElementById("tarikHolder").value.trim();
+          const amount = Number(document.getElementById("tarikJumlah").value);
+          const pin = document.getElementById("tarikPin").value.trim();
+
+          if (!method) return U.showToast("Pilih metode pencairan terlebih dahulu.", "warning");
+          if (method === "Transfer Bank" && !provider) return U.showToast("Pilih bank tujuan terlebih dahulu.", "warning");
+          if (!Number.isInteger(amount) || amount < getCurrentMinWithdraw(method)) {
+            return U.showToast(`Nominal harus bilangan bulat minimal ${U.formatRupiah(getCurrentMinWithdraw(method))}.`, "warning");
+          }
+          if (!/^[0-9]{6}$/.test(pin)) return U.showToast("Masukkan PIN pencairan 6 digit angka.", "warning");
+
+          const btn = document.getElementById("btnSubmitTarik");
+          btn.disabled = true;
+          btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Memverifikasi...';
+          try {
+            const res = await window.JemputinAPI.createWithdrawal({ method, provider, account, holder, amount, pin });
+            bootstrap.Modal.getInstance(document.getElementById("modalTarik")).hide();
+            U.showToast(res.message, "success");
+            window.JemputinLayout.refreshNotifications();
+            loadDashboard();
+          } catch (err) {
+            U.showToast(err.message, "error");
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-shield-check"></i> Konfirmasi & Kirim Permintaan';
+          }
+        });
+
+        await loadDashboard();
+      })();
     </script>
   </body>
 </html>

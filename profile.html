@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10b981" />
+    <title>Jemputin | Profil & Pengaturan Akun</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body>
+    <div id="appNavbar"></div>
+
+    <main class="main-container-narrow">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="fw-bold mb-1">Profil & Pengaturan Akun</h2>
+          <p class="text-muted small mb-0">
+            Kelola informasi pribadi, daftar alamat jemput, rekening favorit, kata sandi, dan PIN pencairan.
+          </p>
+        </div>
+        <a href="dashboard.html" class="btn-outline-modern">
+          <i class="bi bi-arrow-left"></i> Dashboard
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <!-- Data Pribadi -->
+        <div class="col-12">
+          <div class="card-modern">
+            <h5 class="fw-bold mb-3"><i class="bi bi-person-vcard text-success me-2"></i>Informasi Pribadi</h5>
+            <form id="formProfile">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="profNama" class="form-label-modern">Nama Lengkap</label>
+                  <input type="text" id="profNama" class="form-control-modern" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="profUser" class="form-label-modern">Username</label>
+                  <input type="text" id="profUser" class="form-control-modern" readonly />
+                </div>
+                <div class="col-md-6">
+                  <label for="profEmail" class="form-label-modern">Alamat Email</label>
+                  <input type="email" id="profEmail" class="form-control-modern" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="profPhone" class="form-label-modern">Nomor WhatsApp</label>
+                  <input type="tel" id="profPhone" class="form-control-modern" required placeholder="081234567890" />
+                </div>
+                <div class="col-12">
+                  <label for="profAddr" class="form-label-modern">Alamat Utama</label>
+                  <textarea id="profAddr" class="form-control-modern" rows="2"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn-black mt-3">Simpan Perubahan Profil</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Alamat Tersimpan -->
+        <div class="col-md-6">
+          <div class="card-modern h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-geo-alt text-success me-2"></i>Alamat Penjemputan Tersimpan</h5>
+            <div id="savedAddrList" class="mb-3"></div>
+            <form id="formAddAddr" class="border-top pt-3">
+              <div class="mb-2">
+                <input type="text" id="newAddrLabel" class="form-control-modern py-2" required placeholder="Label (misal: Rumah, Kantor, Kos)" />
+              </div>
+              <div class="mb-2">
+                <input type="text" id="newAddrText" class="form-control-modern py-2" required placeholder="Alamat lengkap..." />
+              </div>
+              <button type="submit" class="btn-outline-modern w-100">
+                <i class="bi bi-plus-lg"></i> Tambah Alamat
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Rekening / E-Wallet Tersimpan -->
+        <div class="col-md-6">
+          <div class="card-modern h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-credit-card text-primary me-2"></i>Rekening & E-Wallet Favorit</h5>
+            <div id="savedAccList" class="mb-3"></div>
+            <form id="formAddAcc" class="border-top pt-3">
+              <div class="row g-2 mb-2">
+                <div class="col-6">
+                  <select id="newAccMethod" class="form-select-modern py-2">
+                    <option value="Transfer Bank">Transfer Bank</option>
+                    <option value="E-Wallet">E-Wallet</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <input type="text" id="newAccProvider" class="form-control-modern py-2" required placeholder="BCA / GoPay / DANA" />
+                </div>
+              </div>
+              <div class="mb-2">
+                <input type="text" id="newAccNumber" class="form-control-modern py-2" required placeholder="Nomor rekening / HP" />
+              </div>
+              <button type="submit" class="btn-outline-modern w-100">
+                <i class="bi bi-plus-lg"></i> Simpan Rekening Favorit
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Keamanan: Ganti Kata Sandi & PIN 6-Digit -->
+        <div class="col-md-6">
+          <div class="card-modern h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-key text-warning me-2"></i>Ubah Kata Sandi</h5>
+            <form id="formChangePass">
+              <div class="mb-2">
+                <label class="form-label-modern">Kata Sandi Lama</label>
+                <input type="password" id="oldPass" class="form-control-modern py-2" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label-modern">Kata Sandi Baru (Min. 8 Karakter)</label>
+                <input type="password" id="newPass" class="form-control-modern py-2" required minlength="8" />
+              </div>
+              <button type="submit" class="btn-black w-100">Perbarui Kata Sandi</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card-modern h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-shield-lock text-success me-2"></i>PIN Pencairan (6 Digit)</h5>
+            <p class="small text-muted">
+              Digunakan untuk mengonfirmasi setiap pencairan saldo poin agar akun tetap aman.
+            </p>
+            <form id="formChangePin">
+              <div class="mb-2">
+                <label class="form-label-modern">Konfirmasi Kata Sandi Akun</label>
+                <input type="password" id="pinConfirmPass" class="form-control-modern py-2" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label-modern">PIN Baru (6 Digit Angka)</label>
+                <input type="password" id="newPinVal" class="form-control-modern py-2" maxlength="6" inputmode="numeric" required placeholder="Contoh: 123456" />
+              </div>
+              <button type="submit" class="btn-emerald w-100">Simpan PIN Pencairan</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="appFooter"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script>
+      (async function () {
+        const U = window.JemputinUtils;
+        let user = await window.JemputinLayout.initLayout("profile");
+        if (!user) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        function fillUI() {
+          document.getElementById("profNama").value = user.nama || "";
+          document.getElementById("profUser").value = user.username || "";
+          document.getElementById("profEmail").value = user.email || "";
+          document.getElementById("profPhone").value = user.phone || "";
+          document.getElementById("profAddr").value = user.default_address || "";
+
+          const addrList = document.getElementById("savedAddrList");
+          const addrs = user.saved_addresses || [];
+          addrList.innerHTML = addrs.length
+            ? addrs
+                .map(
+                  (a, i) => `
+              <div class="d-flex justify-content-between align-items-start p-2 border rounded-3 mb-2 small">
+                <div><strong>${U.escapeHTML(a.label)}</strong><div class="text-muted">${U.escapeHTML(a.address)}</div></div>
+                <button type="button" class="btn btn-sm text-danger p-0 ms-2 btn-del-addr" data-i="${i}" aria-label="Hapus alamat"><i class="bi bi-x-lg"></i></button>
+              </div>`
+                )
+                .join("")
+            : `<p class="text-muted small">Belum ada alamat tersimpan.</p>`;
+
+          addrList.querySelectorAll(".btn-del-addr").forEach((b) => {
+            b.addEventListener("click", async () => {
+              const next = [...(user.saved_addresses || [])];
+              next.splice(Number(b.dataset.i), 1);
+              const res = await window.JemputinAPI.updateProfile({ saved_addresses: next });
+              user = res.user;
+              fillUI();
+              U.showToast("Alamat dihapus.", "info");
+            });
+          });
+
+          const accList = document.getElementById("savedAccList");
+          const accs = user.saved_accounts || [];
+          accList.innerHTML = accs.length
+            ? accs
+                .map(
+                  (a, i) => `
+              <div class="d-flex justify-content-between align-items-center p-2 border rounded-3 mb-2 small">
+                <div><strong>${U.escapeHTML(a.provider)}</strong> <span class="text-muted">(${U.escapeHTML(a.method)})</span><div>${U.escapeHTML(U.maskAccountNumber(a.account))}</div></div>
+                <button type="button" class="btn btn-sm text-danger p-0 ms-2 btn-del-acc" data-i="${i}" aria-label="Hapus rekening"><i class="bi bi-x-lg"></i></button>
+              </div>`
+                )
+                .join("")
+            : `<p class="text-muted small">Belum ada rekening/e-wallet favorit.</p>`;
+
+          accList.querySelectorAll(".btn-del-acc").forEach((b) => {
+            b.addEventListener("click", async () => {
+              const next = [...(user.saved_accounts || [])];
+              next.splice(Number(b.dataset.i), 1);
+              const res = await window.JemputinAPI.updateProfile({ saved_accounts: next });
+              user = res.user;
+              fillUI();
+              U.showToast("Rekening favorit dihapus.", "info");
+            });
+          });
+        }
+
+        fillUI();
+
+        document.getElementById("formProfile").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            const res = await window.JemputinAPI.updateProfile({
+              nama: document.getElementById("profNama").value.trim(),
+              email: document.getElementById("profEmail").value.trim(),
+              phone: document.getElementById("profPhone").value.trim(),
+              default_address: document.getElementById("profAddr").value.trim(),
+            });
+            user = res.user;
+            fillUI();
+            U.showToast(res.message, "success");
+          } catch (err) {
+            U.showToast(err.message, "error");
+          }
+        });
+
+        document.getElementById("formAddAddr").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const label = document.getElementById("newAddrLabel").value.trim();
+          const address = document.getElementById("newAddrText").value.trim();
+          if (!label || address.length < 5) return U.showToast("Isi label dan alamat lengkap.", "warning");
+          try {
+            const next = [...(user.saved_addresses || []), { label, address }];
+            const res = await window.JemputinAPI.updateProfile({ saved_addresses: next });
+            user = res.user;
+            e.target.reset();
+            fillUI();
+            U.showToast("Alamat baru disimpan.", "success");
+          } catch (err) {
+            U.showToast(err.message, "error");
+          }
+        });
+
+        document.getElementById("formAddAcc").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const method = document.getElementById("newAccMethod").value;
+          const provider = document.getElementById("newAccProvider").value.trim();
+          const account = document.getElementById("newAccNumber").value.trim();
+          if (!provider || account.length < 8) return U.showToast("Lengkapi nama bank/e-wallet dan nomor tujuan.", "warning");
+          try {
+            const next = [...(user.saved_accounts || []), { method, provider, account, holder: user.nama }];
+            const res = await window.JemputinAPI.updateProfile({ saved_accounts: next });
+            user = res.user;
+            e.target.reset();
+            fillUI();
+            U.showToast("Rekening favorit disimpan.", "success");
+          } catch (err) {
+            U.showToast(err.message, "error");
+          }
+        });
+
+        document.getElementById("formChangePass").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            const res = await window.JemputinAPI.changePassword(
+              document.getElementById("oldPass").value,
+              document.getElementById("newPass").value
+            );
+            e.target.reset();
+            U.showToast(res.message, "success");
+          } catch (err) {
+            U.showToast(err.message, "error");
+          }
+        });
+
+        document.getElementById("formChangePin").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            const res = await window.JemputinAPI.updatePin(
+              document.getElementById("pinConfirmPass").value,
+              document.getElementById("newPinVal").value.trim()
+            );
+            e.target.reset();
+            U.showToast(res.message, "success");
+          } catch (err) {
+            U.showToast(err.message, "error");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

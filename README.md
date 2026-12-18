@@ -1,68 +1,65 @@
-# ♻️ Jemputin - Bebas Sampah, Mulai dari Rumah ✨
+# ♻️ Jemputin — Platform Ekonomi Sirkular & Bank Sampah Digital
 
-**Jemputin** adalah platform ekonomi sirkular dan pengelolaan sampah berbasis web. Aplikasi ini memudahkan masyarakat untuk mendaur ulang sampah (plastik, kardus, dan elektronik) dengan cara menjadwalkan penjemputan langsung dari rumah. Setiap sampah yang disetorkan akan dikonversi menjadi **Poin** yang dapat dicairkan, sekaligus membantu melacak kontribusi pengguna dalam mengurangi emisi karbon (CO₂).
+**Jemputin** adalah aplikasi web full-stack (dengan fallback mode offline terisolasi per akun) untuk penjemputan sampah daur ulang multi-kategori, verifikasi timbang ulang oleh kurir dan mitra Bank Sampah, kalkulator emisi karbon (CO₂), edukasi berhadiah poin (*Learn & Earn*), serta sistem pencairan poin yang aman dengan verifikasi PIN 6 digit.
 
-## 🌟 Fitur Utama
+## 🌟 Fitur Utama (Versi 2.0 Full-Stack & PWA)
 
-- 🔐 **Autentikasi Pengguna:** Sistem Login dan Registrasi sederhana untuk mengelola akun.
-- 📊 **Dashboard Interaktif:** Memantau saldo poin, total sampah yang disetor (Kg), total emisi CO₂ yang berhasil dicegah, dan grafik tren performa setoran.
-- 💸 **Pencairan Poin (Tarik Saldo):** Saldo poin dapat dicairkan melalui berbagai metode:
-  - E-Wallet (GoPay, OVO, DANA, ShopeePay)
-  - Transfer Bank (BCA, BNI, Mandiri, BRI, dll)
-  - **Scan QRIS** (Mockup integrasi QR Code dinamis)
-- 🚚 **Jadwal Penjemputan:** Form pemesanan kurir jemput sampah lengkap dengan fitur unggah foto bukti timbangan.
-- 🗺️ **Direktori & Peta Lokasi:** Pencarian lokasi mitra Bank Sampah terdekat yang terintegrasi dengan peta interaktif (Leaflet.js) beserta status operasional (Buka/Tutup).
-- 📚 **Edukasi Lingkungan:** Kumpulan artikel, tips, dan wawasan seputar pengelolaan sampah dan ekonomi sirkular.
+- **Backend API + Database Relasional SQLite (`server.py`):** Tanpa perlu `pip install` atau `npm install` — berjalan langsung menggunakan Python 3 standar dengan database `data/jemputin.db` dan penyimpanan foto lokal (`uploads/`).
+- **Keamanan & Autentikasi Modern:** Hashing kata sandi & PIN dengan `scrypt` + per-user random salt, sesi `HttpOnly` cookie, **Remember Me (30 hari)**, **Lupa Kata Sandi berbasis OTP**, isolasi data ketat per akun, serta proteksi DOM XSS.
+- **Ekosistem 3 Role Lengkap:**
+  - **Nasabah (`dashboard.html`, `pickup.html`, `locations.html`, `edukasi.html`, `profile.html`):** Jadwal penjemputan multi-item (Plastik, Kardus, Kaca, Logam, Minyak Jelantah, Elektronik) + pin peta GPS + kompresi foto otomatis, pelacakan status 5 tahap, pembatalan/ubah jadwal, rating & ulasan, kalkulator emisi interaktif, grafik periode kalender nyata (7 Hari / 30 Hari / 1 Tahun) + komposisi donut, gamifikasi (level, streak, badge, referral, papan peringkat), dan pencairan poin dengan PIN 6-digit + struk cetak/PDF (Transfer Bank, E-Wallet, Voucher Belanja, Pulsa/PLN, Donasi Pohon).
+  - **Kurir (`courier.html`):** Terima tugas penjemputan, navigasi rute Google Maps ke koordinat nasabah, input berat aktual hasil timbang ulang, dan unggah foto serah terima.
+  - **Admin Mitra (`admin.html`):** Verifikasi setoran & pencairan poin resmi, persetujuan disbursement dana, pengaturan tarif poin & CO₂ dinamis, manajemen mitra & jam operasional, serta CMS artikel edukasi.
+- **Direktori & Peta Mitra Terintegrasi (`locations.html`):** Satu sumber data tersinkronisasi antara daftar dan marker Leaflet, deteksi GPS + sortir jarak terdekat (Haversine), jam buka dinamis, filter kategori sampah, serta tombol pilih langsung dari popup peta.
+- **Edukasi & Kuis *Learn & Earn* (`edukasi.html`):** 7 kode jenis plastik lengkap, pencarian & filter kategori, URL routing (`#artikel/<slug>`), penghentian video YouTube otomatis, validasi newsletter, dan kuis singkat berhadiah poin.
+- **PWA & Aset Teroptimasi:** Dilengkapi `manifest.json` + `sw.js`, komponen navbar/pencarian global/pusat notifikasi terpadu, dan seluruh ikon pembayaran telah dikompresi ke format WebP (<85 KB total).
 
-## 🛠️ Teknologi yang Digunakan
+## 🚀 Cara Menjalankan Aplikasi
 
-Aplikasi ini dibangun menggunakan teknologi *Frontend* modern murni tanpa memerlukan *backend* server tambahan untuk tahap purwarupa *(prototype)*:
-- **HTML5 & CSS3** (Vanilla CSS dengan implementasi desain UI/UX bergaya *glassmorphism* & *modern bento grid*)
-- **JavaScript (Vanilla)**
-- **Bootstrap 5.3.0** (Framework CSS)
-- **Bootstrap Icons** (Ikonografi)
-- **Chart.js** (Visualisasi grafik performa di Dashboard)
-- **Leaflet.js & OpenStreetMap** (Peta interaktif direktori Bank Sampah)
-- **QR Server API** (Generator QRIS dinamis untuk pencairan saldo)
-- **Web LocalStorage API** (Penyimpanan database *client-side* untuk menampung data user, riwayat, dan saldo poin sementara)
+### Mode 1: Full-Stack SQLite + API Server (Direkomendasikan)
+Pastikan Python 3 terpasang, lalu jalankan satu perintah di folder proyek:
 
-## 📁 Struktur Direktori File
-
-```text
-📁 jemputin/
-├── index.html       # Halaman Beranda (Landing Page)
-├── login.html       # Halaman Login Pengguna
-├── register.html    # Halaman Pendaftaran Akun
-├── dashboard.html   # Halaman Utama Panel Pengguna (Statistik & Pencairan)
-├── pickup.html      # Halaman Form Jadwal Penjemputan Sampah
-├── locations.html   # Halaman Peta & Daftar Mitra Bank Sampah
-└── edukasi.html     # Halaman Artikel & Modul Edukasi Lingkungan
+```bash
+python3 server.py
 ```
 
-## 🚀 Cara Instalasi & Menjalankan Aplikasi
+Buka browser dan kunjungi: **`http://localhost:8000`**
 
-Karena aplikasi ini berjalan sepenuhnya di sisi *Client (Frontend)*, instalasinya sangat mudah:
+### Mode 2: Statis / Tanpa Server
+Jika membuka `index.html` langsung di browser atau lewat VS Code Live Server, `assets/js/api.js` otomatis beralih ke mode offline terisolasi per akun dengan hashing SHA-256 dan kompresi foto client-side.
 
-1. **Clone atau Unduh Repositori**
-   ```bash
-   git clone https://github.com/username-kamu/jemputin.git
-   ```
-2. **Buka folder project**
-   Navigasikan ke dalam folder project yang sudah diunduh.
-3. **Jalankan di Browser**
-   - Kamu bisa langsung mengklik ganda file `index.html` untuk membukanya di browser (Chrome/Edge/Firefox/Safari).
-   - **(Rekomendasi)** Gunakan ekstensi seperti **Live Server** di Visual Studio Code agar tampilan dapat ter-*refresh* secara otomatis saat melakukan perubahan kode.
+## 👤 Akun Demo Siap Pakai
 
-## 💡 Cara Penggunaan (Alur Aplikasi)
+| Role | Username | Kata Sandi | PIN Pencairan | Akses |
+| :--- | :--- | :--- | :--- | :--- |
+| **Nasabah** | `andi` | `Jemputin123!` | `123456` | Dashboard, Jemput, Lokasi, Edukasi, Profil |
+| **Kurir** | `kurir1` | `Kurir123!` | `123456` | Panel Kurir (`courier.html`) |
+| **Admin Mitra** | `admin` | `Admin123!` | `123456` | Panel Admin (`admin.html`) & Panel Kurir |
 
-1. Buka aplikasi, lalu masuk ke menu **Dashboard** atau klik tombol **Jadwalkan Penjemputan**. Kamu akan diarahkan ke halaman **Login**.
-2. Jika belum memiliki akun, klik **Daftar di sini** pada halaman Login.
-3. Setelah login berhasil, masuk ke menu **Lokasi** untuk mencari dan memilih Bank Sampah tujuan yang berstatus "Buka".
-4. Klik **Pilih & Jemput**, kamu akan diarahkan ke halaman **Jemput**.
-5. Isi form penjemputan (Jenis sampah, estimasi berat, tanggal, dan unggah foto). Klik **Kirim Permintaan Jemput**.
-6. Masuk ke **Dashboard** untuk melihat riwayat sampah yang baru disetor, jumlah poin yang bertambah, dan simulasi pengurangan karbon (CO₂).
-7. Klik **Tarik Saldo Poin** di Dashboard untuk mencoba fitur simulasi *withdrawal* ke E-Wallet atau QRIS.
+## 📁 Struktur Direktori
 
-## ⚠️ Catatan Penting
-- **Penyimpanan Data:** Karena aplikasi ini adalah *prototype/mockup*, semua data (Akun, Saldo, Riwayat) disimpan di dalam **`localStorage`** browser Anda. Jika Anda membersihkan *cache/history* browser atau menggunakan mode *Incognito/Private*, data akan hilang.
-- **Simulasi API:** QRIS dihasilkan menggunakan API eksternal gratis, pastikan Anda terhubung ke internet agar gambar QR dan Peta Lokasi (Leaflet) dapat dirender dengan sempurna.
+```text
+jemputin/
+├── server.py               # Backend REST API Python 3 + SQLite + Object Storage
+├── manifest.json           # Konfigurasi PWA
+├── sw.js                   # Service Worker PWA
+├── index.html              # Beranda + statistik langsung & daftar tarif
+├── login.html              # Masuk + Remember Me + OTP Lupa Kata Sandi
+├── register.html           # Daftar akun + validasi WA, email, referral, PIN
+├── locations.html          # Direktori & peta Leaflet tersinkronisasi + GPS
+├── pickup.html             # Form penjemputan multi-item + pin GPS + kompresi foto
+├── dashboard.html          # Analitik, kalkulator emisi, gamifikasi, pencairan PIN
+├── edukasi.html            # Artikel (7 kode plastik), filter, routing, & kuis poin
+├── profile.html            # Profil, alamat tersimpan, rekening favorit, ubah sandi/PIN
+├── courier.html            # Panel operasional kurir & timbang ulang aktual
+├── admin.html              # Panel admin mitra (verifikasi, disbursement, tarif, CMS)
+├── data/jemputin.db        # Database SQLite otomatis dibuat saat server.py berjalan
+├── uploads/                # Penyimpanan file foto bukti timbangan & kurir
+└── assets/
+    ├── css/main.css        # Design system terpadu
+    ├── js/utils.js         # Keamanan XSS, kompresi gambar, Toast & Confirm Modal
+    ├── js/api.js           # Klien API terpadu + engine fallback offline
+    ├── js/layout.js        # Navbar terpadu, Global Search, Pusat Notifikasi
+    ├── icons/              # Ikon PWA (192px & 512px)
+    └── *.webp              # Logo bank & e-wallet terkompresi
+```
