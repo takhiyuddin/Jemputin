@@ -652,6 +652,32 @@
           this.innerHTML = isPw ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
         });
 
+        const modalReceiptEl = document.getElementById("modalReceipt");
+        const originalPageTitle = document.title;
+        let activeReceiptRef = "";
+
+        modalReceiptEl.addEventListener("show.bs.modal", () => {
+          document.body.classList.add("receipt-modal-open");
+        });
+        modalReceiptEl.addEventListener("hidden.bs.modal", () => {
+          document.body.classList.remove("receipt-modal-open", "printing-receipt");
+          document.title = originalPageTitle;
+        });
+
+        function cleanupAfterPrint() {
+          document.body.classList.remove("printing-receipt");
+          document.title = originalPageTitle;
+        }
+        window.addEventListener("afterprint", cleanupAfterPrint);
+
+        document.getElementById("btnPrintReceipt").addEventListener("click", () => {
+          document.body.classList.add("printing-receipt");
+          if (activeReceiptRef) {
+            document.title = `Struk-Jemputin-${activeReceiptRef}`;
+          }
+          window.print();
+        });
+
         function setGreeting(nama) {
           const first = (nama || "Nasabah").split(" ")[0];
           const h = new Date().getHours();
@@ -1035,6 +1061,7 @@
             b.addEventListener("click", () => {
               const w = dashData.withdrawals.find((x) => x.id === Number(b.dataset.id));
               if (!w) return;
+              activeReceiptRef = String(w.ref_code || "").replace(/[^A-Za-z0-9_-]/g, "");
               const statusCls = w.status === "Berhasil" ? "badge-soft-success" : w.status === "Ditolak" ? "badge-soft-danger" : "badge-soft-warning";
               document.getElementById("printableReceipt").innerHTML = `
                 <div class="text-center border-bottom pb-3 mb-3">
